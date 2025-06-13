@@ -1,7 +1,7 @@
 <template>
   <el-row class="login-panel">
     <el-col :sm="24" :md="12" class="login-img">
-      多体系<br/>建设信息化条统
+      多体系<br/>建设信息化系统
     </el-col>
     <el-col :sm="24" :md="12" class="login-box">
       <div class="login-card">

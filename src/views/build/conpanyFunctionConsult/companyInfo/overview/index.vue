@@ -2,7 +2,7 @@
   <div class="app-container">
     <div style="margin-bottom: 10px">
       <el-form style="display: flex;flex-wrap: wrap">
-        <el-form-item>
+        <el-form-item v-if="!data.isAdmin">
           <el-button
               type="primary"
               plain
@@ -12,7 +12,7 @@
         </el-form-item>
         <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select
-              v-model="data.queryParams.companyName"
+              v-model="data.companyName"
               filterable
               remote
               @change="selectValue"
@@ -31,7 +31,7 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item>
+        <el-form-item v-if="data.isAdmin">
           <el-button type="primary" style="margin-left: 30px" @click="searchClick">查询</el-button>
           <el-button plain @click="reset">重置</el-button>
         </el-form-item>
@@ -41,7 +41,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" prop="conpanyName" align="center"  />
+      <el-table-column label="企业名称" prop="companyName" align="center"  />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
@@ -72,6 +72,7 @@ import overviewDialog from "./components/overviewDialog.vue"
 import {ElMessage, ElMessageBox} from "element-plus";
 import {getCompany} from "@/api/onlineEducation/company";
 import Cookies from "js-cookie";
+import {delCom, getCom} from "@/api/companyInfo/overview";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
@@ -83,7 +84,8 @@ const data = reactive({
     companyId: null,
   },
   companyList: [],
-  isAdmin: false
+  isAdmin: false,
+  companyName: ''
 });
 const dataList = ref([]);
 const total = ref(0);
@@ -94,22 +96,19 @@ onMounted(() => {
   const userInfo = JSON.parse(Cookies.get('userInfo'))
   console.log("userInfo",userInfo)
   data.isAdmin = userInfo.userType === 0;
+  data.queryParams.companyId = userInfo.companyId ? userInfo.companyId : null
   getList();
 });
 const getList = async () => {
   loading.value = true;
-  // const res = await getNoticeList(data.queryParams);
-  // if(res.code === 200){
-  //   dataList.value = res.data.list.map(item => {
-  //     return {
-  //       ...item,
-  //       createTime: item.createTime.replace(/T/g," ")
-  //     }
-  //   })
-  //   total.value = res.data.total
-  // }else{
-  //   ElMessage.warning(res.message)
-  // }
+  const res = await getCom(data.queryParams);
+  if(res.code === 200){
+    dataList.value = res.data.list
+    total.value = res.data.total
+  }else{
+    ElMessage.warning(res.message)
+  }
+  loading.value = false;
   loading.value = false;
 
 }
@@ -157,10 +156,11 @@ const handleCurrentChange = (val) => {
 /** 重置新增的表单以及其他数据  */
 function reset() {
   data.queryParams = {
-    companyId: '',
+    companyId: null,
     pageNum: 1,
     pageSize: 10,
   }
+  data.companyName = ''
   data.companyList = [];
   getList();
 }
@@ -174,16 +174,16 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        // const res = await delNotice(val);
-        // if(res.code === 200){
-        //   ElMessage({
-        //     type: 'success',
-        //     message: '删除成功'
-        //   });
-        //   getList();
-        // }else{
-        //   ElMessage.warning(res.message)
-        // }
+        const res = await delCom(val.id);
+        if(res.code === 200){
+          ElMessage({
+            type: 'success',
+            message: '删除成功'
+          });
+          getList();
+        }else{
+          ElMessage.warning(res.message)
+        }
       })
 }
 
