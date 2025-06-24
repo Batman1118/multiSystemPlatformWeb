@@ -384,7 +384,11 @@ const selectValue2 = (val) => {
 const chooseQuality = async (val) => {
   const res = await getTargetById({qualityId: val})
   if(res.code == 200){
-    state.form.qualityTargets = res.data
+    state.form.qualityTargets = res.data.map(item => {
+      return {
+        message: item.message
+      }
+    })
 
   }else {
     ElMessage.warning(res.message)

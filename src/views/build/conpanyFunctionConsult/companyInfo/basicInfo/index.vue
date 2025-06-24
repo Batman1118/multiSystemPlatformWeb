@@ -107,7 +107,11 @@ onMounted(() => {
   const userInfo = JSON.parse(Cookies.get('userInfo'))
   console.log("userInfo",userInfo)
   data.isAdmin = userInfo.userType === 0;
-  data.queryParams.companyId = userInfo.companyId ? userInfo.companyId : null
+  if(data.isAdmin){
+    data.queryParams.companyId = null
+  }else {
+    data.queryParams.companyId = userInfo.companyId
+  }
   getList();
 });
 const getList = async () => {
