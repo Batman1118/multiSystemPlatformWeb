@@ -10,13 +10,10 @@
               @click="openDialog('add',{})"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="用户名：" >
-          <el-input v-model="data.queryParams.username" placeholder="请输入用户名"></el-input>
-        </el-form-item>
-        <el-form-item label="用户类型：" >
-          <el-select v-model="data.queryParams.userType" placeholder="请选择" clearable>
+        <el-form-item v-if="isAdmin" label="企业：" >
+          <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
-                v-for="item in data.userTypeList"
+                v-for="item in companyList"
                 :key="item.id"
                 :label="item.name"
                 :value="item.id">
@@ -24,30 +21,21 @@
           </el-select>
         </el-form-item>
         <el-form-item >
-          <el-button
-              type="primary"
-              @click="getList"
-          >查询</el-button>
-          <el-button
-              type="primary"
-              plain
-              @click="reset"
-          >重置</el-button>
+          <el-button v-if="isAdmin" type="primary" @click="getList">查询</el-button>
+          <el-button v-if="isAdmin" type="primary" plain @click="reset">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
-      <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="用户名" prop="username" align="center"  />
-      <el-table-column label="名称" prop="name" align="center" />
-      <el-table-column label="手机号" prop="phone" align="center"/>
-      <el-table-column label="用户类型" prop="userTypeName" align="center" width="150" />
+      <el-table-column label="序号" type="index" align="center" width="80"/>
+      <el-table-column label="条款编号" prop="clauseNum" align="center"/>
+      <el-table-column label="条款内容" prop="name" align="center"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
+          <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
-          <el-button link type="primary" @click="openDialog('pwd',scope.row)">修改密码</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -60,7 +48,7 @@
         @pagination="getList"
     />
 
-    <user-dialog ref="dialogRef" @getList=getList></user-dialog>
+    <edit-dialog ref="dialogRef" @getList=getList></edit-dialog>
   </div>
 </template>
 
@@ -68,11 +56,19 @@
 import {getCurrentInstance, onMounted, onUnmounted, reactive, ref, toRefs} from "vue";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {delCompany, getCompany} from "@/api/onlineEducation/company";
-import userDialog from './components/userDialog.vue'
 import {delUser, getUser} from "@/api/onlineEducation/user";
 import Cookies from "js-cookie";
-
-
+import editDialog from './components/editDialog.vue'
+import {
+  delInfoPlatforms,
+  delRoster,
+  delSysClause,
+  getInfoPlatforms,
+  getRosterList,
+  getSysClause
+} from "@/api/staffManage/staff";
+import useUserStore from "@/store/modules/user";
+const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const dialogRef = ref();
@@ -80,41 +76,26 @@ const data = reactive({
   queryParams: {
     pageNum: 1,
     pageSize: 10,
-    username: '',
-    userType: null
+    companyId: null
   },
   total: 0,
   dataList: [],
-  userTypeList: [
-    {
-      id: 0,
-      name: '管理员'
-    },
-    {
-      id: 1,
-      name: '企业级'
-    },
-    {
-      id: 2,
-      name: '部门级'
-    },
-    {
-      id: 3,
-      name: '车间（岗位）级别'
-    },
-    {
-      id: 4,
-      name: '其他'
-    },
-  ]
-
+  companyList: [],
+  isAdmin: false
 });
 
-const { queryParams, total, dataList } = toRefs(data);
+const { queryParams, total, dataList,companyList, isAdmin } = toRefs(data);
 const userInfo = ref()
-onMounted(()=>{
+onMounted(async ()=>{
   userInfo.value = JSON.parse(Cookies.get('userInfo'))
-  getList()
+  if(userStore.roles.includes('admin')){
+    data.isAdmin = true
+    await getCompanyList()
+  }else{
+    data.isAdmin = false
+    data.queryParams.companyId = userStore.companyId
+  }
+  await getList()
 })
 
 onUnmounted(()=>{
@@ -123,14 +104,9 @@ onUnmounted(()=>{
 
 const getList = async () => {
   loading.value = true
-  const res = await getUser(data.queryParams)
+  const res = await getSysClause(data.queryParams)
   if(res.code == 200){
-    data.dataList = res.data.list.map(item => {
-      return {
-        ...item,
-        userTypeName: item.userType === 0 ? '管理员' : item.userType === 1 ? '企业级' : item.userType === 2 ? '部门级' : item.userType === 3 ? '车间级' :'其他'
-      }
-    })
+    data.dataList = res.data || []
     data.total = res.data.total
   }else{
     ElMessage.warning(res.message)
@@ -138,24 +114,35 @@ const getList = async () => {
   loading.value = false
 }
 
-const openDialog = (type, value) => {
-  if(userInfo.value.userType === 3){
-    ElMessage.warning('车间级用户不能新增')
-    return;
+const getCompanyList = async ()=>{
+  const queryParams = {
+    pageNum: 1,
+    pageSize: 999
   }
-  dialogRef.value.openDialog(type, value);
+  const res = await getCompany(queryParams)
+  if (res.code == 200) {
+    data.companyList = res.data.list?res.data.list:[]
+    data.queryParams.companyId = data.companyList[0].id
+  } else {
+    ElMessage.warning(res.message)
+  }
+}
+
+const openDialog = (type, value) => {
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId);
 }
 
 /** 重置新增的表单以及其他数据  */
-function reset() {
+const reset= async()=> {
   data.queryParams = {
     pageNum: 1,
     pageSize: 10,
-    username: '',
-    userType: null
+    companyId: null
   }
-  getList()
+  await getCompanyList()
+  await getList()
 }
+
 const handleDelete = (val) => {
   ElMessageBox.confirm(
       '确定删除此条数据？',
@@ -166,7 +153,7 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        const res = await delUser(val.id)
+        const res = await delSysClause({id: val.id})
         if(res.code == 200){
           ElMessage.success('数据删除成功')
           await getList()

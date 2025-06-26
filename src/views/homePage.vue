@@ -138,7 +138,6 @@ function handleLogin() {
       loading.value = true;
       Cookies.set("username", loginForm.value.username, { expires: 30 });
       Cookies.set("password", encrypt(loginForm.value.password), { expires: 30 });
-
       const param = {
         username: loginForm.value.username,
         password: Base64.encode(loginForm.value.password),
@@ -211,7 +210,8 @@ getCode();
   align-items: center;
   font-family: 'AliMa';
   color: #fff;
-  font-size: 3.2rem;
+  font-size: clamp(3rem, 1.286rem + 2.68vw, 4.5rem);
+  letter-spacing: 10px;
   text-align: center;
   line-height: 1.5;
   transform: translateY(-80px);
