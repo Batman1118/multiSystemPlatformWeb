@@ -11,6 +11,32 @@
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.rules"    >
         <el-row :gutter="24">
           <el-col :span="24">
+            <el-form-item label="企业名称:" prop="companyName" v-if="state.isAdmin">
+              <el-select
+                  v-model="state.form.companyName"
+                  filterable
+                  remote
+                  :disabled="title == '查看' || !state.isAdmin"
+                  @change="selectValueCom"
+                  reserve-keyword
+                  placeholder="请输入企业名称"
+                  remote-show-suffix
+                  :remote-method="getCompanyList"
+                  style="width: 100%"
+
+              >
+                <el-option
+                    v-for="item in state.companyList"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.name"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
+        <el-row :gutter="24">
+          <el-col :span="24">
             <el-form-item label="质量目标:" prop="qualityId" >
               <el-select
                   :disabled="title === '查看'"
@@ -240,6 +266,7 @@ const state = reactive({
     qualityTargets:[],
   },
   rules: {
+    companyName: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     qualityId: [{ required: true, message: '请选择质量目标', trigger: 'blur' }],
     number: [{ required: true, message: '请输入编号', trigger: 'blur' }],
     serial: [{ required: true, message: '请输入序号', trigger: 'blur' }],
@@ -259,6 +286,8 @@ const state = reactive({
   objectList: [],
   qualityList: [],
   peopleList: [],
+  isAdmin: false,
+  companyList: [],
 })
 
 onMounted(() => {
@@ -267,30 +296,44 @@ onMounted(() => {
 });
 const openDialog = async (type, value) => {
   const userInfo = JSON.parse(Cookies.get('userInfo'))
+  state.isAdmin = userInfo.userType === 0;
   state.form.companyName = userInfo.companyName
   state.form.companyId = userInfo.companyId
-  await getQualityList()
+  if(state.isAdmin){
+    state.form.companyId = value.companyId
+    state.form.companyName = value.companyName
+  }
+    await getQualityList()
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
     state.form = JSON.parse(JSON.stringify(value));
+    if(state.isAdmin){
+      state.form.companyId = value.companyId
+      state.form.companyName = value.companyName
+    }
   }
   dialogVisible.value = true;
 }
 
 const getQualityList = async () => {
-  const res = await getObject({companyId:state.form.companyId,type: 1 });
-  if(res.code === 200){
-    state.qualityList = res.data.data.map(item => {
-      return {
-        ...item,
-        message: item.qualityTargets.map((i,index) => {
-          return  i.message
-        }).join(';')
-      }
-    })
-  }else{
-    ElMessage.warning(res.message)
+  if(state.form.companyId){
+    const res = await getObject({companyId:state.form.companyId,type: 1 });
+    if(res.code === 200){
+      state.qualityList = res.data.data.map(item => {
+        return {
+          ...item,
+          message: item.qualityTargets.map((i,index) => {
+            return  i.message
+          }).join(';')
+        }
+      })
+    }else{
+      ElMessage.warning(res.message)
+    }
+  }else {
+    state.qualityList = []
   }
+
 
 }
 const onSubmit = async () => {
@@ -356,6 +399,8 @@ const reset = () => {
     qualityTargets:[],
   }
   state.peopleList = []
+  state.companyList = []
+  state.qualityList = []
 }
 const getPeopleList = async (val)=>{
   if(val != ""){
@@ -398,6 +443,7 @@ const chooseQuality = async (val) => {
   if(res.code == 200){
     state.form.qualityTargets = res.data.map(item => {
       return {
+        id: item.id,
         message: item.message
       }
     })
@@ -407,6 +453,31 @@ const chooseQuality = async (val) => {
   }
   console.log('val',val)
 
+}
+const selectValueCom = (val) => {
+  state.form.qualityId = null
+  state.qualityList = []
+  state.form.qualityTargets = []
+  state.companyList.forEach(item => {
+    if(item.name === val){
+      state.form.companyId = item.id
+    }
+  })
+  getQualityList()
+}
+const getCompanyList = async (val)=>{
+  if(val != ""){
+    const queryParams = {
+      name: val
+    }
+    const res = await getCompany(queryParams)
+    if (res.code == 200) {
+      state.companyList = res.data.list
+
+    } else {
+      ElMessage.warning(res.message)
+    }
+  }
 }
 defineExpose({
   openDialog

@@ -2,7 +2,7 @@
   <div class="app-container">
     <div style="margin-bottom: 10px">
       <el-form style="display: flex;flex-wrap: wrap">
-        <el-form-item v-if="!data.isAdmin">
+        <el-form-item>
           <el-button
               type="primary"
               plain
