@@ -331,6 +331,7 @@ const reset = () => {
 const getPeopleList = async (val)=>{
   if(val != ""){
     const queryParams = {
+      companyId: state.form.companyId,
       name: val
     }
     const res = await getUser(queryParams)

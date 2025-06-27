@@ -436,7 +436,8 @@ const handleDelete = (val) => {
 const getPeopleList = async (val)=>{
   if(val != ""){
     const queryParams = {
-      name: val
+      name: val,
+      companyId: state.form.companyId
     }
     const res = await getUser(queryParams)
     if (res.code == 200) {
