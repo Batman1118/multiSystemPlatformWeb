@@ -14,7 +14,7 @@
               v-model="state.form.companyName"
               filterable
               remote
-              :disabled="title == '查看' || !state.isAdmin"
+              :disabled="title == '查看' || title == '编辑' || !state.isAdmin"
               @change="selectValue"
               reserve-keyword
               placeholder="请输入企业名称"

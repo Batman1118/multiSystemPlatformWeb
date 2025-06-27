@@ -16,7 +16,7 @@
                   v-model="state.form.companyName"
                   filterable
                   remote
-                  :disabled="title == '查看' ||  !state.isAdmin"
+                  :disabled="title == '查看' || title == '编辑' || !state.isAdmin"
                   @change="selectValueCom"
                   reserve-keyword
                   placeholder="请输入企业名称"
@@ -72,6 +72,7 @@
                   v-model="state.form.type"
                   placeholder="请选择质量目标级别"
                   style="width: 100%"
+                  @change="changeLevel"
               >
                 <el-option
                     v-for="item in state.levelList"
@@ -481,6 +482,11 @@ const selectValueCom = (val) => {
       state.form.companyId = item.id
     }
   })
+  getDeptList()
+}
+const changeLevel = () => {
+  // state.form.companyName = ''
+  state.form.departId = null
 }
 const getCompanyList = async (val)=>{
   if(val != ""){

@@ -16,7 +16,7 @@
                   v-model="state.form.companyName"
                   filterable
                   remote
-                  :disabled="title == '查看' || !state.isAdmin"
+                  :disabled="title == '查看' || title == '编辑' || !state.isAdmin"
                   @change="selectValueCom"
                   reserve-keyword
                   placeholder="请输入企业名称"
@@ -39,7 +39,7 @@
           <el-col :span="24">
             <el-form-item label="质量目标:" prop="qualityId" >
               <el-select
-                  :disabled="title === '查看'"
+                  :disabled="title === '查看' || title == '编辑'"
                   v-model="state.form.qualityId"
                   placeholder="请选择质量目标"
                   style="width: 100%"
