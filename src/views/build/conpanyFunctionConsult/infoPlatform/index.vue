@@ -119,14 +119,14 @@ const getCompanyList = async ()=>{
   const res = await getCompany(queryParams)
   if (res.code == 200) {
     data.companyList = res.data.list?res.data.list:[]
-    data.queryParams.companyId = data.companyList[0].id
+    // data.queryParams.companyId = data.companyList[0].id
   } else {
     ElMessage.warning(res.message)
   }
 }
 
 const openDialog = (type, value) => {
-  dialogRef.value.openDialog(type, value, data.queryParams.companyId);
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList );
 }
 
 /** 重置新增的表单以及其他数据  */

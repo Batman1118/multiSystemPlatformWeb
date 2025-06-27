@@ -12,8 +12,8 @@
         <el-form-item label="用户名:"  prop="username" v-if="state.title !== '修改密码'">
           <el-input v-model.trim="state.form.username" :disabled="state.title =='编辑' || state.title =='查看'" placeholder="请输入用户名" ></el-input>
         </el-form-item>
-        <el-form-item label="名称:"  prop="name" v-if="state.title !== '修改密码'">
-          <el-input v-model.trim="state.form.name" :disabled="disabled" placeholder="请输入公司、部门或者车间岗位名"></el-input>
+        <el-form-item label="姓名:"  prop="name" v-if="state.title !== '修改密码'">
+          <el-input v-model.trim="state.form.name" :disabled="disabled" placeholder="请输入姓名"></el-input>
         </el-form-item>
         <el-form-item label="性别:"  prop="sex" v-if="state.title !== '修改密码'">
           <el-radio-group v-model="state.form.sex"  :disabled="disabled">
@@ -259,18 +259,18 @@ const state = reactive({
     post: ''
   },
   formRules:{
-    name: [{ required: true, message: '请输入公司、部门或者车间岗位名称', trigger: 'blur' }],
+    name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
     companyName: [{ required: true, message: '请选择所在企业', trigger: 'blur' }],
     deptId: [{ required: true, message: '请选择部门', trigger: 'blur' }],
     username: [{ required: true, trigger: "blur", validator: validateUsername }],
     password: [{ required: true, validator: validatePwd, trigger: 'blur' }],
     confirmPassword: [{ required: true, validator: equalToPassword, trigger: 'blur' }],
-    phone: [{ required: true, validator: validateUserPhone, trigger: 'blur' }],
+    // phone: [{ required: true, validator: validateUserPhone, trigger: 'blur' }],
     userType: [{ required: true, message: '请选择用户类型', trigger: 'blur' }],
-    idCard: [{ required: true, message: '请输入身份证号', trigger: 'blur' }],
+    // idCard: [{ required: true, message: '请输入身份证号', trigger: 'blur' }],
     entryTime: [{ required: true, message: '请选择入职时间', trigger: 'blur' }],
     duty: [{ required: true, message: '请输入职务', trigger: 'blur' }],
-    post: [{ required: true, message: '请输入专业', trigger: 'blur' }],
+    // post: [{ required: true, message: '请输入专业', trigger: 'blur' }]
   },
   companyList: [],
   userList: [

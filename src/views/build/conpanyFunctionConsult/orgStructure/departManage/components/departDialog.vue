@@ -8,7 +8,17 @@
         :close-on-press-escape="false"
         :close-on-click-modal="false"
     >
-      <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
+      <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px">
+        <el-form-item v-if="state.isAdmin" label="企业：" prop="companyId">
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable @change="getDeptList()">
+            <el-option
+                v-for="item in state.companyList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="部门名称:"  prop="deptName">
           <el-input v-model.trim="state.form.deptName" :disabled="state.title =='查看'" placeholder="部门名称"></el-input>
         </el-form-item>
@@ -17,7 +27,7 @@
             <el-option
                 v-for="item in state.userList"
                 :key="item.id"
-                :label="item.name"
+                :label="item.username"
                 :value="item.id"
             />
           </el-select>
@@ -89,11 +99,14 @@ const state = reactive({
     delCaluseIds: [],
     companyId: null
   },
+  isAdmin: false,
+  companyList: [],
   userList: [],
   departList: [],
   sysClauseList: [],
   oldClauseList: [],
   formRules:{
+    companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     deptName: [{ required: true, message: '请输入部门名称', trigger: 'blur' }],
     leaderUserId: [{ required: true, message: '请选择负责人', trigger: 'blur' }],
     parentId: [{ required: true, message: '请选择负责部门', trigger: 'blur' }],
@@ -106,7 +119,11 @@ onMounted(() => {
 });
 const disabled = ref(false);
 const userInfo = ref()
-const openDialog = async (type, value, companyId) => {
+const openDialog = async (type, value, companyId, isAdmin, companyList) => {
+  state.isAdmin = isAdmin
+  if(isAdmin){
+    state.companyList = companyList
+  }
   await getUserList()
   await getDepartList(companyId)
   await getSysClauseList()
@@ -133,6 +150,10 @@ const getUserList = async ()=> {
     ElMessage.warning(res.message)
   }
 };
+
+const getDeptList = async ()=>{
+  await getDepartList(state.form.companyId)
+}
 
 const getDepartList = async (companyId)=> {
   const params = {

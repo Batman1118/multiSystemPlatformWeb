@@ -148,6 +148,11 @@ const changeStatus = (val)=>{
 }
 
 const confirmEdit = async ()=>{
+  if(data.form.list.length == 0){
+    data.isEdit = !data.isEdit
+    await getList()
+    return
+  }
   loading.value = true
   const res = await saveDistribution(data.form)
   if(res.code == 200){
@@ -156,6 +161,7 @@ const confirmEdit = async ()=>{
     ElMessage.warning(res.message)
   }
   loading.value = false
+  await getList()
   data.isEdit = !data.isEdit
 }
 

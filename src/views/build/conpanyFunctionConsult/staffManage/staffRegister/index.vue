@@ -62,7 +62,8 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="姓名" prop="username" align="center"  />
+      <el-table-column label="用户名" prop="username" align="center"  />
+      <el-table-column label="姓名" prop="name" align="center"  />
       <el-table-column label="身份证号" prop="idCard" align="center" />
       <el-table-column label="入职时间" prop="entryTime" align="center"/>
       <el-table-column label="部门" prop="deptName" align="center"/>
@@ -198,7 +199,7 @@ const getCompanyList = async ()=>{
   const res = await getCompany(queryParams)
   if (res.code == 200) {
     data.companyList = res.data.list?res.data.list:[]
-    data.queryParams.companyId = data.companyList[0].id
+    // data.queryParams.companyId = data.companyList[0].id
   } else {
     ElMessage.warning(res.message)
   }

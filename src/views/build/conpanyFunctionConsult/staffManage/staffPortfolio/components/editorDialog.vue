@@ -9,6 +9,16 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
+        <el-form-item v-if="state.isAdmin" label="企业：" prop="companyId">
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable>
+            <el-option
+                v-for="item in state.companyList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="员工情况介绍:"  prop="companyRoster">
           <editor v-model="state.form.companyRoster" :min-height="300"/>
         </el-form-item>
@@ -40,9 +50,11 @@ const state = reactive({
     companyId: null,
     companyRoster: '',
   },
+  companyList: [],
   isView: false,
   formRules:{
-    companyRoster: [{ required: true, message: '员工情况介绍', trigger: 'blur' }],
+    companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
+    companyRoster: [{ required: true, message: '员工情况介绍', trigger: 'blur' }]
   },
   isAdmin: false,
 })
@@ -53,7 +65,11 @@ onMounted(() => {
 
 const disabled = ref(false);
 const userInfo = ref()
-const openDialog = async (type, value, companyId) => {
+const openDialog = async (type, value, companyId, isAdmin, companyList) => {
+  state.isAdmin = isAdmin
+  if(isAdmin){
+    state.companyList = companyList
+  }
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
   if(type == 'view'){
