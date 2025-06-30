@@ -237,6 +237,9 @@ onMounted(() => {
     data.queryParams.companyId = userInfo.companyId
   }
   getList();
+  if(data.isAdmin){
+    getCompanyList()
+  }
 });
 const getList = async () => {
   loading.value = true;
@@ -282,10 +285,24 @@ const selectValue = (val) => {
 }
 
 const getCompanyList = async (val)=>{
-  if(val != ""){
+  if(val){
     loadingCompany.value = true;
     const queryParams = {
       name: val
+    }
+    const res = await getCompany(queryParams)
+    if (res.code == 200) {
+      loadingCompany.value = false;
+      data.companyList = res.data.list
+
+    } else {
+      ElMessage.warning(res.message)
+    }
+  }else{
+    loadingCompany.value = true;
+    const queryParams = {
+      pageSize: 10,
+      pageNum: 1,
     }
     const res = await getCompany(queryParams)
     if (res.code == 200) {
@@ -332,6 +349,7 @@ function reset() {
     }
   }
   getList();
+  getCompanyList()
 }
 const exportData = () => {
   if(choosedData.value && choosedData.value.length === 0){

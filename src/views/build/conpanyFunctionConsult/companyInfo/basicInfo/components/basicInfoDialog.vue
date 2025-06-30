@@ -65,7 +65,7 @@
   </div>
 </template>
 <script setup>
-import {reactive, ref, toRefs} from 'vue'
+import {onMounted, reactive, ref, toRefs} from 'vue'
 import Editor from "@/components/Editor/index.vue";
 import {ElMessage} from "element-plus";
 import {addNotice} from "@/api/backManage/notice";
@@ -109,10 +109,17 @@ const state = reactive({
   companyList: []
 })
 
+onMounted(() => {
 
+})
 const openDialog = async (type, value) => {
+
+
   const userInfo = JSON.parse(Cookies.get('userInfo'))
   state.isAdmin = userInfo.userType === 0;
+  if(state.isAdmin){
+    await   getCompanyList()
+  }
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
     state.form = JSON.parse(JSON.stringify(value));
@@ -197,9 +204,22 @@ const selectValue = (val) => {
   })
 }
 const getCompanyList = async (val)=>{
-  if(val != ""){
+  if(val){
     const queryParams = {
       name: val
+    }
+    const res = await getCompany(queryParams)
+    if (res.code == 200) {
+      state.companyList = res.data.list
+
+    } else {
+      ElMessage.warning(res.message)
+    }
+  }else {
+
+    const queryParams = {
+      pageSize: 10,
+      pageNum: 1,
     }
     const res = await getCompany(queryParams)
     if (res.code == 200) {
