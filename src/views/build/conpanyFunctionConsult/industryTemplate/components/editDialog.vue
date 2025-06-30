@@ -3,14 +3,14 @@
     <el-dialog
         v-model="dialogVisible"
         :title="state.title"
-        width="700px"
+        width="600px"
         :before-close="handleClose"
         :close-on-press-escape="false"
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
         <el-form-item v-if="state.isAdmin" label="企业：" prop="companyId">
-          <el-select v-model="state.form.companyId" placeholder="请选择" clearable>
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable style="width: 100%">
             <el-option
                 v-for="item in state.companyList"
                 :key="item.id"
@@ -23,9 +23,13 @@
           <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
         </el-form-item>
         <el-form-item label="行业:" prop="industryType">
-          <el-select v-model="state.form.industryType" placeholder="请选择" clearable>
-            <el-option key="1" label="化工" :value="1"></el-option>
-            <el-option key="2" label="安防" :value="2"></el-option>
+          <el-select v-model="state.form.industryId" placeholder="请选择" clearable style="width: 100%">
+            <el-option
+                v-for="item in state.industryList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+            </el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="模板文件:" prop="filePath">
@@ -71,7 +75,7 @@ const state = reactive({
   form: {
     id: null,
     templateName: '',
-    industryType: '',
+    industryId: '',
     filePath: '',
     format: '',
     companyId: null
@@ -79,11 +83,12 @@ const state = reactive({
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
-    industryType: [{ required: true, message: '请选择行业类型', trigger: 'blur' }],
+    industryId: [{ required: true, message: '请选择行业类型', trigger: 'blur' }],
     filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
   },
   isAdmin: false,
   companyList: [],
+  industryList: [],
   uploadUrl: import.meta.env.VITE_APP_BASE_API + '/system/common/uploadFile',
   header: {
     Authorization: getToken()
