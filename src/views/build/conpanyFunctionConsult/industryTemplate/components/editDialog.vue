@@ -211,6 +211,7 @@ const handleClose = () => {
     format: '',
     companyId: null
   }
+  state.fileList = []
   superRef.value.clearValidate();
   superRef.value.resetFields()
   dialogVisible.value = false;
