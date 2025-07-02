@@ -380,6 +380,10 @@ const onSubmit = async () => {
     if(title.value === '新增'){
       console.log('sta',state.form)
       const {id, ...data} = JSON.parse(JSON.stringify(state.form))
+      if(data.qualityTargets && data.qualityTargets.length == 0){
+        ElMessage.warning('请填写质量目标')
+        return
+      }
       const res = await addObjective(data)
       if(res.code === 200){
         ElMessage({
@@ -395,6 +399,10 @@ const onSubmit = async () => {
       dialogVisible.value = false;
     }else if(title.value === '编辑'){
       const {...data} = JSON.parse(JSON.stringify(state.form))
+      if(data.qualityTargets && data.qualityTargets.length == 0){
+        ElMessage.warning('请填写质量目标')
+        return
+      }
       const res = await editObject(data)
       if(res.code === 200){
         ElMessage({
