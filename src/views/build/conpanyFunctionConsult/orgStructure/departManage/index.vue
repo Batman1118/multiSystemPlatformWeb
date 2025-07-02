@@ -18,7 +18,7 @@
         <el-form-item >
           <el-button v-if="isAdmin" type="primary" @click="getList">查询</el-button>
           <el-button v-if="isAdmin" type="primary" plain @click="reset">重置</el-button>
-          <el-button type="primary" @click="initDistribute">生成智能分配表</el-button>
+          <el-button type="primary" @click="initDistribute">生成职能分配表</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -219,6 +219,7 @@ const getDeptDetail = async (deptId)=>{
         tableData.tableData = sortResponsibilities(res.data.sysDeptResponsibilitys.map(i=>{
           return {
             ...i,
+            leader: i.leader || '',
             evidenceMaterials: i.evidenceMaterials || '',
             managementDocuments: i.managementDocuments || '',
             technicalDocuments: i.technicalDocuments || '',
@@ -226,15 +227,16 @@ const getDeptDetail = async (deptId)=>{
           }
         }))
       }else{
-        tableData.tableData = [...data.firstFive,...res.data.sysDeptResponsibilitys.map(i=>{
+        tableData.tableData = [...data.firstFive,...res.data.sysDeptResponsibilitys,...data.lastTwo].map(i=>{
           return {
             ...i,
+            leader: i.leader || '',
             evidenceMaterials: i.evidenceMaterials || '',
             managementDocuments: i.managementDocuments || '',
             technicalDocuments: i.technicalDocuments || '',
             existingRecords: i.existingRecords || '',
           }
-        }),...data.lastTwo]
+        })
       }
       return tableData
     }else{

@@ -11,7 +11,7 @@ import usePermissionStore from '@/store/modules/permission'
 
 NProgress.configure({ showSpinner: false });
 
-const whiteList = ['/homePage','/fillForm','/checkProgress','/certPdf'];
+const whiteList = ['/homePage'];
 
 router.beforeEach((to, from, next) => {
   NProgress.start()
@@ -36,7 +36,6 @@ router.beforeEach((to, from, next) => {
                 router.addRoute(route) // 动态添加可访问路由表
               }
             })
-            console.log(to.fullPath,"to.fullPath")
             if (to.fullPath == '/index') {
               // 当登录之后，直接通过ip地址和端口号访问时，跳转到第一个路由页面indexPage
               let pathIndex = ''

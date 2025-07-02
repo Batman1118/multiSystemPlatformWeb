@@ -116,8 +116,6 @@ onMounted(() => {
   if(data.isAdmin){
     getCompanyList()
   }
-
-
 });
 const getList = async () => {
   loading.value = true;

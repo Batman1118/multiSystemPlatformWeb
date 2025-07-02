@@ -116,7 +116,6 @@ onMounted(async ()=>{
     data.queryParams.companyId = userStore.companyId
     data.form.companyId = userStore.companyId
   }
-  await getDeptList()
   await getList()
 })
 
@@ -175,13 +174,14 @@ const arraySpanMethod = ({
     if (columnIndex === 0) {
       return [1, 1]
     } else if(columnIndex === 1){
-      return [1,8]
+      return [1,900]
     }
   }
 }
 
 const getList = async () => {
   loading.value = true
+  await getDeptList()
   const res = await getDistribution(data.queryParams)
   if(res.code == 200){
     data.dataList = res.data
@@ -254,13 +254,14 @@ const openDialog = (type, value) => {
 }
 
 /** 重置新增的表单以及其他数据  */
-function reset() {
+const reset= async()=> {
   data.queryParams = {
     pageNum: 1,
     pageSize: 10,
     companyId: null
   }
-  getList()
+  await getCompanyList()
+  await getList()
 }
 const handleDelete = (val) => {
   ElMessageBox.confirm(

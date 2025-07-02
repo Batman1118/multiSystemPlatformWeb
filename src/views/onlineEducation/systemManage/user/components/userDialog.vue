@@ -122,12 +122,10 @@ import {reactive, ref, toRefs, defineEmits, nextTick, onMounted} from 'vue'
 import { View } from "@element-plus/icons-vue";
 import scorllSelect from '@/components/scrollSelect/index.vue'
 import {ElMessage} from "element-plus";
-import {verifyPhone, verifyPwd, verifyUsername} from "../../../../../utils/validate";
+import {verifyPhone, verifyPwd, verifyUsername} from "@/utils/validate";
 import { checkUserName, checkPhone } from "@/api/login"
 import {addUser, editUser, getUserById, resetPwd} from "@/api/onlineEducation/user"
 import {Base64} from "js-base64"
-import {resetUserPwd} from "../../../../../api/sysUsers";
-import {getInstitutionDetail} from "@/api/backManage/insitution";
 import {getCompany} from "@/api/onlineEducation/company";
 import {get} from "@vueuse/core";
 import {getUser} from "@/api/onlineEducation/user";

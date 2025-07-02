@@ -53,21 +53,6 @@ export const constantRoutes = [
     hidden: true
   },
   {
-    path: '/fillForm',
-    component: () => import('@/views/safetyReview/expertManage/fillForm/index.vue'),
-    hidden: true
-  },
-  {
-    path: '/certPdf',
-    component: () => import('@/views/certificatePdf'),
-    hidden: true
-  },
-  {
-    path: '/checkProgress',
-    component: () => import('@/views/safetyReview/expertManage/checkProgress/index.vue'),
-    hidden: true
-  },
-  {
     path: '/chapters',
     component: Layout,
     redirect: '/chapters',
