@@ -206,9 +206,13 @@ const getCompanyList = async ()=>{
 }
 
 const getAllList = async () => {
-  let params = data.queryParams
-  params.pageSize = 999
-  const res = await getUser(params)
+  const res = await getUser({
+    pageNum: 1,
+    pageSize: 999,
+    username: '',
+    userType: null,
+    companyId: null
+  })
   if(res.code == 200){
     data.expertData = res.data.list.map((item,index) => {
       return {
