@@ -71,6 +71,13 @@ export function updateSysClause(data) {
         data: data
     })
 }
+export function uploadTemplate(data) {
+    return request({
+        url: '/company/industryTemplate/upload',
+        method: 'post',
+        data: data
+    })
+}
 
 export function delSysClause(params) {
     return request({

@@ -19,8 +19,14 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="模板名称:" prop="templateName">
-          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
+        <el-form-item label="章节:" prop="chapter">
+          <el-input v-model.trim="state.form.chapter" :disabled="state.title =='查看'" placeholder="章节"></el-input>
+        </el-form-item>
+        <el-form-item label="文件记录:" prop="templateName">
+          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="文件记录"></el-input>
+        </el-form-item>
+        <el-form-item label="分类:" prop="type">
+          <el-input v-model.trim="state.form.type" :disabled="state.title =='查看'" placeholder="分类"></el-input>
         </el-form-item>
         <el-form-item label="行业:" prop="industryType">
           <el-select v-model="state.form.industryType" placeholder="请选择" clearable style="width: 100%">
@@ -32,7 +38,7 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="模板文件:" prop="filePath">
+        <el-form-item label="模板:" prop="filePath">
           <el-upload accept=".doc,.docx" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
@@ -80,13 +86,17 @@ const state = reactive({
     filePath: '',
     fileName: '',
     format: '',
-    companyId: null
+    companyId: null,
+    type: '',
+    chapter: ''
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
-    templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
+    templateName: [{ required: true, message: '请输入文件记录', trigger: 'blur' }],
     industryType: [{ required: true, message: '请选择行业类型', trigger: 'blur' }],
-    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
+    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }],
+    chapter: [{ required: true, message: '请输入章节', trigger: 'blur' }],
+    type: [{ required: true, message: '请输入分类', trigger: 'blur' }],
   },
   isAdmin: false,
   companyList: [],
@@ -223,7 +233,9 @@ const handleClose = () => {
     filePath: '',
     fileName: '',
     format: '',
-    companyId: null
+    companyId: null,
+    type: '',
+    chapter: ''
   }
   state.fileList = []
   superRef.value.clearValidate();

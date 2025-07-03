@@ -281,6 +281,7 @@ function reset() {
     }
     choosedData.value = []
     data.companyList = [];
+    getCompanyList()
   }else {
     data.queryParams = {
       companyId: data.queryParams.companyId,
@@ -291,7 +292,7 @@ function reset() {
     }
   }
   getList();
-  getCompanyList()
+
 }
 const exportData = () => {
   if(choosedData.value && choosedData.value.length === 0){
