@@ -310,6 +310,8 @@ const reset = () => {
 }
 const getPeopleList = async ()=> {
   const queryParams = {
+    pageNum: 1,
+    pageSize: 9999,
     companyId: state.form.companyId
   }
   const res = await getUser(queryParams)
