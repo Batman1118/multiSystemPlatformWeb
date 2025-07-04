@@ -10,7 +10,7 @@
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules" label-position="top" label-width="150px" >
         <el-form-item label="企业名称:" prop="companyId" v-if="state.isAdmin">
-          <el-select v-model="state.form.companyId" placeholder="请选择" clearable style="width: 100%" :disabled="title == '查看' || title == '编辑' || !state.isAdmin">
+          <el-select v-model="state.form.companyId" filterable placeholder="请选择" clearable style="width: 100%" :disabled="title == '查看' || title == '编辑' || !state.isAdmin">
             <el-option
                 v-for="item in state.companyList"
                 :key="item.id"
