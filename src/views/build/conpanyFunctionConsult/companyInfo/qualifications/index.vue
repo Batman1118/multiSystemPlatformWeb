@@ -11,24 +11,13 @@
             >新增</el-button>
           </el-form-item>
           <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
-            <el-select
-                v-model="data.queryParams.companyName"
-                filterable
-                remote
-                @change="selectValue"
-                reserve-keyword
-                placeholder="请输入企业名称"
-                remote-show-suffix
-                :remote-method="getCompanyList"
-                :loading="loadingCompany"
-                style="width: 240px"
-            >
+            <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
               <el-option
                   v-for="item in data.companyList"
                   :key="item.id"
                   :label="item.name"
-                  :value="item.name"
-              />
+                  :value="item.id">
+              </el-option>
             </el-select>
           </el-form-item>
           <el-form-item v-if="data.isAdmin">
@@ -147,47 +136,21 @@ const searchClick = () => {
   getList();
 }
 const openDialog = (type, value) => {
-  noticeRef.value.openDialog(type, value);
+  noticeRef.value.openDialog(type, value,data.companyList);
 }
-const selectValue = (val) => {
-  data.companyList.forEach(item => {
-    if(item.name === val){
-      data.queryParams.companyId = item.id
-    }
-  })
-}
-
-const getCompanyList = async (val)=>{
-  if(val){
-    loadingCompany.value = true;
-    const queryParams = {
-      name: val
-    }
-    const res = await getCompany(queryParams)
-    if (res.code == 200) {
-      loadingCompany.value = false;
-      data.companyList = res.data.list
-
-    } else {
-      ElMessage.warning(res.message)
-    }
-  }else{
-    loadingCompany.value = true;
-    const queryParams = {
-      pageSize: 10,
-      pageNum: 1,
-    }
-    const res = await getCompany(queryParams)
-    if (res.code == 200) {
-      loadingCompany.value = false;
-      data.companyList = res.data.list
-
-    } else {
-      ElMessage.warning(res.message)
-    }
+const getCompanyList = async ()=>{
+  const queryParams = {
+    pageNum: 1,
+    pageSize: 999
+  }
+  const res = await getCompany(queryParams)
+  if (res.code == 200) {
+    data.companyList = res.data.list?res.data.list:[]
+    // data.queryParams.companyId = data.companyList[0].id
+  } else {
+    ElMessage.warning(res.message)
   }
 }
-
 const handleSizeChange = (val) => {
   data.queryParams.pageSize = val
   getList()
@@ -207,6 +170,7 @@ function reset() {
   choosedData.value = []
   data.companyList = [];
   getList();
+  getCompanyList()
 
 }
 const exportData = () => {

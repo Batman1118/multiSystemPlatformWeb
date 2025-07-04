@@ -9,25 +9,14 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules" label-width="150px" >
-        <el-form-item label="企业名称:" prop="companyName" v-if="state.isAdmin">
-          <el-select
-              v-model="state.form.companyName"
-              filterable
-              remote
-              :disabled="title == '查看' || title == '编辑' || !state.isAdmin"
-              @change="selectValue"
-              reserve-keyword
-              placeholder="请输入企业名称"
-              remote-show-suffix
-              :remote-method="getCompanyList"
-              style="width: 100%"
-          >
+        <el-form-item label="企业名称:" prop="companyId" v-if="state.isAdmin">
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable style="width: 100%" :disabled="title == '查看' || title == '编辑' || !state.isAdmin">
             <el-option
                 v-for="item in state.companyList"
                 :key="item.id"
                 :label="item.name"
-                :value="item.name"
-            />
+                :value="item.id">
+            </el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="取得资质证书名称:" prop="certificateName" >
@@ -106,7 +95,7 @@ const state = reactive({
     fileName: ''
   },
   formRules:{
-    companyName: [{ required: true, message: '请选择企业', trigger: 'blur' }],
+    companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     certificateName:[{ required: true, message: '请输入取得资质证书名称', trigger: 'blur' }],
     certificateNum:[{ required: true, message: '请输入证书编号', trigger: 'blur' }],
     effectiveTime:[{ required: true, message: '请选择截止日期', trigger: 'blur' }],
@@ -122,11 +111,11 @@ const state = reactive({
 })
 
 
-const openDialog = async (type, value) => {
+const openDialog = async (type, value,companyList) => {
   const userInfo = JSON.parse(Cookies.get('userInfo'))
   state.isAdmin = userInfo.userType === 0;
   if(state.isAdmin){
-    await   getCompanyList()
+    state.companyList = companyList
   }
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
@@ -269,7 +258,7 @@ const getCompanyList = async (val)=>{
     }
   }else{
     const queryParams = {
-      pageSize: 10,
+      pageSize: 999,
       pageNum: 1,
     }
     const res = await getCompany(queryParams)

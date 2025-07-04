@@ -9,25 +9,14 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules" label-position="top" label-width="150px" >
-        <el-form-item label="企业名称:" prop="companyName" v-if="state.isAdmin">
-          <el-select
-              v-model="state.form.companyName"
-              filterable
-              remote
-              :disabled="title == '查看' || title == '编辑' || !state.isAdmin"
-              @change="selectValue"
-              reserve-keyword
-              placeholder="请输入企业名称"
-              remote-show-suffix
-              :remote-method="getCompanyList"
-              style="width: 100%"
-          >
+        <el-form-item label="企业名称:" prop="companyId" v-if="state.isAdmin">
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable style="width: 100%" :disabled="title == '查看' || title == '编辑' || !state.isAdmin">
             <el-option
                 v-for="item in state.companyList"
                 :key="item.id"
                 :label="item.name"
-                :value="item.name"
-            />
+                :value="item.id">
+            </el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="1.企业的基本情况，主要包括：法人证书编号，所属部门、法人代表姓名、身份证号、职务、人员总数、技术人员数、不良情况记录、保密等资质。" prop="basic" >
@@ -112,13 +101,13 @@ const state = reactive({
 onMounted(() => {
 
 })
-const openDialog = async (type, value) => {
+const openDialog = async (type, value,companyList) => {
 
 
   const userInfo = JSON.parse(Cookies.get('userInfo'))
   state.isAdmin = userInfo.userType === 0;
   if(state.isAdmin){
-    await   getCompanyList()
+   state.companyList = companyList
   }
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
@@ -195,40 +184,6 @@ const reset = () => {
 
   }
   state.companyList = []
-}
-const selectValue = (val) => {
-  state.companyList.forEach(item => {
-    if(item.name === val){
-      state.form.companyId = item.id
-    }
-  })
-}
-const getCompanyList = async (val)=>{
-  if(val){
-    const queryParams = {
-      name: val
-    }
-    const res = await getCompany(queryParams)
-    if (res.code == 200) {
-      state.companyList = res.data.list
-
-    } else {
-      ElMessage.warning(res.message)
-    }
-  }else {
-
-    const queryParams = {
-      pageSize: 10,
-      pageNum: 1,
-    }
-    const res = await getCompany(queryParams)
-    if (res.code == 200) {
-      state.companyList = res.data.list
-
-    } else {
-      ElMessage.warning(res.message)
-    }
-  }
 }
 defineExpose({
   openDialog
