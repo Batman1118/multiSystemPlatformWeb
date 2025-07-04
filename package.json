@@ -23,6 +23,7 @@
     "@wangeditor/editor-for-vue": "^5.1.12",
     "@wangeditor/plugin-upload-attachment": "^1.1.0",
     "axios": "0.27.2",
+    "docx-preview": "^0.3.5",
     "docxtemplater": "^3.63.2",
     "echarts": "5.4.0",
     "element-plus": "2.2.27",

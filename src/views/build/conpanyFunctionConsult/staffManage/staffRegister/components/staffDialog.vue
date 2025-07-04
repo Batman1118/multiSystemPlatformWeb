@@ -43,9 +43,9 @@
         </el-form-item>
         <el-form-item label="用户类型:" v-if="state.title !== '修改密码'" prop="userType">
           <el-radio-group v-model="state.form.userType"  :disabled="disabled" @change="changeType" v-if="state.title == '新增'">
-            <el-radio :label="0" v-if="state.currentUserType == 0">管理员</el-radio>
-            <el-radio :label="1" v-if="state.currentUserType == 0 ">企业级</el-radio>
-            <el-radio :label="2" v-if="state.currentUserType == 1 ">部门级</el-radio>
+            <el-radio :label="0" v-if="state.currentUserType == 0">系统管理员</el-radio>
+            <el-radio :label="1" v-if="state.currentUserType == 0 ">企业管理员</el-radio>
+            <el-radio :label="2" v-if="state.currentUserType == 1 ">企业用户</el-radio>
             <el-radio :label="3" v-if="!state.isAdmin">车间（岗位）级</el-radio>
             <el-radio :label="4" v-if="state.currentUserType == 0">其他</el-radio>
           </el-radio-group>

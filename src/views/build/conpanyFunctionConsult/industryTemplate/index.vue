@@ -48,13 +48,14 @@
       <el-table-column label="行业" prop="industryName" align="center" />
       <el-table-column label="模板" prop="fileName" align="center">
         <template #default="scope">
-          <el-link  style="" type="primary" @click="downloadFile(scope.row)">{{scope.row.fileName}}</el-link>
+          <el-link  style="" type="primary" @click="openFile(scope.row.filePath)">{{scope.row.fileName}}</el-link>
         </template>
       </el-table-column>
 
       <el-table-column label="分类" prop="type" align="center" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
+          <el-button link type="primary" @click="downloadFile(scope.row)">下载</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
         </template>
@@ -122,6 +123,7 @@ import useUserStore from "@/store/modules/user";
 import axios from "axios";
 import {getToken} from "@/utils/auth";
 import {getIndustry} from "@/api/system/industry";
+import {renderAsync} from "docx-preview";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
@@ -181,7 +183,36 @@ onMounted(async ()=>{
 onUnmounted(()=>{
 
 })
+const openFile = async(path)=>{
+  try {
+    // 1. 获取文件
+    const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);
+    const arrayBuffer = await response.arrayBuffer();
+    // 2. 创建新窗口
+    const win = window.open('', '_blank')
+    win.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>预览</title>
+          <style>
+            body { margin: 20px; font-family: Arial; }
+            .docx-container { width: 100%; height: 100%; }
+          </style>
+        </head>
+        <body>
+          <div id="container" class="docx-container"></div>
+        </body>
+      </html>
+    `);
+    // 3. 渲染 DOCX
+    await renderAsync(arrayBuffer, win.document.getElementById('container'));
 
+  } catch (error) {
+    console.error('预览失败:', error);
+    alert(`预览失败: ${error.message}`);
+  }
+}
 const getList = async () => {
   loading.value = true
   const res = await getIndustryTemp(data.queryParams)

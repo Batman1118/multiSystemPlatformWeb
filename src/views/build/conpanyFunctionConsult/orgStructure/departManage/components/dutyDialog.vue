@@ -203,7 +203,7 @@ const state = reactive({
   oldResponsibilityList: [],
   formRules:{
     personNum: [{ required: true, message: '请输入部门人数', trigger: 'blur' }],
-    internalAuditors: [{ required: true, message: '请选择内审员', trigger: 'blur' }],
+    // internalAuditors: [{ required: true, message: '请选择内审员', trigger: 'blur' }],
     responsibilities: [{ required: true, message: '请输入部门职责', trigger: 'blur' }]
   },
   firstFive: [

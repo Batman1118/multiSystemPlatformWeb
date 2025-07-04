@@ -45,7 +45,7 @@ import DictTag from '@/components/DictTag'
 
 import preReClick from "@/utils/preReClick";
 
-import vue3JsonExcel   from 'vue3-json-excel';
+import vue3JsonExcel from 'vue3-json-excel';
 
 
 import { Boot } from '@wangeditor/editor'

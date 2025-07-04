@@ -27,14 +27,18 @@
       <el-table-column label="序号" type="index" align="center" width="80" />
       <el-table-column label="部门名称" prop="deptName" align="center"  />
       <el-table-column label="负责人" prop="leaderName" align="center" />
-      <el-table-column label="主要负责部门" prop="parentName" align="center"/>
+      <el-table-column label="主要负责部门" prop="parentName" align="center">
+        <template #default="scope">
+            <span>
+              {{scope.row.sysDeptManageVoList?.map(i=>i.subDeptName).join('、')}}
+            </span>
+        </template>
+      </el-table-column>
       <el-table-column label="部门涉及条款" prop="userTypeName" align="center" width="150">
         <template #default="scope">
-          <div v-if="scope.row.caluseVO1List">
-            <div v-for="(item,index) in scope.row.caluseVO1List" :key="index">
-              {{ item.clauseNum + ' ' + item.content}}
-            </div>
-          </div>
+            <span>
+              {{scope.row.caluseVO1List?.map(i=>i.clauseNum).join('、')}}
+            </span>
         </template>
       </el-table-column>
       <el-table-column label="部门职责表" prop="userTypeName" align="center" width="150">

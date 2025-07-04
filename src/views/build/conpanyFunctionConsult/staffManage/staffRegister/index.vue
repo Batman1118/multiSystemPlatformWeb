@@ -214,7 +214,7 @@ const getAllList = async () => {
     companyId: null
   })
   if(res.code == 200){
-    data.expertData = res.data.list.map((item,index) => {
+    data.expertData = res.data.list?.map((item,index) => {
       return {
         ...item,
         index: index + 1,

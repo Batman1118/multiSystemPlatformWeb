@@ -32,12 +32,13 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="主要负责部门:" prop="parentId">
+        <el-form-item label="主要负责部门:" prop="childDeptIds">
           <el-select
               clearable
-              v-model="state.form.parentId"
+              v-model="state.form.childDeptIds"
               :disabled="state.title =='查看'"
               filterable
+              multiple
               placeholder="主要负责部门"
               style="width: 100%"
           >
@@ -68,6 +69,12 @@
             />
           </el-select>
         </el-form-item>
+        <el-form-item label="是否加入职能分配表" prop="responsType">
+          <el-radio-group v-model="state.form.responsType"  :disabled="disabled">
+            <el-radio :label="1">是</el-radio>
+            <el-radio :label="2">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
       </el-form>
       <template #footer v-if="state.title !='查看'">
         <span class="dialog-footer">
@@ -96,7 +103,9 @@ const state = reactive({
     parentId: null,
     caluseVO1List: [],
     delCaluseIds: [],
-    companyId: null
+    companyId: null,
+    responsType: 1,
+    childDeptIds: []
   },
   isAdmin: false,
   companyList: [],
@@ -109,7 +118,7 @@ const state = reactive({
     deptName: [{ required: true, message: '请输入部门名称', trigger: 'blur' }],
     // leaderUserId: [{ required: true, message: '请选择负责人', trigger: 'blur' }],
     // parentId: [{ required: true, message: '请选择负责部门', trigger: 'blur' }],
-    caluseVO1List: [{ required: true, message: '请选择涉及条款', trigger: 'blur' }],
+    // caluseVO1List: [{ required: true, message: '请选择涉及条款', trigger: 'blur' }],
   }
 })
 
@@ -135,7 +144,8 @@ const openDialog = async (type, value, companyId, isAdmin, companyList) => {
       }
     });
     state.oldClauseList = value.caluseVO1List
-    console.log(state.oldClauseList,'old')
+    state.form.childDeptIds = value.sysDeptManageVoList?.map(i=>i.subDeptId)
+    state.form.responsType = Number(value.responsType)
   }else{
     state.form.companyId = companyId
   }
@@ -143,7 +153,7 @@ const openDialog = async (type, value, companyId, isAdmin, companyList) => {
 }
 
 const getUserList = async ()=> {
-  const res = await listUser()
+  const res = await listUser({pageIndex: 1,pageSize: 999})
   if(res.code == 200){
     state.userList = res.data.list?res.data.list:[]
   }else{
@@ -215,7 +225,9 @@ const handleClose = () => {
     parentId: null,
     caluseVO1List: [],
     delCaluseIds: [],
-    companyId: null
+    companyId: null,
+    responsType: 1,
+    childDeptIds: []
   }
 
   superRef.value.clearValidate();
