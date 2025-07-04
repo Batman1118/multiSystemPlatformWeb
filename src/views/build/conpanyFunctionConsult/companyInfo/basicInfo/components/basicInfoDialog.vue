@@ -84,7 +84,7 @@ const state = reactive({
     resource: '',
   },
   formRules:{
-    companyName: [{ required: true, message: '请选择企业', trigger: 'blur' }],
+    companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     basic: [{ required: true, message: '请输入', trigger: 'blur' }],
     introduce:[{ required: true, message: '请输入', trigger: 'blur' }],
     target: [{ required: true, message: '请输入', trigger: 'blur' }],
