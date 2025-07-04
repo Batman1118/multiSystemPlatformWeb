@@ -309,6 +309,9 @@ const reset = () => {
   state.qualityList = []
 }
 const getPeopleList = async ()=> {
+  if(state.isAdmin && (state.form.companyId == 0 || state.form.companyId == null)){
+    return
+  }
   const queryParams = {
     pageNum: 1,
     pageSize: 9999,
