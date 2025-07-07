@@ -11,7 +11,7 @@
 <!--          >新增</el-button>-->
 <!--        </el-form-item>-->
         <el-form-item v-if="isAdmin" label="企业：" >
-          <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
+          <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable @change="getList">
             <el-option
                 v-for="item in companyList"
                 :key="item.id"
@@ -84,8 +84,8 @@ const data = reactive({
     {clauseNum: '4.4', content: '质量管理体系及其过程',manage: false,represent: true},
     {clauseNum: '5', content: '领导作用'},
     {clauseNum: '5.1', content: '领导作用和承诺',manage: true,represent: false},
-    {clauseNum: '5.2', content: '方针',manage: true,represent: false},
-    {clauseNum: '5.3', content: '组织内的角色、职责和权限',manage: true,represent: false},
+    {clauseNum: '5.2', content: '质量方针',manage: true,represent: false},
+    {clauseNum: '5.3', content: '组织的岗位、职责和权限',manage: true,represent: false},
     {clauseNum: '6', content: ''},
     {clauseNum: '6.1', content: '应对风险和机遇的措施',manage: true,represent: false},
     {clauseNum: '6.2', content: '质量目标及其实现的策划',manage: false,represent: true},
@@ -196,6 +196,7 @@ const confirmEdit = async ()=>{
     return
   }
   loading.value = true
+  data.form.companyId = data.queryParams.companyId
   const res = await saveDistribution(data.form)
   if(res.code == 200){
     ElMessage.success(res.message)
@@ -229,6 +230,9 @@ const getList = async () => {
   const res = await getDistribution(data.queryParams)
   if(res.code == 200){
     data.dataList = res.data
+    if(!data.dataList || data.dataList.length == 0){
+      ElMessage.warning('该企业暂无部门信息')
+    }
     for(let item of data.caluseList){
       const sameNum = data.dataList.filter(i=>i.clauseNum == item.clauseNum).map(j=> {
           return {
