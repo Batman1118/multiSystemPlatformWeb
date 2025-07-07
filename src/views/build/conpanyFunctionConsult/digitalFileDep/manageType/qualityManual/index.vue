@@ -43,7 +43,7 @@
       </el-table-column>
     </el-table>
 <!--    <org-tree :data="companyInfo.deptList" />-->
-    <button @click="exportOrgChart">导出组织架构图</button>
+<!--    <button @click="exportOrgChart">导出组织架构图</button>-->
     <pagination
         v-show="total > 0"
         :total="total"

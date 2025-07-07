@@ -70,7 +70,20 @@ export default {
                 relative_urls: false,
                 remove_script_host: true,
                 statusbar: false,
-                images_upload_handler: async (blobInfo, success, failure) => {
+              font_formats: '默认字体=default;' +
+                  'Arial=arial,helvetica,sans-serif;' +
+                  '楷体=KaiTi, "Kai", serif;' +
+                  '圆体=Microsoft YaHei UI, sans-serif;' +
+                  '思源宋体=Source Han Serif SC, serif;' +
+                  '宋体=SimSun, NSimSun, "Songti SC", serif;' +  // Windows宋体
+                  '新宋体=NSimSun, serif;' +
+                  '黑体=SimHei, "Microsoft YaHei", "PingFang SC", sans-serif;' + // Windows黑体
+                  '微软雅黑=Microsoft YaHei, sans-serif;' +
+                  '仿宋=FangSong, "Fang", serif;',
+
+              // 字体样式应用到文本时使用 <span> 而非 <font>
+              inline_styles: true,
+              images_upload_handler: async (blobInfo, success, failure) => {
                     const formData = new FormData(); // 和后端协商后用formData格式进行传参
                     formData.append("file", blobInfo.blob());// 传递的参数
                     formData.append("Authorization", getToken());// token值
