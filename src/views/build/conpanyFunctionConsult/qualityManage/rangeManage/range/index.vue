@@ -592,6 +592,7 @@ const showFile = (e) => {
         max-width: 600px;
         margin-top: 20px;
         height: 100%;
+        max-height: 1200px;
         box-shadow: 8px 0 15px rgba(0,21,41,0.08);
         overflow: auto;  /* 确保出现滚动条 */
       }

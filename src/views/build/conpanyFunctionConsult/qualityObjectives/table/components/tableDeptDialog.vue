@@ -38,6 +38,7 @@
                     :key="item.id"
                     :label="item.message"
                     :value="item.id"
+                    :title="item.message"
                 />
               </el-select>
             </el-form-item>

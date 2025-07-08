@@ -32,12 +32,14 @@
                   placeholder="请选择质量目标"
                   style="width: 100%"
                   @change="chooseQuality"
+                  :popper-append-to-body="false"
               >
                 <el-option
                     v-for="item in state.qualityList"
                     :key="item.id"
                     :label="item.message"
                     :value="item.id"
+                    :title="item.message"
                 />
               </el-select>
             </el-form-item>
@@ -404,4 +406,5 @@ defineExpose({
     align-items: flex-start;
   }
 }
+
 </style>

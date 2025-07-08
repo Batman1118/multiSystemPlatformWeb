@@ -26,20 +26,21 @@
         <el-row :gutter="24">
           <el-col :span="24">
             <el-form-item label="质量目标:" prop="qualityId" >
-              <el-select
-                  :disabled="title === '查看' || title == '编辑'"
-                  v-model="state.form.qualityId"
-                  placeholder="请选择质量目标"
-                  style="width: 100%"
-                  @change="chooseQuality"
-              >
-                <el-option
-                    v-for="item in state.qualityList"
-                    :key="item.id"
-                    :label="item.message"
-                    :value="item.id"
-                />
-              </el-select>
+                <el-select
+                    :disabled="title === '查看' || title == '编辑'"
+                    v-model="state.form.qualityId"
+                    placeholder="请选择质量目标"
+                    style="width: 100%"
+                    @change="chooseQuality"
+                >
+                  <el-option
+                      v-for="item in state.qualityList"
+                      :key="item.id"
+                      :label="item.message"
+                      :value="item.id"
+                      :title="item.message"
+                  />
+                </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -201,6 +202,7 @@ const dialogVisible = ref(false);
 const title = ref("");
 const busRef = ref();
 const length = ref()
+const selectPopperClass = "max-width-select";
 const emit = defineEmits(["getList"]);
 const dataRef = ref();
 const state = reactive({
