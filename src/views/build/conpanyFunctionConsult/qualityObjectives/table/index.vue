@@ -343,7 +343,9 @@ const startGeneration = async () => {
     item.tableData = item.qualityTargets.map((i,index) => {
       return {
         ...i,
-        nuum: index+1
+        nuum: index+1,
+        nuumRowSpan:`${i.qualityTargetMesses.length}cm`,
+        messageRowSpan:`${i.qualityTargetMesses.length}cm`,
       }
     })
     try {

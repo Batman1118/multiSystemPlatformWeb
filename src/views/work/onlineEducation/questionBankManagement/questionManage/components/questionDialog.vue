@@ -160,10 +160,10 @@ const state = reactive({
       id: 3,
       name: '判断题'
     },
-    {
-      id: 4,
-      name: '简答题'
-    }
+    // {
+    //   id: 4,
+    //   name: '简答题'
+    // }
   ],
   optionItem: {
     analyze: '',

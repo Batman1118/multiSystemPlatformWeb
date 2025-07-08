@@ -208,66 +208,66 @@
             </el-radio-group>
           </div>
         </div>
-        <div  style="display: flex">
-          <div class="group">
-            <div>
-              简答：<el-input style="max-width: 40px" v-model="state.form.easyNum"></el-input>&nbsp;题
-            </div>
-            <div style="margin-left: 20px">
-              每题：<el-input style="max-width: 40px" v-model="state.form.easyScore"></el-input>&nbsp;分
-            </div>
-          </div>
-          <div class="group" >
-            <div>
-              共&nbsp;
-              <span style="max-width: 30px" v-show="state.form.easyNum && state.form.easyScore">{{state.form.easyNum * state.form.easyScore}}</span>
-              <!--              <span v-else></span>-->
-              &nbsp;分
-            </div>
-            <el-select
-                clearable
-                v-model="state.form.easyBankName"
-                filterable
-                remote
-                reserve-keyword
-                placeholder="请输入简答题库"
-                remote-show-suffix
-                :remote-method="getBankList"
-                style="width: 160px;margin: 0 20px"
-                @change="selectEasyValue"
-            >
-              <el-option
-                  v-for="item in state.bankList"
-                  :key="item.id"
-                  :label="item.name"
-                  :value="item.name"
-              />
-            </el-select>
+<!--        <div  style="display: flex">-->
+<!--          <div class="group">-->
+<!--            <div>-->
+<!--              简答：<el-input style="max-width: 40px" v-model="state.form.easyNum"></el-input>&nbsp;题-->
+<!--            </div>-->
+<!--            <div style="margin-left: 20px">-->
+<!--              每题：<el-input style="max-width: 40px" v-model="state.form.easyScore"></el-input>&nbsp;分-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="group" >-->
+<!--            <div>-->
+<!--              共&nbsp;-->
+<!--              <span style="max-width: 30px" v-show="state.form.easyNum && state.form.easyScore">{{state.form.easyNum * state.form.easyScore}}</span>-->
+<!--              &lt;!&ndash;              <span v-else></span>&ndash;&gt;-->
+<!--              &nbsp;分-->
+<!--            </div>-->
 <!--            <el-select-->
 <!--                clearable-->
-<!--                v-model="state.form.easyBankId"-->
+<!--                v-model="state.form.easyBankName"-->
+<!--                filterable-->
+<!--                remote-->
+<!--                reserve-keyword-->
+<!--                placeholder="请输入简答题库"-->
+<!--                remote-show-suffix-->
+<!--                :remote-method="getBankList"-->
 <!--                style="width: 160px;margin: 0 20px"-->
-<!--                v-loadMoreNew:[reselectSingle]="handleScroll"-->
-<!--                :popper-class="reselectSingle.name"-->
-<!--                class="item-width"-->
-<!--                placeholder="请选择简答题题库"-->
+<!--                @change="selectEasyValue"-->
 <!--            >-->
 <!--              <el-option-->
-<!--                  v-for="item in state.bankListSingle"-->
+<!--                  v-for="item in state.bankList"-->
 <!--                  :key="item.id"-->
 <!--                  :label="item.name"-->
-<!--                  :value="item.id"-->
+<!--                  :value="item.name"-->
 <!--              />-->
 <!--            </el-select>-->
-            <el-radio-group v-model="state.form.easyMethod"  >
-              <el-radio :label="1" style="max-width: 30px">随机</el-radio>
-              <el-radio :label="2" style="max-width: 30px">顺序</el-radio>
-            </el-radio-group>
-            <el-radio-group v-model="state.form.easyRebuild" style="margin-left: 30px" >
-              <el-radio :label="1" v-if="title === '编辑'" style="max-width: 30px">重新出题</el-radio>
-            </el-radio-group>
-          </div>
-        </div>
+<!--&lt;!&ndash;            <el-select&ndash;&gt;-->
+<!--&lt;!&ndash;                clearable&ndash;&gt;-->
+<!--&lt;!&ndash;                v-model="state.form.easyBankId"&ndash;&gt;-->
+<!--&lt;!&ndash;                style="width: 160px;margin: 0 20px"&ndash;&gt;-->
+<!--&lt;!&ndash;                v-loadMoreNew:[reselectSingle]="handleScroll"&ndash;&gt;-->
+<!--&lt;!&ndash;                :popper-class="reselectSingle.name"&ndash;&gt;-->
+<!--&lt;!&ndash;                class="item-width"&ndash;&gt;-->
+<!--&lt;!&ndash;                placeholder="请选择简答题题库"&ndash;&gt;-->
+<!--&lt;!&ndash;            >&ndash;&gt;-->
+<!--&lt;!&ndash;              <el-option&ndash;&gt;-->
+<!--&lt;!&ndash;                  v-for="item in state.bankListSingle"&ndash;&gt;-->
+<!--&lt;!&ndash;                  :key="item.id"&ndash;&gt;-->
+<!--&lt;!&ndash;                  :label="item.name"&ndash;&gt;-->
+<!--&lt;!&ndash;                  :value="item.id"&ndash;&gt;-->
+<!--&lt;!&ndash;              />&ndash;&gt;-->
+<!--&lt;!&ndash;            </el-select>&ndash;&gt;-->
+<!--            <el-radio-group v-model="state.form.easyMethod"  >-->
+<!--              <el-radio :label="1" style="max-width: 30px">随机</el-radio>-->
+<!--              <el-radio :label="2" style="max-width: 30px">顺序</el-radio>-->
+<!--            </el-radio-group>-->
+<!--            <el-radio-group v-model="state.form.easyRebuild" style="margin-left: 30px" >-->
+<!--              <el-radio :label="1" v-if="title === '编辑'" style="max-width: 30px">重新出题</el-radio>-->
+<!--            </el-radio-group>-->
+<!--          </div>-->
+<!--        </div>-->
         <span class="group" style="margin-bottom: 20px">共计：
           {{state.form.judgeNum * state.form.judgeScore+state.form.multiNum * state.form.multiScore+state.form.singleNum * state.form.singleScore+state.form.easyNum * state.form.easyScore}}
           &nbsp;分</span>
