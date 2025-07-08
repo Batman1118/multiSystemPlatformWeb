@@ -9,6 +9,15 @@ export function getDepart(params) {
     })
 }
 
+export function getDepartByPage(params) {
+    return request({
+        url: '/system/dept/pageList',
+        method: 'get',
+        params: params
+    })
+}
+
+
 export function saveDepart(data) {
     return request({
         url: '/system/dept/save',

@@ -132,6 +132,12 @@ const downloadFile = (path)=>{
 }
 
 const openFile = async(path)=>{
+  const ext = path.split('.').pop().toLowerCase();
+  if (ext === 'doc') {
+    alert('暂不支持.doc文件预览，请下载后打开');
+    window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
+    return
+  }
   try {
     // 1. 获取文件
     const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);

@@ -244,7 +244,7 @@ const getDeptData = async (val) => {
   }
 }
 const getDeptList = async (id) => {
-  const res = await getDepart({pageNum: 1, pageSize: 999, companyId: id})
+  const res = await getDepart({pageNum: 1, pageSize: 999, responsType: 1, companyId: id})
   if(res.code == 200){
     data.deptList.children[0].children = res.data
   }else{
