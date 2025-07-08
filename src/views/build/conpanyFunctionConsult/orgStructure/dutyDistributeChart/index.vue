@@ -140,7 +140,10 @@ const data = reactive({
     {clauseNum: '9.1.3', content: '分析和评价'},
     {clauseNum: '9.2', content: '内部审核'},
     {clauseNum: '9.3', content: '管理评审'},
-    {clauseNum: '10', content: '持续改进'}
+    {clauseNum: '10', content: '持续改进'},
+    {clauseNum: '10.1', content: '总则'},
+    {clauseNum: '10.2', content: '不合格和纠正措施'},
+    {clauseNum: '10.3', content: '持续改进'}
   ],
   form: {
     companyId: null,
