@@ -32,7 +32,7 @@
       <el-table-column label="序号" type="index" align="center" width="80"/>
       <el-table-column label="质量手册" prop="fileName" align="center">
         <template #default="scope">
-          <el-button link type="primary" @click="initFile(scope.row.companyName)">{{scope.row.companyName + scope.row.qualityName + '.docx'}}</el-button>
+          <el-button link type="primary" @click="initFile(scope.row)">{{scope.row.companyName + scope.row.qualityName + '.docx'}}</el-button>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
