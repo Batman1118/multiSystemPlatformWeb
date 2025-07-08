@@ -65,6 +65,8 @@ import editDialog from './components/editDialog.vue'
 import useUserStore from "@/store/modules/user";
 import {getStandardTemp,delStandardTemp} from "@/api/standardSys/standardSys";
 import {renderAsync} from "docx-preview";
+import {removeToken} from "@/utils/auth";
+import {isRelogin} from "@/utils/request";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
@@ -101,8 +103,11 @@ onUnmounted(()=>{
 const openFile = async(path)=>{
   const ext = path.split('.').pop().toLowerCase();
   if (ext === 'doc') {
-    alert('暂不支持.doc文件预览，请下载后打开');
-    window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
+    ElMessageBox.confirm('暂不支持线上预览.doc文件，是否下载查看？', '提示', { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning' }).then(() => {
+      window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
+    }).catch(() => {
+      console.log('取消预览')
+    });
     return
   }
   try {
