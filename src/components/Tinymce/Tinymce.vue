@@ -12,6 +12,7 @@
 import tinymce from "tinymce/tinymce";
 import Editor from "@tinymce/tinymce-vue";
 import { upload } from "@/api/backManage/notice";
+import 'tinymce-paragraphspacing'
 import "tinymce/themes/silver";
 import "tinymce/themes/silver/theme";
 import "tinymce/icons/default/icons";
@@ -46,11 +47,11 @@ export default {
         },
         plugins: {
             type: [String, Array],
-            default: "upfile lists image table  wordcount  fullscreen  "
+            default: " paragraphspacing upfile lists image  table  wordcount  fullscreen  "
         },
         toolbar: {
             type: [String, Array],
-            default: " styleselect fontsizeselect | undo redo |  upfile image  bold italic | fontselect |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | lists  insertfile  table | removeformat fullscreen  "
+            default: " styleselect fontsizeselect paragraphspacing  |  upfile image  bold italic | fontselect   |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent |  undo redo | lists  insertfile  table | removeformat fullscreen  "
         }
     },
     data() {

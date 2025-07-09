@@ -77,7 +77,7 @@
               <el-input  v-model="state.form.companyName" disabled></el-input>
             </el-form-item>
             <el-form-item  label="部门名称:" prop="departId" v-else-if="state.form.type == 2">
-<!--              <el-cascader v-model="state.form.departId" :options="state.deptList"  />-->
+<!--              <el-cascader v-model="state.form.departId" :disabled="title === '查看'" :options="state.deptList"  />-->
               <el-select
                   :disabled="title === '查看'"
                   v-model="state.form.departId"
