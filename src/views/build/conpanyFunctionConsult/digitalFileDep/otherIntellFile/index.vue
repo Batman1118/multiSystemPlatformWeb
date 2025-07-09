@@ -111,9 +111,9 @@ const openFile = async(path)=>{
   try {
     // 1. 获取文件
     const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);
-    const arrayBuffer = await response.arrayBuffer();
+    const arrayBuffer = await response.arrayBuffer()
     // 2. 创建新窗口
-    const win = window.open('', '_blank');
+    const win = window.open('', '_blank')
     win.document.write(`
       <!DOCTYPE html>
       <html>
