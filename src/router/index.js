@@ -53,6 +53,11 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/certPdf',
+    component: () => import('@/views/certificatePdf'),
+    hidden: true
+  },
+  {
     path: '/courseManage',
     component: Layout,
     redirect: '/onlineEducation/courseManage',

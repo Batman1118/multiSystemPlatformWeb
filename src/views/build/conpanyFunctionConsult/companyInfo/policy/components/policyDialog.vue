@@ -18,7 +18,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="质量方针:" v-if="showEditor"  required>
-          <t-editor style="width: 800px" ref="myEditor" :value="state.noticeForm.policy" ></t-editor>
+          <t-editor style="width: 800px" ref="myEditor" :toolbar="toolbar" :value="state.noticeForm.policy" ></t-editor>
         </el-form-item>
         <el-form-item label="质量方针:" v-else>
           <div class="ql-container ql-snow" style="height: 500px;width: 100%;margin-top: 10px;" >
@@ -56,6 +56,7 @@ import {getCompany} from "@/api/onlineEducation/company";
 const emit = defineEmits(["getList"]);
 
 const dialogVisible = ref(false);
+const toolbar = ref('fontsizeselect | undo redo')
 const title = ref("");
 const noticeRef = ref();
 const fileList = ref([]);

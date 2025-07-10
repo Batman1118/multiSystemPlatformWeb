@@ -12,7 +12,7 @@
 import tinymce from "tinymce/tinymce";
 import Editor from "@tinymce/tinymce-vue";
 import { upload } from "@/api/backManage/notice";
-// import 'tinymce-paragraphspacing'
+import 'tinymce-paragraphspacing'
 import "tinymce/themes/silver";
 import "tinymce/themes/silver/theme";
 import "tinymce/icons/default/icons";
@@ -51,7 +51,7 @@ export default {
         },
         toolbar: {
             type: [String, Array],
-            default: " fontsizeselect | undo redo "
+            default: " styleselect fontsizeselect paragraphspacing | upfile image bold italic | fontselect |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | undo redo | lists insertfile table | removeformat fullscreen  "
         }
     },
     data() {

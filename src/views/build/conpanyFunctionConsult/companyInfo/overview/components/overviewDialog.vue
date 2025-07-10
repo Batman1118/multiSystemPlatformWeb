@@ -19,7 +19,7 @@
                 </el-select>
               </el-form-item>
                 <el-form-item label="企业概括:" v-if="showEditor"  required>
-                    <t-editor style="width: 800px" ref="myEditor" :value="state.noticeForm.companySummary" ></t-editor>
+                    <t-editor style="width: 800px" ref="myEditor" :toolbar="toolbar" :value="state.noticeForm.companySummary" ></t-editor>
                 </el-form-item>
                 <el-form-item label="企业概括:" v-else>
                     <div class="ql-container ql-snow" style="height: 500px;width: 100%;margin-top: 10px;" >
@@ -57,6 +57,7 @@ const emit = defineEmits(["getList"]);
 
 const dialogVisible = ref(false);
 const title = ref("");
+const toolbar = ref('fontsizeselect | undo redo')
 const noticeRef = ref();
 const fileList = ref([]);
 const myEditor = ref();
