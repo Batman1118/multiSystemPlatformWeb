@@ -507,12 +507,12 @@ const selectValueDep = async (val) => {
   state.form.qualityId = null
   state.qualityList = []
   state.form.qualityTargets = []
-  state.form.fictionId = null
-  state.form.fictionName = ''
-  state.form.checkId = null
-  state.form.checkName = ''
-  state.form.ratifyId = null
-  state.form.ratifyName = ''
+  // state.form.fictionId = null
+  // state.form.fictionName = ''
+  // state.form.checkId = null
+  // state.form.checkName = ''
+  // state.form.ratifyId = null
+  // state.form.ratifyName = ''
   await getQualityList()
 }
 const addObject = (val) => {
