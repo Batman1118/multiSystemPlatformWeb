@@ -352,6 +352,9 @@ const getQualityList = async () => {
 
 }
 const getDeptList = async () => {
+  if(state.isAdmin && (state.form.companyId == 0 || state.form.companyId == null)){
+    return
+  }
   const param = {
     pageNum: 1,
     pageSize: 999,
@@ -485,6 +488,7 @@ const chooseQuality = async (val) => {
 
 }
 const selectValueCom = (val) => {
+  state.form.departId = null
   state.form.qualityId = null
   state.qualityList = []
   state.form.qualityTargets = []
@@ -499,6 +503,7 @@ const selectValueCom = (val) => {
       state.form.companyId = item.id
     }
   })
+  getDeptList()
   getQualityList()
   getPeopleList()
 }
