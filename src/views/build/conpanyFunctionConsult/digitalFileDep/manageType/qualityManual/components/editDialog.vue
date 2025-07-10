@@ -9,20 +9,10 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
-        <el-form-item v-if="state.isAdmin" label="企业：" prop="companyId">
-          <el-select v-model="state.form.companyId" placeholder="请选择" clearable>
-            <el-option
-                v-for="item in state.companyList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.id">
-            </el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="模板名称:" prop="templateName">
-          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
-        </el-form-item>
-        <el-form-item label="模板文件:" prop="filePath">
+<!--        <el-form-item label="手册名称:" prop="qualityName">-->
+<!--          <el-input v-model.trim="state.form.qualityName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>-->
+<!--        </el-form-item>-->
+        <el-form-item label="上传手册:" prop="filePath">
           <el-upload accept=".doc,.docx" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
@@ -49,6 +39,7 @@ import {getCompany} from "@/api/onlineEducation/company";
 import {addIndustryTemp, updateIndustryTemp, updateInfoPlatforms} from "@/api/staffManage/staff";
 import {getToken} from "@/utils/auth";
 import {delPic} from "@/api/onlineEducation/banner";
+import {addStandardQuality} from "@/api/standardSys/standardSys";
 
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
@@ -64,17 +55,16 @@ const state = reactive({
   title: '',
   form: {
     id: null,
-    templateName: '',
+    qualityName: '质量手册',
     filePath: '',
     format: '',
     companyId: null
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
-    templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
+    qualityName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
     filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
   },
-  isAdmin: false,
   companyList: [],
   uploadUrl: import.meta.env.VITE_APP_BASE_API + '/system/common/uploadFile',
   header: {
@@ -87,27 +77,10 @@ onMounted(() => {
 
 });
 
-const openDialog = async (type, value,companyId, isAdmin, companyList) => {
-  state.isAdmin = isAdmin
-  if(isAdmin){
-    state.companyList = companyList
-  }
-  state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
-  state.form.companyId = companyId
-  if(state.title == '编辑'||state.title == '查看'){
-    Object.keys(state.form).forEach(key => {
-      if (key in value) {
-        state.form[key] = value[key]
-      }
-    })
-    if(value.filePath) {
-      const obj = {
-        url: value.filePath,
-        name: '模板文件'
-      }
-      state.fileList = [obj]
-    }
-  }
+const openDialog = async (type, value) => {
+  state.title = '上传'
+  state.form.id = value.id
+  state.form.companyId = value.companyId
   dialogVisible.value = true
 }
 
@@ -115,27 +88,14 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
 const onSubmit = async () => {
   const valid = await superRef.value.validate();
   if(valid){
-    if(state.title == '新增'){
-      const {id,...data} = state.form
-      const res = await addIndustryTemp(data)
-      if(res.code == 200){
-        ElMessage.success(res.message)
-        emit('getList')
-        handleClose()
-        dialogVisible.value = false;
-      }else{
-        ElMessage.warning(res.message)
-      }
+    const res = await addStandardQuality(state.form)
+    if(res.code == 200){
+      ElMessage.success(res.message)
+      emit('getList')
+      handleClose()
+      dialogVisible.value = false;
     }else{
-      const res = await updateIndustryTemp(state.form)
-      if(res.code == 200){
-        ElMessage.success(res.message)
-        emit('getList')
-        handleClose()
-        dialogVisible.value = false;
-      }else{
-        ElMessage.warning(res.message)
-      }
+      ElMessage.warning(res.message)
     }
   }
 }
@@ -192,8 +152,7 @@ const handleRemove = async (file, uploadFiles) => {
 const handleClose = () => {
   state.form = {
     id: null,
-    templateName: '',
-    industryType: '',
+    qualityName: '质量手册',
     filePath: '',
     format: '',
     companyId: null

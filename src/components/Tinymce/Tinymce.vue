@@ -12,7 +12,7 @@
 import tinymce from "tinymce/tinymce";
 import Editor from "@tinymce/tinymce-vue";
 import { upload } from "@/api/backManage/notice";
-import 'tinymce-paragraphspacing'
+// import 'tinymce-paragraphspacing'
 import "tinymce/themes/silver";
 import "tinymce/themes/silver/theme";
 import "tinymce/icons/default/icons";
@@ -51,7 +51,7 @@ export default {
         },
         toolbar: {
             type: [String, Array],
-            default: " styleselect fontsizeselect paragraphspacing  |  upfile image  bold italic | fontselect   |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent |  undo redo | lists  insertfile  table | removeformat fullscreen  "
+            default: " fontsizeselect | undo redo "
         }
     },
     data() {
@@ -65,7 +65,7 @@ export default {
                 content_css: '/tinymce/skins/content/default/content.css',
                 height: this.height? this.height : 500, // 编辑器高度
                 branding: false, // 是否禁用“Powered by TinyMCE”
-                menubar: true, // 顶部菜单栏显示
+                menubar: false, // 顶部菜单栏显示
                 plugins: this.plugins,
                 toolbar: this.toolbar,
                 relative_urls: false,

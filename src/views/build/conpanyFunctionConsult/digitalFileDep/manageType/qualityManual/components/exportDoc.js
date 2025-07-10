@@ -62,7 +62,7 @@ function processRichText(html) {
         });
     });
 
-    return result.join('\n\n'); // 用两个换行符分隔段落
+    return result.join('\n'); // 用两个换行符分隔段落
 }
 
 function convertTreeToHtml(data) {

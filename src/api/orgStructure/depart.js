@@ -9,6 +9,14 @@ export function getDepart(params) {
     })
 }
 
+export function getDeptTreeList(params) {
+    return request({
+        url: '/system/dept/treeList',
+        method: 'get',
+        params: params
+    })
+}
+
 export function getDepartByPage(params) {
     return request({
         url: '/system/dept/pageList',
