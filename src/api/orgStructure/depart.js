@@ -88,6 +88,14 @@ export function getDistribution(params) {
     })
 }
 
+export function getFunctionalRemarkList(params) {
+    return request({
+        url: '/system/dept/functionalRemarkList',
+        method: 'get',
+        params: params
+    })
+}
+
 export function saveDistribution(data) {
     return request({
         url: '/system/dept/saveFunctionalDistribution',

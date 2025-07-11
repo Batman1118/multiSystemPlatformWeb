@@ -110,17 +110,17 @@
             </el-input>
           </template>
         </el-table-column>
-        <el-table-column label="相关证据材料" prop="evidenceMaterials" align="center">
-          <template #default="scope">
-            <el-input
-                v-model.trim="scope.row.evidenceMaterials"
-                size="large"
-                type="textarea"
-                style="width: 100%;"
-            >
-            </el-input>
-          </template>
-        </el-table-column>
+<!--        <el-table-column label="相关证据材料" prop="evidenceMaterials" align="center">-->
+<!--          <template #default="scope">-->
+<!--            <el-input-->
+<!--                v-model.trim="scope.row.evidenceMaterials"-->
+<!--                size="large"-->
+<!--                type="textarea"-->
+<!--                style="width: 100%;"-->
+<!--            >-->
+<!--            </el-input>-->
+<!--          </template>-->
+<!--        </el-table-column>-->
         <el-table-column label="现有管理类文件" prop="managementDocuments" align="center" width="150">
           <template #default="scope">
             <el-input

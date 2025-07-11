@@ -56,6 +56,12 @@
         <el-form-item label="部门名称:"  prop="deptName">
           <el-input v-model.trim="state.form.deptName" :disabled="state.title =='查看'" placeholder="部门名称"></el-input>
         </el-form-item>
+        <el-form-item label="是否是管理层:"  prop="deptType" v-if="state.title !== '修改密码'">
+          <el-radio-group v-model="state.form.deptType"  :disabled="disabled">
+            <el-radio :label="1">是</el-radio>
+            <el-radio :label="0">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
         <el-form-item label="负责人:" prop="leaderUserId">
           <el-select clearable v-model="state.form.leaderUserId" :disabled="state.title =='查看'" filterable placeholder="负责人" style="width: 100%">
             <el-option
@@ -140,7 +146,8 @@ const state = reactive({
     companyId: null,
     responsType: 1,
     childDeptIds: [],
-    orderNum: 0
+    orderNum: 0,
+    deptType: 0
   },
   isAdmin: false,
   companyList: [],
@@ -182,6 +189,7 @@ const openDialog = async (type, value, companyId, isAdmin, companyList) => {
     state.oldClauseList = value.caluseVO1List
     state.form.childDeptIds = value.sysDeptManageVoList?.map(i=>i.subDeptId)
     state.form.responsType = Number(value.responsType)
+    state.form.deptType = Number(value.deptType)
   }else{
     if(value.deptId && value.companyId){
       state.form.parentId = value.deptId
@@ -270,7 +278,8 @@ const handleClose = () => {
     companyId: null,
     responsType: 1,
     childDeptIds: [],
-    orderNum: 0
+    orderNum: 0,
+    deptType: 0
   }
 
   superRef.value.clearValidate();
