@@ -103,7 +103,6 @@ const { queryParams, total, dataList } = toRefs(data);
 const userType = ref()
 onMounted(async ()=>{
   const userInfo = JSON.parse(Cookies.get('userInfo'))
-  console.log("userInfo",userInfo)
   userType.value = userInfo.userType
   if(userInfo.userType === 0){
     data.isAdmin = true;

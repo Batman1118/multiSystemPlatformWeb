@@ -2,6 +2,7 @@ import { login, logout, getInfo } from '@/api/login'
 import { getToken, setToken, removeToken } from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 import Cookies from "js-cookie";
+import { defineStore } from 'pinia'
 import {getUserById} from "@/api/onlineEducation/user";
 const useUserStore = defineStore(
   'user',

@@ -58,6 +58,11 @@ export const constantRoutes = [
     hidden: true
   },
   {
+    path: '/menuPage',
+    component: () => import('@/views/menuPage'),
+    hidden: true
+  },
+  {
     path: '/courseManage',
     component: Layout,
     redirect: '/onlineEducation/courseManage',

@@ -146,14 +146,18 @@ function handleLogin() {
         identity: loginForm.value.role
       }
       userStore.login(param).then(() => {
-        const query = route.query;
-        const otherQueryParams = Object.keys(query).reduce((acc, cur) => {
-          if (cur !== "redirect") {
-            acc[cur] = query[cur];
-          }
-          return acc;
-        }, {});
-        router.push({ path: redirect.value || "/", query: otherQueryParams });
+        if (redirect.value) {
+          const query = route.query;
+          const otherQueryParams = Object.keys(query).reduce((acc, cur) => {
+            if (cur !== "redirect") {
+              acc[cur] = query[cur];
+            }
+            return acc;
+          }, {});
+          router.push({ path: redirect.value || "/", query: otherQueryParams });
+        } else {
+          router.push({ path: "/menuPage" });
+        }
       }).catch(() => {
         loading.value = false;
         // 重新获取验证码
