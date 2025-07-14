@@ -29,7 +29,14 @@ const data = reactive({
 })
 const {info} = toRefs(data)
 onMounted(()=>{
-  data.info = route.query
+  if(route.query.type == 'inter'){
+    data.info.name = route.query.paperName
+    data.info.stuName = route.query.personName
+    data.info.number = route.query.certifity
+    data.info.companyName = route.query.companyName
+  }else {
+    data.info = route.query
+  }
   console.log(' data.info', data.info)
   nextTick(()=>{
     getPdf()
@@ -37,7 +44,7 @@ onMounted(()=>{
 })
 
 function getPdf() {
-  let title = data.info.name + '证书'
+  let title = data.info.stuName + '_' + data.info.name + '合格证书'
   htmlToPdf(title);
 }
 

@@ -24,6 +24,7 @@ import "tinymce/plugins/link";
 import "tinymce/plugins/wordcount";
 import "tinymce/plugins/fullscreen";
 import "../../../public/tinymce/plugins/upfile/index";
+import "../../../public/tinymce/plugins/formatpainter/plugin.min";
 import {getToken} from "@/utils/auth";
 // import "tinymce/plugins/upfile";
 // import "tinymce/plugins/attachment";
@@ -47,11 +48,11 @@ export default {
         },
         plugins: {
             type: [String, Array],
-            default: " paragraphspacing upfile lists image  table  wordcount  fullscreen  "
+            default: "formatpainter paragraphspacing upfile lists image  table  wordcount  fullscreen  "
         },
         toolbar: {
             type: [String, Array],
-            default: " styleselect fontsizeselect paragraphspacing | upfile image bold italic | fontselect |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | undo redo | lists insertfile table | removeformat fullscreen  "
+            default: " styleselect fontsizeselect paragraphspacing formatpainter | upfile image bold italic | fontselect |alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | undo redo | lists insertfile table | removeformat fullscreen  "
         }
     },
     data() {
@@ -81,6 +82,7 @@ export default {
                   '黑体=SimHei, "Microsoft YaHei", "PingFang SC", sans-serif;' + // Windows黑体
                   '微软雅黑=Microsoft YaHei, sans-serif;' +
                   '仿宋=FangSong, "Fang", serif;',
+              fontsize_formats: "8pt 10pt 12pt 13pt 14pt 18pt 24pt 36pt",
 
               // 字体样式应用到文本时使用 <span> 而非 <font>
               inline_styles: true,
