@@ -328,7 +328,6 @@ const startGeneration = async () => {
   let name = ''
   data.forEach(item => {
     name = ''
-    console.log('item',item)
     if(item.type == 1){
       templatePath.value = '/tableCompanyExample.docx'
       name = item.companyName
@@ -340,7 +339,6 @@ const startGeneration = async () => {
     const year = now.getFullYear()
     const month = (now.getMonth() +1).toString().padStart(2, '0');
     item.nowDate = year + '-' + month
-    console.log('item.qualityTargets',item.qualityTargets)
     item.tableData = item.qualityTargets.map((i,index) => {
       return{
         ...i,
