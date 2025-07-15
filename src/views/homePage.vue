@@ -154,7 +154,7 @@ function handleLogin() {
             }
             return acc;
           }, {});
-          router.push({ path: redirect.value || "/", query: otherQueryParams });
+          router.push({ path: redirect.value || "/menuPage", query: otherQueryParams });
         } else {
           router.push({ path: "/menuPage" });
         }
