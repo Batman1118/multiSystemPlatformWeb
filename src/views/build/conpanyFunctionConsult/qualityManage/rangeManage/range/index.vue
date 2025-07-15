@@ -272,7 +272,7 @@ const isTextOverflow = (text) => {
 const handleTree = (val) => {
   const traverse = (nodes, currentPath = '') => {
     nodes.forEach((node, index) => {
-      node.name = `${node.number} ${node.mess}`;
+      node.mess= `${node.number} ${node.mess}`;
       // 递归处理子节点（传递当前序号路径）
       if (node.children && node.children.length) {
         traverse(node.children, node.number);
@@ -299,7 +299,7 @@ const getCompanyList = async (val)=>{
   }else {
     loadingCompany.value = true;
     const queryParams = {
-      pageSize: 10,
+      pageSize: 100,
       pageNum: 1,
     }
     const res = await getCompany(queryParams)
