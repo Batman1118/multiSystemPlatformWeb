@@ -143,8 +143,9 @@ onMounted(async ()=>{
     data.isAdmin = false
     data.queryParams.companyId = userStore.companyId
   }
-  await getCompanyList()
+
   if(data.isAdmin){
+    await getCompanyList()
     data.queryParams.companyId = data.companyList[0].id
     data.queryParams.companyName = data.companyList[0].name
   }

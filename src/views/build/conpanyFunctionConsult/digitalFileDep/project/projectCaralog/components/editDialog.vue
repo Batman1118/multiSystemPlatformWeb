@@ -88,9 +88,9 @@ const openDialog = async (type, value,companyId, isAdmin,flag) => {
     })
   }
   state.form.companyId = companyId
-  if(isAdmin){
+
     await getTreeselect()
-  }
+
   dialogVisible.value = true
 }
 
