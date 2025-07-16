@@ -68,7 +68,7 @@
       <el-table-column label="职称" prop="positional" align="center"/>
       <el-table-column label="人员类别" prop="personType" align="center">
         <template #default="scope">
-          {{ scope.row.personType == 1?'技术':'管理' }}
+          {{ scope.row.personType == 1?'技术':scope.row.personType == 2?'管理':'行政' }}
         </template>
       </el-table-column>
       <el-table-column label="身份证号" prop="idCard" align="center" />

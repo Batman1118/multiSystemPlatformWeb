@@ -31,6 +31,7 @@
           <el-radio-group v-model="state.form.personType"  :disabled="disabled">
             <el-radio :label="1">技术</el-radio>
             <el-radio :label="2">管理</el-radio>
+            <el-radio :label="3">行政</el-radio>
           </el-radio-group>
         </el-form-item>
         <el-form-item label="身份证号:"  prop="idCard" v-if="state.title !== '修改密码'">
