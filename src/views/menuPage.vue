@@ -355,7 +355,7 @@ function logout() {
   }
   &:hover::before {
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.05) 100%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(50,50,50,0.05) 100%);
   }
 }
 

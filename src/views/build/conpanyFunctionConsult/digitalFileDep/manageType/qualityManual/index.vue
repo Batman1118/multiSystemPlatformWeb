@@ -80,7 +80,7 @@ import {
   getStandardDetail,
   getStandardQuality
 } from "@/api/standardSys/standardSys";
-import {getDepart, getDistribution, getSysClause} from "@/api/orgStructure/depart";
+import {getDepart, getDistribution, getFunctionalRemarkList, getSysClause} from "@/api/orgStructure/depart";
 
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
@@ -249,6 +249,24 @@ const getInfo = async (val) => {
   }
 }
 
+const getRemarksList = async (companyId)=> {
+  const res = await getFunctionalRemarkList({companyId: companyId})
+  if(res.code == 200){
+    const originRemark = res.data
+    for(let item of originRemark){
+      const foundObj = data.caluseList.find(i=>i.clauseNum == item.clauseNum)
+      if(foundObj){
+        foundObj.remark = item.remark
+      }
+    }
+    data.companyInfo.remarks = originRemark.map(i=>{
+      return `${i.clauseNum}：${i.remark}`
+    }).join('；')
+  }else{
+    ElMessage.warning(res.message)
+  }
+}
+
 const transToTableData=(duties,deptList)=>{
   // 步骤1：获取所有唯一的部门和条款编号
   // const allDeptNames = [...new Set(duties.map(item => item.deptName))];
@@ -295,6 +313,7 @@ const initFile = async (val) => {
     try {
       await getDeptList(val)
       await getInfo(val)
+      await getRemarksList(val.companyId)
       // 2. 等待DOM更新完成
       await nextTick();
 

@@ -75,7 +75,7 @@
               </el-input>
             </el-form-item>
 
-            <span v-else>{{ remarkForm.tableData[scope.$index].remark }}</span>
+            <span v-else>{{ remarkForm?.tableData?.[scope.$index]?.remark || '' }}</span>
           </div>
         </template>
       </el-table-column>
@@ -238,7 +238,7 @@ const confirmEdit = async ()=>{
       return {
         companyId: data.queryParams.companyId,
         clauseNum: i.clauseNum,
-        remark: i.remark
+        remark: i.remark.trim()
       }
     })
     if(data.form.list.length == 0  && data.form.remarks.length == 0){
@@ -310,6 +310,7 @@ const getList = async () => {
   data.remarkForm = {
     tableData: JSON.parse(JSON.stringify(data.caluseList))
   }
+  console.log(data.remarkForm,5555555)
   loading.value = false
 }
 

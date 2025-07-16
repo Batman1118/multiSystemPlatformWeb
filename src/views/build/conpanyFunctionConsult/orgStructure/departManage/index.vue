@@ -24,7 +24,7 @@
     </div>
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" border row-key="deptId" :default-expand-all="true" :tree-props="{ children: 'children', hasChildren: 'hasChildren' }">
-      <el-table-column label="部门名称" prop="deptName" align="center" width="220"/>
+      <el-table-column label="组织机构名称" prop="deptName" align="center" width="220"/>
       <el-table-column label="排序" prop="orderNum" align="center" width="60"/>
       <el-table-column label="负责人" prop="leaderName" align="center" width="80"/>
 <!--      <el-table-column label="主要负责部门" prop="parentName" align="center">-->
