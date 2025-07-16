@@ -311,7 +311,7 @@ function logout() {
   height: 280px;
   background-color: #ffffff;
   border-radius: 4px;
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1),
   box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   transform-style: preserve-3d;
   cursor: pointer;
@@ -355,7 +355,7 @@ function logout() {
   }
   &:hover::before {
     border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(50,50,50,0.05) 100%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(20,20,20,0.05) 100%);
   }
 }
 

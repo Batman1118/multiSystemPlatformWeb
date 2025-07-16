@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogVisible"
         :title="state.title"
-        width="700px"
+        width="50%"
         :before-close="handleClose"
         :close-on-press-escape="false"
         :close-on-click-modal="false"
