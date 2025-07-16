@@ -146,7 +146,7 @@ function handleLogin() {
         identity: loginForm.value.role
       }
       userStore.login(param).then(() => {
-        if (redirect.value) {
+        if (redirect.value && redirect.value !== '/index') {
           const query = route.query;
           const otherQueryParams = Object.keys(query).reduce((acc, cur) => {
             if (cur !== "redirect") {
@@ -154,7 +154,7 @@ function handleLogin() {
             }
             return acc;
           }, {});
-          router.push({ path: redirect.value || "/menuPage", query: otherQueryParams });
+          router.push({ path: redirect.value, query: otherQueryParams });
         } else {
           router.push({ path: "/menuPage" });
         }
