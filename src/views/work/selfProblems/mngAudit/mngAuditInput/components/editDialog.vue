@@ -31,10 +31,10 @@
           <el-input v-model.trim="state.form.reviewName" :disabled="state.title =='查看'" placeholder="文件名称"></el-input>
         </el-form-item>
         <el-form-item label="文件:" prop="filePath">
-          <el-upload accept=".doc,.docx" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
+          <el-upload accept=".doc,.docx,.pptx,.ppt,.pdf" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
-              <div class="el-upload__tip">支持上传.doc、.docx格式文档，尺寸小于5M，最多可上传1张</div>
+              <div class="el-upload__tip">支持上传.doc、.docx、.pptx、.ppt、.pdf格式文件，尺寸小于8M，最多可上传1份</div>
             </template>
           </el-upload>
         </el-form-item>
@@ -178,10 +178,10 @@ const showTip =()=>{
   });
 }
 const picSize = async (rawFile) => {
-  if(rawFile.size / 1024 / 1024 > 5){
+  if(rawFile.size / 1024 / 1024 > 8){
     ElMessage({
       type: 'warning',
-      message: '文件大小不能超过5M'
+      message: '文件大小不能超过8M'
     });
     return false
   }
