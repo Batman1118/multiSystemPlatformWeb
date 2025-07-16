@@ -134,7 +134,14 @@ const getList = async () => {
   loading.value = true
   const res = await getManagementPlan(data.queryParams)
   if(res.code == 200){
-    data.dataList = res.data.list || []
+    data.dataList = res.data.list.map(item=>{
+      return {
+        ...item,
+        checkTime: item.checkTime.substring(0,10),
+        fictionTime: item.fictionTime.substring(0,10),
+        ratifyTime: item.ratifyTime.substring(0,10)
+      }
+    }) || []
     data.total = res.data.total
   }else{
     ElMessage.warning(res.message)
