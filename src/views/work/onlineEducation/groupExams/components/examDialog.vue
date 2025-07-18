@@ -329,7 +329,7 @@ import {
   getQuestionBank
 } from "@/api/onlineEducation/questionBank";
 import {addExam, checkExamName, editExam, getExamStudent, getPaper} from "@/api/onlineEducation/exam";
-import Student from "@/views/onlineEducation/groupExams/components/student.vue";
+import Student from "@/views/work/onlineEducation/groupExams/components/student.vue";
 
 const dialogVisible = ref(false);
 const title = ref("");

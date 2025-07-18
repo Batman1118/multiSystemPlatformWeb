@@ -76,7 +76,7 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width"  width="260">
         <template #default="scope">
           <el-button link type="primary" @click="viewQuestion(scope.row)">预览</el-button>
-          <el-button link type="primary" @click="toStuChoose(scope.row)">学生数据</el-button>
+          <el-button link type="primary" @click="toStuChoose(scope.row)">人员数据</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
         </template>

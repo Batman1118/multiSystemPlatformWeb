@@ -207,7 +207,7 @@ const equalToPassword = (rule, value, callback) => {
 
 const validateUserPhone = (rule, value, callback)=>{
   if(value === ''){
-    callback()
+    callback(new Error('请输入手机号'))
   }else{
     if(!verifyPhone(value)){
       callback(new Error('手机号格式有误'))
@@ -304,7 +304,7 @@ const state = reactive({
     username: [{ required: true, message: '请选择用户名', trigger: 'blur' }],
     password: [{ required: true, validator: validatePwd, trigger: 'blur' }],
     confirmPassword: [{ required: true, validator: equalToPassword, trigger: 'blur' }],
-    phone: [{ validator: validateUserPhone, trigger: 'blur' }],
+    phone: [{ validator: validateUserPhone,required: true, trigger: 'blur' }],
     userType: [{ required: true, message: '请选择用户类型', trigger: 'blur' }],
     // idCard: [{ validator: verifyId, trigger: 'blur' }],
     entryTime: [{ required: true, message: '请选择入职时间', trigger: 'blur' }],

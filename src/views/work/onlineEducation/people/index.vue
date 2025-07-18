@@ -29,7 +29,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="工号" prop="empno" align="center"  />
+<!--      <el-table-column label="工号" prop="empno" align="center"  />-->
       <el-table-column label="姓名" prop="name" align="center"  />
       <el-table-column label="性别" prop="sex" align="center" >
         <template #default="scope">
@@ -43,7 +43,8 @@
 <!--          <span>{{scope.row.createUser.name}}</span>-->
 <!--        </template>-->
 <!--      </el-table-column>-->
-      <el-table-column label="工作岗位" prop="post" align="center"/>
+<!--      <el-table-column label="工作岗位" prop="post" align="center"/>-->
+      <el-table-column label="部门" prop="deptName" align="center"/>
       <el-table-column label="职务" prop="duty" align="center"/>
       <el-table-column label="一人一档" prop="duty" align="center" width="120">
         <template #default="scope">

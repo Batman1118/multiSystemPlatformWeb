@@ -67,7 +67,7 @@
       >
         <el-table-column type="selection" :reserve-selection="true" width="55" align="center" />
 <!--        <el-table-column label="序号" type="index" align="center" width="80" />-->
-        <el-table-column label="工号" prop="empno" align="center" width="60"  />
+<!--        <el-table-column label="工号" prop="empno" align="center" width="60"  />-->
         <el-table-column label="姓名" prop="name" align="center"  />
         <el-table-column label="性别" prop="sex" align="center" >
           <template #default="scope">
@@ -77,7 +77,7 @@
         <el-table-column label="手机号" prop="phone" align="center" width="130"/>
         <el-table-column label="身份证" prop="idNo" align="center" width="200" :show-overflow-tooltip="true"/>
 <!--        <el-table-column label="创建人" prop="createBy" align="center"/>-->
-        <el-table-column label="工作岗位" prop="post" align="center"/>
+<!--        <el-table-column label="工作岗位" prop="post" align="center"/>-->
         <el-table-column label="职务" prop="duty" align="center"/>
 <!--        <el-table-column label="一人一档" prop="duty" align="center" width="120">-->
 <!--          <template #default="scope">-->

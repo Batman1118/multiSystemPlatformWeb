@@ -118,7 +118,7 @@ import {delQuestionBank, getQuestionBank} from "@/api/onlineEducation/questionBa
 import {batchDelStudent, delBatchStu, getBatchStudent} from "@/api/onlineEducation/batch";
 import {useRoute, useRouter} from 'vue-router'
 import {delExamStu, examDelStudent, getExamStudent} from "@/api/onlineEducation/exam";
-import ExamChooseStudent from "@/views/onlineEducation/groupExams/components/examChooseStudent.vue";
+import ExamChooseStudent from "@/views/work/onlineEducation/groupExams/components/examChooseStudent.vue";
 const route = useRoute()
 const router = useRouter();
 

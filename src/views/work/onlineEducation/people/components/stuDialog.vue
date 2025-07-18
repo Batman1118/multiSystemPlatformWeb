@@ -69,12 +69,12 @@
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="工号:"  prop="empno" v-if="state.title !== '修改密码'">
-          <el-input v-model.trim="state.form.empno" :disabled="disabled" placeholder="请输入工号" ></el-input>
-        </el-form-item>
-        <el-form-item label="岗位:"  prop="post" v-if="state.title !== '修改密码'">
-          <el-input v-model.trim="state.form.post" :disabled="disabled" placeholder="请输入岗位" ></el-input>
-        </el-form-item>
+<!--        <el-form-item label="工号:"  prop="empno" v-if="state.title !== '修改密码'">-->
+<!--          <el-input v-model.trim="state.form.empno" :disabled="disabled" placeholder="请输入工号" ></el-input>-->
+<!--        </el-form-item>-->
+<!--        <el-form-item label="岗位:"  prop="post" v-if="state.title !== '修改密码'">-->
+<!--          <el-input v-model.trim="state.form.post" :disabled="disabled" placeholder="请输入岗位" ></el-input>-->
+<!--        </el-form-item>-->
         <el-form-item label="职务:"  prop="duty" v-if="state.title !== '修改密码'">
           <el-input v-model.trim="state.form.duty" :disabled="disabled" placeholder="请输入职务" ></el-input>
         </el-form-item>
@@ -159,7 +159,8 @@ let validatePwd = (rule, value, callback)=>{
 }
 let validateIdNo = (rule, value, callback)=>{
   if(value === ''){
-    callback(new Error('请输入身份证号'))
+    // callback(new Error('请输入身份证号'))
+    callback()
   }else if(state.title === '编辑' && value === startIdNo.value){
     callback()
   }else{
@@ -245,7 +246,7 @@ const state = reactive({
     password: [{ required: true, validator: validatePwd, trigger: 'blur' }],
     confirmPassword: [{ required: true, validator: equalToPassword, trigger: 'blur' }],
     phone: [{ required: true, validator: validateUserPhone, trigger: 'blur' }],
-    idNo: [{ required: true, validator: validateIdNo, trigger: 'blur' }],
+    idNo: [{ validator: validateIdNo, trigger: 'blur' }],
     // createBy: [{ required: true, message: '请输入所属部门名称', trigger: 'blur' }],
 
   },
