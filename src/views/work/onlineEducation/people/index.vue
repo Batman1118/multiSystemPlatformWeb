@@ -38,11 +38,11 @@
       </el-table-column>
       <el-table-column label="手机号" prop="phone" align="center" width="130"/>
       <el-table-column label="身份证" prop="idNo" align="center" width="200" :show-overflow-tooltip="true"/>
-      <el-table-column label="创建人" prop="createBy" align="center">
-        <template #default="scope">
-          <span>{{scope.row.createUser.name}}</span>
-        </template>
-      </el-table-column>
+<!--      <el-table-column label="创建人" prop="createBy" align="center">-->
+<!--        <template #default="scope">-->
+<!--          <span>{{scope.row.createUser.name}}</span>-->
+<!--        </template>-->
+<!--      </el-table-column>-->
       <el-table-column label="工作岗位" prop="post" align="center"/>
       <el-table-column label="职务" prop="duty" align="center"/>
       <el-table-column label="一人一档" prop="duty" align="center" width="120">

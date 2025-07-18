@@ -27,6 +27,9 @@
         <el-form-item label="目录名称:" prop="mess">
           <el-input v-model.trim="state.form.mess" :disabled="state.title =='查看'" placeholder="目录名称"></el-input>
         </el-form-item>
+        <el-form-item label="排序:"  prop="sort">
+          <el-input v-model.number.trim="state.form.sort" type="number" :disabled="state.title =='查看'" placeholder="排序"></el-input>
+        </el-form-item>
       </el-form>
       <template #footer v-if="state.title !='查看'">
         <span class="dialog-footer">
@@ -52,12 +55,14 @@ const state = reactive({
     mess: '',
     number:'',
     parentId: null,
-    companyId: null
+    companyId: null,
+    sort: null
   },
   formRules:{
     mess: [{ required: true, message: '请输入目录名称', trigger: 'blur' }],
     number: [{ required: true, message: '请输入序号', trigger: 'blur' }],
     parentId:[{ required: true, message: '请选择上级分支', trigger: 'blur' }],
+    sort: [{ required: true, message: '请输入排序', trigger: 'blur' }],
   },
   isAdmin: false,
   companyList: [],
@@ -161,7 +166,8 @@ const handleClose = () => {
     mess: '',
     number:'',
     parentId: null,
-    companyId: null
+    companyId: null,
+    sort: null
   }
   state.isTree = false
   superRef.value.clearValidate();

@@ -208,13 +208,13 @@ const loadMoreCourseData = async () => {
 }
 
 const onSubmit = async () => {
-  if(state.isAdmin){
-    ElMessage({
-      type: 'warning',
-      message: '管理员暂无权限'
-    });
-    return;
-  }
+  // if(state.isAdmin){
+  //   ElMessage({
+  //     type: 'warning',
+  //     message: '管理员暂无权限'
+  //   });
+  //   return;
+  // }
   const valid = await busRef.value.validate();
   if(valid){
     if(title.value === '新增'){
