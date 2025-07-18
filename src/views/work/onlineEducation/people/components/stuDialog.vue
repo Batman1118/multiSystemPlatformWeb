@@ -33,28 +33,28 @@
         <el-form-item label="重复密码:" prop="confirmPassword" v-if="state.title == '新增' || state.title == '修改密码'">
           <el-input v-model.trim="state.form.confirmPassword" type="password" show-password placeholder="请输入确认密码"></el-input>
         </el-form-item>
-        <el-form-item label="所属部门账号:"  prop="createBy" v-if="state.title !== '修改密码' && (currentUserType === 1 || currentUserType === 4)">
-          <el-select
-              clearable
-              v-model="state.form.createBy"
-              filterable
-              remote
-              @change="selectValue"
-              reserve-keyword
-              placeholder="请输入部门账号名称"
-              remote-show-suffix
-              :remote-method="getDeptUserList"
-              :loading="loading"
-              style="width: 100%"
-          >
-            <el-option
-                v-for="item in state.deptUserList"
-                :key="item.id"
-                :label="item.name"
-                :value="item.name"
-            />
-          </el-select>
-        </el-form-item>
+<!--        <el-form-item label="所属部门账号:"  prop="createBy" v-if="state.title !== '修改密码' && (currentUserType === 1 || currentUserType === 4)">-->
+<!--          <el-select-->
+<!--              clearable-->
+<!--              v-model="state.form.createBy"-->
+<!--              filterable-->
+<!--              remote-->
+<!--              @change="selectValue"-->
+<!--              reserve-keyword-->
+<!--              placeholder="请输入部门账号名称"-->
+<!--              remote-show-suffix-->
+<!--              :remote-method="getDeptUserList"-->
+<!--              :loading="loading"-->
+<!--              style="width: 100%"-->
+<!--          >-->
+<!--            <el-option-->
+<!--                v-for="item in state.deptUserList"-->
+<!--                :key="item.id"-->
+<!--                :label="item.name"-->
+<!--                :value="item.name"-->
+<!--            />-->
+<!--          </el-select>-->
+<!--        </el-form-item>-->
         <el-form-item label="部门:"  prop="deptId" v-if="state.title !== '修改密码'">
           <el-select
               v-model="state.form.deptId"
@@ -246,7 +246,7 @@ const state = reactive({
     confirmPassword: [{ required: true, validator: equalToPassword, trigger: 'blur' }],
     phone: [{ required: true, validator: validateUserPhone, trigger: 'blur' }],
     idNo: [{ required: true, validator: validateIdNo, trigger: 'blur' }],
-    createBy: [{ required: true, message: '请输入所属部门名称', trigger: 'blur' }],
+    // createBy: [{ required: true, message: '请输入所属部门名称', trigger: 'blur' }],
 
   },
   isAdmin: false,
