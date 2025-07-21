@@ -50,7 +50,7 @@
 <script setup>
 import {getCurrentInstance, onMounted, onUnmounted, reactive, ref, toRefs} from "vue";
 import {ElMessage, ElMessageBox} from "element-plus";
-import resourceDialog from '@/views/onlineEducation/courseManage/courseResource/componets/resourceDialog.vue'
+import resourceDialog from '@/views/work/onlineEducation/courseManage/courseResource/componets/resourceDialog.vue'
 import {checkResourceName, delResource, getResource} from "@/api/onlineEducation/courseResource";
 import {checkName} from "@/api/onlineEducation/company";
 const { proxy } = getCurrentInstance();
