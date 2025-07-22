@@ -137,7 +137,7 @@ const data = reactive({
       {required: true, message: "有两个归口部门请填写备注", trigger: "blur"},
     ],
   },
-  mergeValues: ['4','5','6','7','7.1','8','8.2','8.3','8.4','8.5','9','9.1','10']
+  mergeValues: ['7.1','8.2','8.3','8.4','8.5','9.1']
 });
 
 const { queryParams,isEdit, dataList,deptList, isAdmin, companyList, caluseList, form,originRemark, remarkList,dialogVisible,mergeValues,remarkForm,rules } = toRefs(data);
@@ -310,7 +310,6 @@ const getList = async () => {
   data.remarkForm = {
     tableData: JSON.parse(JSON.stringify(data.caluseList))
   }
-  console.log(data.remarkForm,5555555)
   loading.value = false
 }
 
