@@ -12,6 +12,7 @@ const useUserStore = defineStore(
       id: '',
       name: '',
       companyId: null,
+      companyName: '',
       avatar: '',
       roles: [],
       permissions: []
@@ -49,6 +50,7 @@ const useUserStore = defineStore(
             this.id = user.userId
             this.name = user.userName
             this.companyId = user.companyId
+            this.companyName = user.companyName
             this.avatar = avatar
             Cookies.set('userInfo',JSON.stringify(user))
             resolve(res)
