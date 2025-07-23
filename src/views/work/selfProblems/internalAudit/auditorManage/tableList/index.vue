@@ -4,7 +4,7 @@
       <el-form style="display: flex;flex-wrap: wrap;">
         <el-form-item>
           <el-button
-              v-if="data.userType ==0 ||  data.userType == 1"
+              v-if="data.userType ==0 ||  data.userType == 6"
               type="primary"
               plain
               icon="Plus"
