@@ -69,13 +69,28 @@
 <!--          <el-input v-model.trim="state.form.level" :disabled="disabled" placeholder="请输入培训等级" ></el-input>-->
         </el-form-item>
         <el-form-item label="要求课时（分）:"  prop="period" >
-          <el-input v-model.trim="state.form.period" :disabled="disabled" placeholder="请输入要求课时（分）" ></el-input>
+          <el-input v-model.trim="state.form.period"
+                    @input="state.form.period = state.form.period
+                    .replace(/[^0-9.]/g, '')
+                    .replace(/(\..*)\./g, '$1')
+                    .replace(/^(-?\d+\.?\d*).*/, '$1')"
+                    :disabled="disabled" placeholder="请输入要求课时（分）" ></el-input>
         </el-form-item>
         <el-form-item label="实际课时（分）:"  prop="actualPeriod" >
-          <el-input v-model.trim="state.form.actualPeriod" :disabled="disabled" placeholder="请输入实际课时（分）" ></el-input>
+          <el-input v-model.trim="state.form.actualPeriod"
+                    @input="state.form.actualPeriod = state.form.actualPeriod
+                    .replace(/[^0-9.]/g, '')
+                    .replace(/(\..*)\./g, '$1')
+                    .replace(/^(-?\d+\.?\d*).*/, '$1')"
+                    :disabled="disabled" placeholder="请输入实际课时（分）" ></el-input>
         </el-form-item>
         <el-form-item label="考试成绩:"  prop="score" >
-          <el-input v-model.trim="state.form.score" :disabled="disabled" placeholder="请输入考试成绩" ></el-input>
+          <el-input v-model.trim="state.form.score"
+                    @input="state.form.score = state.form.score
+                    .replace(/[^0-9.]/g, '')
+                    .replace(/(\..*)\./g, '$1')
+                    .replace(/^(-?\d+\.?\d*).*/, '$1')"
+                    :disabled="disabled" placeholder="请输入考试成绩" ></el-input>
         </el-form-item>
         <el-form-item label="是否合格:"  prop="passed" >
           <el-radio-group v-model="state.form.passed"  :disabled="disabled">
@@ -369,7 +384,7 @@ const handleAvatarSuccess = (response,uploadFile) => {
     // state.form.files = []
     ElMessage({
       type: 'warning',
-      message: res.message
+      message: response.message
     })
   }
 }
