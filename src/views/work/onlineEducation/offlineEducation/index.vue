@@ -46,7 +46,10 @@
       <el-table-column label="计划名称" prop="planName" align="center"  />
       <el-table-column label="学员姓名" prop="studentName" align="center">
         <template #default="scope">
-          <span>{{scope.row.student.name}}</span>
+          <div style="display: flex;flex-wrap: wrap">
+            <div v-for="(item,index) in scope.row.students" style="display: flex" >{{item.name}}<div v-if="scope.row.students && index !=scope.row.students.length -1">,</div></div>
+          </div>
+
         </template>
       </el-table-column>
 <!--      <el-table-column label="性别" prop="sex" align="center" >-->
@@ -54,25 +57,25 @@
 <!--          <span>{{scope.row.sex == 0 ? '男':'女'}}</span>-->
 <!--        </template>-->
 <!--      </el-table-column>-->
-      <el-table-column label="身份证号" prop="idNo" align="center" width="200" :show-overflow-tooltip="true">
-        <template #default="scope">
-          <span>{{scope.row.student.idNo}}</span>
-        </template>
-      </el-table-column>
+<!--      <el-table-column label="身份证号" prop="idNo" align="center" width="200" :show-overflow-tooltip="true">-->
+<!--        <template #default="scope">-->
+<!--          <span>{{scope.row.student.idNo}}</span>-->
+<!--        </template>-->
+<!--      </el-table-column>-->
       <el-table-column label="课程名称" prop="courseName" align="center"/>
       <el-table-column label="培训等级" prop="level" align="center">
         <template #default="scope">
           <span>{{scope.row.level == 1 ? '公司级':scope.row.level == 2 ? '部门级' : '车间级'}}</span>
         </template>
       </el-table-column>
-      <el-table-column label="要求课时（分）" prop="period" align="center"/>
-      <el-table-column label="实际课时（分）" prop="actualPeriod" align="center"/>
-      <el-table-column label="考试成绩" prop="score" align="center"/>
-      <el-table-column label="是否合格" prop="passed" align="center">
-        <template #default="scope">
-          <span>{{scope.row.passed == 0 ? '不合格':'合格'}}</span>
-        </template>
-      </el-table-column>
+<!--      <el-table-column label="要求课时（分）" prop="period" align="center"/>-->
+<!--      <el-table-column label="实际课时（分）" prop="actualPeriod" align="center"/>-->
+<!--      <el-table-column label="考试成绩" prop="score" align="center"/>-->
+<!--      <el-table-column label="是否合格" prop="passed" align="center">-->
+<!--        <template #default="scope">-->
+<!--          <span>{{scope.row.passed == 0 ? '不合格':'合格'}}</span>-->
+<!--        </template>-->
+<!--      </el-table-column>-->
       <el-table-column label="培训记录" prop="passed" align="center" width="180">
         <template #default="scope">
           <div v-for="item in scope.row.files" style="display: flex;flex-direction: column">
