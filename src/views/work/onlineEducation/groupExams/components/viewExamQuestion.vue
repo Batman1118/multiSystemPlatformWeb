@@ -15,7 +15,7 @@
             <div v-for="(item,index) in state.singleList" :key="index" style="margin-left: 15px;margin-top: 10px">
               <div style="display: flex;flex-direction: column;">
                 <div style="margin-top: 10px;display: flex">
-                  <span style="font-size: 15px;width: 66px">题目{{index+1}}：</span>
+                  <span style="font-size: 15px;width: 66px;text-wrap: nowrap">题目{{index+1}}：</span>
                   <span style="font-size: 16px">{{item.title}}</span>
                 </div>
                 <div style="display: flex;margin-left: 10%;margin-top: 15px">
@@ -35,8 +35,8 @@
             <div v-for="(item,index) in state.multiList" :key="index" style="margin-left: 15px;margin-top: 10px">
               <div style="display: flex;flex-direction: column;">
                 <div style="margin-top: 10px;display: flex">
-                  <span style="font-size: 15px">题目{{index+1}}：</span>
-                  <span style="margin-left: 10px;font-size: 16px">{{item.title}}</span>
+                  <span style="font-size: 15px;width: 66px;text-wrap: nowrap">题目{{index+1}}：</span>
+                  <span style="font-size: 16px">{{item.title}}</span>
                 </div>
                 <div style="display: flex;margin-left: 10%;margin-top: 15px">
                   <div v-for="single in item.content.items">
@@ -55,8 +55,8 @@
             <div v-for="(item,index) in state.judgeList" :key="index" style="margin-left: 15px;margin-top: 10px">
               <div style="display: flex;flex-direction: column;">
                 <div style="margin-top: 10px;display: flex">
-                  <span style="font-size: 15px">题目{{index+1}}：</span>
-                  <span style="margin-left: 10px;font-size: 16px">{{item.title}}</span>
+                  <span style="font-size: 15px;width: 66px;text-wrap: nowrap">题目{{index+1}}：</span>
+                  <span style="font-size: 16px">{{item.title}}</span>
                 </div>
                 <div style="display: flex;margin-left: 10%;margin-top: 15px">
                   <div v-for="single in item.content.items">

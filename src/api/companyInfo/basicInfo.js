@@ -32,4 +32,18 @@ export function delBasic(data) {
     })
 }
 
+export function uploadInBasic(data) {
+    return request({
+        url: '/company/upload/basic',
+        method: 'post',
+        data: data
+    })
+}
+export function uploadInOverview(data) {
+    return request({
+        url: '/company/upload/summary',
+        method: 'post',
+        data: data
+    })
+}
 
