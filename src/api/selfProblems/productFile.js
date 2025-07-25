@@ -41,3 +41,44 @@ export function copeCatalogue(params) {
     })
 }
 
+//项目
+export function getProductSetPage(params) {
+    return request({
+        url: '/quality-target/item/list',
+        method: 'get',
+        params: params
+    })
+}
+export function getProductSet(params) {
+    return request({
+        url: '/quality-target/item/listAll',
+        method: 'get',
+        params: params
+    })
+}
+
+
+export function addProductSet(data) {
+    return request({
+        url: '/quality-target/item/insert',
+        method: 'post',
+        data: data
+    })
+}
+
+export function editProductSet(params) {
+    return request({
+        url: `/quality-target/item/update`,
+        method: 'post',
+        data: params
+    })
+}
+
+export function delProductSet(data) {
+    return request({
+        url: `/quality-target/item/deleted?itemId=${data}`,
+        method: 'get'
+    })
+}
+
+
