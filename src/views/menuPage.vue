@@ -51,7 +51,7 @@
         </div>
       </div>
     </div>
-    <user-dialog ref="reviewRef" ></user-dialog>
+    <user-dialog ref="reviewRef"></user-dialog>
   </div>
 </template>
 

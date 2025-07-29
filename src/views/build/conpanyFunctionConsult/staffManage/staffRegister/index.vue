@@ -78,6 +78,11 @@
       <el-table-column label="联系方式" prop="phone" align="center"/>
       <el-table-column label="专业" prop="post" align="center"/>
       <el-table-column label="用户类型" prop="userTypeName" align="center"/>
+      <el-table-column label="角色" prop="userTypeName" align="center">
+        <template #default="scope">
+          {{ scope.row.roles?.map(i=>i.roleName).join('、') }}
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
           <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
@@ -107,6 +112,7 @@ import userDialog from './components/staffDialog.vue'
 import {delUser, getUser} from "@/api/onlineEducation/user";
 import Cookies from "js-cookie";
 import useUserStore from "@/store/modules/user";
+import {listRole} from "@/api/system/role";
 const userStore = useUserStore()
 
 const { proxy } = getCurrentInstance();
@@ -124,6 +130,7 @@ const data = reactive({
   dataList: [],
   isAdmin: false,
   companyList: [],
+  roleList: [],
   expertData: [],
   userTypeList: [
     {
@@ -173,6 +180,7 @@ onMounted(async ()=>{
     data.queryParams.companyId = userStore.companyId
   }
   await getList()
+  await getRoleList()
 })
 
 onUnmounted(()=>{
@@ -196,6 +204,18 @@ const getList = async () => {
   }
   loading.value = false
   await getAllList()
+}
+
+const getRoleList = () => {
+  listRole(proxy.addDateRange({
+    pageNum: 1,
+    pageSize: 999,
+    roleName: undefined,
+    roleKey: undefined,
+    status: undefined
+  }, [])).then(response => {
+    data.roleList = response.data.list
+  });
 }
 
 const getCompanyList = async ()=>{
@@ -239,7 +259,7 @@ const openDialog = (type, value) => {
     ElMessage.warning('非管理员身份不可操作')
     return;
   }
-  dialogRef.value.openDialog(type, value, data.queryParams.companyId);
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId,data.roleList);
 }
 
 /** 重置新增的表单以及其他数据  */

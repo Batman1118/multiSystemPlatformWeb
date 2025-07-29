@@ -164,6 +164,24 @@
         <el-form-item label="专业:" prop="post" v-if="state.title !== '修改密码' && state.form.userType !== 0">
           <el-input v-model.trim="state.form.post" :disabled="disabled" placeholder="请输入专业"></el-input>
         </el-form-item>
+        <el-form-item label="角色:" prop="roles" v-if="state.title !== '修改密码'">
+          <el-select
+              clearable
+              v-model="state.form.roles"
+              filterable
+              :disabled="disabled"
+              placeholder="请选择角色"
+              multiple
+              style="width: 100%"
+          >
+            <el-option
+                v-for="item in state.roleList"
+                :key="item.roleId"
+                :label="item.roleName"
+                :value="item.roleId"
+            />
+          </el-select>
+        </el-form-item>
       </el-form>
       <template #footer v-if="state.title !='查看'">
         <span class="dialog-footer">
@@ -295,7 +313,8 @@ const state = reactive({
     post: '',
     age: null,
     personType: null,
-    positional: ''
+    positional: '',
+    roles: []
   },
   formRules:{
     name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
@@ -310,10 +329,12 @@ const state = reactive({
     entryTime: [{ required: true, message: '请选择入职时间', trigger: 'blur' }],
     age: [{ required: true, message: '请输入年龄', trigger: 'blur' }],
     personType: [{ required: true, message: '请选择人员类别', trigger: 'blur' }],
-    positional: [{ required: true, message: '请输入职称', trigger: 'blur' }]
+    positional: [{ required: true, message: '请输入职称', trigger: 'blur' }],
+    roles: [{ required: true, message: '请选择角色', trigger: 'blur' }]
   },
   companyList: [],
   userList: [],
+  roleList: [],
   keyword:'',
   pageNum: 1,
   pageSize: 10,
@@ -331,10 +352,11 @@ onMounted(() => {
 });
 const disabled = ref(false);
 const userInfo = ref()
-const openDialog = async (type, value, companyId) => {
+const openDialog = async (type, value, companyId, roleList) => {
   userInfo.value = JSON.parse(Cookies.get('userInfo'))
   await getCompanyList()
   state.currentUserType = userInfo.value.userType
+  state.roleList = roleList
   if(state.currentUserType === 0){
     state.isAdmin = true;
     state.form.companyId = null;
@@ -362,6 +384,7 @@ const openDialog = async (type, value, companyId) => {
     if(res.code === 200){
       state.form = res.data
     }
+    state.form.roles = value.roles.map(i=>i.roleId)
   }
   if(type == 'pwd'){
     state.form.id = value.id
@@ -413,8 +436,14 @@ const onSubmit = async () => {
       return;
     }
     if(state.title == '新增'){
-      const {confirmPassword,id,...data} = state.form
+      const {confirmPassword,id,...data} = JSON.parse(JSON.stringify(state.form))
       data.password = Base64.encode(data.password)
+      data.roles = data.roles.map((item)=>{
+        return {
+          roleId: item,
+          roleName: state.roleList.find(i=>i.roleId == item)?.roleName
+        }
+      })
       const res = await addUser(data)
       if(res.code == 200){
         ElMessage.success(res.message)
@@ -422,11 +451,18 @@ const onSubmit = async () => {
         handleClose()
         dialogVisible.value = false;
       }else{
+
         ElMessage.warning(res.message)
       }
     }else if(state.title == '编辑'){
-      const {confirmPassword,...data} = state.form
+      const {confirmPassword,...data} = JSON.parse(JSON.stringify(state.form))
       data.password = Base64.encode(data.password)
+      data.roles = data.roles.map((item)=>{
+        return {
+          roleId: item,
+          roleName: state.roleList.find(i=>i.roleId == item)?.roleName
+        }
+      })
       const param = {
         name: data.name,
         sex:data.sex,
@@ -446,7 +482,8 @@ const onSubmit = async () => {
         companyName: data.companyName,
         age: data.age,
         personType: data.personType,
-        positional: data.positional
+        positional: data.positional,
+        roles: data.roles
       }
 
       const res = await editUser(param)
@@ -551,7 +588,8 @@ const handleClose = () => {
     post: '',
     age: null,
     personType: null,
-    positional: ''
+    positional: '',
+    roles: []
   }
   state.userList = [];
   state.companyList = [];
@@ -592,7 +630,6 @@ const getParentId = (val)=>{
   })
 }
 const getSelectUser = (val) => {
-  console.log("valllllllll",val)
   state.form.parentId = val;
 }
 
