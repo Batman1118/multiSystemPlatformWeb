@@ -118,3 +118,36 @@ export function delIndustryTemp(params) {
         params: params
     })
 }
+
+//岗位职务说明
+export function getJob(params) {
+    return request({
+        url: '/system/user/position/jobList',
+        method: 'get',
+        params: params
+    })
+}
+
+export function addJob(data) {
+    return request({
+        url: '/system/user/position/savejob',
+        method: 'post',
+        data: data
+    })
+}
+
+export function updateJob(data) {
+    return request({
+        url: '/system/user/position/updatejob',
+        method: 'post',
+        data: data
+    })
+}
+
+export function delJob(params) {
+    return request({
+        url: '/system/user/position/deletedjob',
+        method: 'get',
+        params: params
+    })
+}
