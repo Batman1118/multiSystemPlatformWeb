@@ -49,12 +49,12 @@
               <div style="display: flex;width: 100%;">
                 <el-table :data="state.form.expectContents" :border="true" >
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
-                  <el-table-column label="相关方" prop="stakeholder" align="center"  />
-                  <el-table-column label="期望或要求" prop="message" align="center">
+                  <el-table-column label="相关方" prop="stakeholder" align="center" width="150"/>
+                  <el-table-column label="期望或要求" prop="message" align="center" width="150">
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
 <!--                          <span>{{ i.expectation }}</span>-->
-                        <el-input style="margin-bottom: 5px" disabled v-model="i.expectation"></el-input>
+                        <el-input style="margin-bottom: 15px" disabled type="textarea" :rows="4" v-model="i.expectation"></el-input>
                       </div>
                     </template>
                   </el-table-column>
@@ -62,7 +62,7 @@
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
 <!--                        <span>{{ i.solutions }}</span>-->
-                        <el-input disabled style="margin-bottom: 5px" v-model="i.solutions"></el-input>
+                        <el-input disabled style="margin-bottom: 15px" type="textarea" :rows="4" v-model="i.solutions"></el-input>
                       </div>
                     </template>
                   </el-table-column>
@@ -70,7 +70,7 @@
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'expectContents.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.review'" :rules="state.rules.review">
-                          <el-input style="margin-bottom: 5px" :disabled="title === '查看'"  v-model="i.review" placeholder="请输入"></el-input>
+                          <el-input style="margin-bottom: 15px" :disabled="title === '查看'"  v-model="i.review" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>

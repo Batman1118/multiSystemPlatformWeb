@@ -77,27 +77,27 @@
               <div style="display: flex;width: 100%;margin-top: 10px">
                 <el-table :data="state.form.riskContents" :border="true" >
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
-                  <el-table-column label="质量管理活动/流程/项目管理过程" prop="process" align="center" >
+                  <el-table-column label="质量管理活动/流程/项目管理过程" prop="process" align="center" width="130">
                     <template #default="{row,$index}">
                       <el-form-item :prop="'riskContents.' + '[' + $index + ']' + '.process'" :rules="state.rules.process">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="row.process" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="风险识别-潜在的风险事件" prop="content" align="center" >
+                  <el-table-column label="风险识别-潜在的风险事件" prop="content" align="center" width="150">
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.riskEvent'" :rules="state.rules.riskEvent">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.riskEvent" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" :rows="3" type="textarea" v-model="i.riskEvent" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="风险识别-风险发生的后果" prop="riskConsequence" align="center" >
+                  <el-table-column label="风险识别-风险发生的后果" prop="riskConsequence" align="center" width="130">
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.riskConsequence'" :rules="state.rules.riskConsequence">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.riskConsequence" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.riskConsequence" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
@@ -138,16 +138,16 @@
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="风险对应措施-预防措施" prop="measures" align="center" >
+                  <el-table-column label="风险对应措施-预防措施" prop="measures" align="center" width="130">
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.measures'" :rules="state.rules.measures">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.measures" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.measures" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="风险对应措施-责任人" prop="chargeUser" align="center" >
+                  <el-table-column label="风险对应措施-责任人" prop="chargeUser" align="center" width="120">
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.chargeUser'" :rules="state.rules.chargeUser">

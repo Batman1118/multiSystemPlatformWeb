@@ -58,7 +58,7 @@
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
                   <el-table-column label="环境因素" prop="factorName" align="center" >
                   </el-table-column>
-                  <el-table-column label="环境因素现状" prop="factorMess" align="center" >
+                  <el-table-column label="环境因素现状" prop="factorMess" align="center" width="180">
                   </el-table-column>
                   <el-table-column label="环境影响（正面/负面）" prop="influence" align="center" >
                     <template  #default="{row,$index}">
@@ -67,7 +67,7 @@
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="监视（方法）" prop="monitorMethod" align="center" >
+                  <el-table-column label="监视（方法）" prop="monitorMethod" align="center" width="110">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'outEnvironment.' + '[' + $index + ']' + '.monitorMethod'" :rules="state.rules.monitorMethod">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="row.monitorMethod" placeholder="请输入"></el-input>
@@ -81,10 +81,10 @@
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="应对措施" prop="solutions" align="center" >
+                  <el-table-column label="应对措施" prop="solutions" align="center" width="110">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'outEnvironment.' + '[' + $index + ']' + '.solutions'" :rules="state.rules.solutions">
-                        <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="row.solutions" placeholder="请输入"></el-input>
+                        <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea"  v-model="row.solutions" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
@@ -108,7 +108,7 @@
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
                   <el-table-column label="环境因素" prop="factorName" align="center" >
                   </el-table-column>
-                  <el-table-column label="环境因素现状" prop="factorMess" align="center" >
+                  <el-table-column label="环境因素现状" prop="factorMess" align="center" width="180">
                   </el-table-column>
                   <el-table-column label="环境影响（正面/负面）" prop="influence" align="center" >
                     <template  #default="{row,$index}">
@@ -117,7 +117,7 @@
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="监视（方法）" prop="monitorMethod" align="center" >
+                  <el-table-column label="监视（方法）" prop="monitorMethod" align="center" width="110">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inEnvironment.' + '[' + $index + ']' + '.monitorMethod'" :rules="state.rules.monitorMethod">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="row.monitorMethod" placeholder="请输入"></el-input>
@@ -131,7 +131,7 @@
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="应对措施" prop="solutions" align="center" >
+                  <el-table-column label="应对措施" prop="solutions" align="center" width="110">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inEnvironment.' + '[' + $index + ']' + '.solutions'" :rules="state.rules.solutions">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="row.solutions" placeholder="请输入"></el-input>
