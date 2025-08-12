@@ -53,6 +53,11 @@
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
       <el-table-column label="企业名称" prop="companyName" align="center"  />
+      <el-table-column label="营业执照" prop="fileName" align="center" >
+        <template #default="scope">
+          <el-link  style="" type="primary" @click="openFile(scope.row.filePath,scope.row.fileName)">{{scope.row.fileName}}</el-link>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
@@ -131,6 +136,9 @@ import {delCom, getCom} from "@/api/companyInfo/overview";
 import {Download, Upload} from "@element-plus/icons-vue";
 import {uploadTemplate} from "@/api/staffManage/staff";
 import {uploadInOverview} from "@/api/companyInfo/basicInfo";
+import {renderAsync} from "docx-preview";
+import axios from "axios";
+import {getToken} from "@/utils/auth";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
@@ -367,6 +375,10 @@ const onUpload = async () => {
       await getList()
     }
   }
+}
+const openFile = async(path)=>{
+  window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
+
 }
 </script>
 <style lang="scss">
