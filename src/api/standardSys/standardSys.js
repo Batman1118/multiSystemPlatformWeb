@@ -63,3 +63,35 @@ export function getStandardDetail(params) {
         params: params
     })
 }
+
+//质量体系策划
+export function getQualityTemplate(params) {
+    return request({
+        url: '/template/list',
+        method: 'get',
+        params: params
+    })
+}
+
+export function addQualityTemplate(data) {
+    return request({
+        url: '/template/insert',
+        method: 'post',
+        data: data
+    })
+}
+
+export function editQualityTemplate(params) {
+    return request({
+        url: `/template/update`,
+        method: 'post',
+        data: params
+    })
+}
+
+export function delQualityTemplate(data) {
+    return request({
+        url: `/template/deleted?planId=${data}`,
+        method: 'get'
+    })
+}
