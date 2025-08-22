@@ -1,9 +1,9 @@
 <template>
   <el-row class="login-panel">
-    <el-col :sm="24" :md="12" class="login-img">
+    <el-col :sm="24" :md="10" class="login-img">
 
     </el-col>
-    <el-col :sm="24" :md="12" class="login-box">
+    <el-col :sm="24" :md="14" class="login-box">
       <div class="login-title">多体系<br/>建设信息化系统</div>
       <div class="login-card">
         <el-form ref="loginRef" :model="loginForm" :rules="loginRules" class="login-form">
