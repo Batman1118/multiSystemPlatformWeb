@@ -103,3 +103,36 @@ export function updateOutsourcedReview(data) {
     data: data
   })
 }
+
+
+export function getWarehousingRecordList(query) {
+  return request({
+    url: '/system/warehousingRecord/selectWarehousingRecordList',
+    method: 'get',
+    params: query
+  })
+}
+
+export function delWarehousingRecord(query) {
+  return request({
+    url: '/system/warehousingRecord/deletedWarehousingRecord',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getWarehousingRecordDetail(query) {
+  return request({
+    url: '/system/warehousingRecord/getWarehousingRecord',
+    method: 'get',
+    params: query
+  })
+}
+
+export function updateWarehousingRecord(data) {
+  return request({
+    url: '/system/warehousingRecord/saveWarehousingRecord',
+    method: 'post',
+    data: data
+  })
+}

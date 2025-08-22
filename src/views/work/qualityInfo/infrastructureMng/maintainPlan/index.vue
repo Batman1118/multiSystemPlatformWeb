@@ -428,8 +428,6 @@ const downloadFile = async (val)=>{
 
       // 导出Excel文件
       writeFile(wb, `${tableData.companyName}${tableData.year}年度基础设施维护计划.xlsx`);
-
-
     }else{
       ElMessage.warning('暂无数据')
     }
