@@ -268,7 +268,7 @@ getCode();
     background: (255,255,255,.8);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
-    border-left: 2px solid rgba(255,255,255,.4);
+    border-left: 1px solid rgba(255,255,255,.4);
     animation: move 0.6s ease-in-out forwards;
   }
   .login-title{
