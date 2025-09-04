@@ -151,3 +151,19 @@ export function delJob(params) {
         params: params
     })
 }
+
+export function updateSpecialCertificate(data) {
+    return request({
+        url: '/system/user/specialCertificate',
+        method: 'put',
+        data: data
+    })
+}
+
+export function getDepEmpsDetail(params) {
+    return request({
+        url: '/system/user/getUserData',
+        method: 'get',
+        params: params
+    })
+}
