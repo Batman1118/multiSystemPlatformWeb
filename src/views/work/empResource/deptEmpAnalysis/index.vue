@@ -27,7 +27,7 @@
       </el-form>
     </div>
     <!-- 表格数据 -->
-    <div>
+    <div style="background:#fff;padding: 20px;border-radius: 0.6rem;box-shadow: 8px 8px 15px rgba(0, 21, 41, 0.08), -8px -8px 15px #fff">
       公司目前拥有职工总人数{{ dataList.totalUser }}人，包括{{ dataList.post }}等专业，
       <span v-if="(dataList.qualification5 && dataList.qualification5>0) || (dataList.qualification4 && dataList.qualification4>0)">
         <span v-if="dataList.qualification5>0">博士</span>
