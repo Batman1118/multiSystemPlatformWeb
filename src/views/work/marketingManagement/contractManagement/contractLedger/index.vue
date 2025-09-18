@@ -29,9 +29,10 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true" >
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="合同编号" prop="companyName" align="center" v-if="data.isAdmin" />
-      <el-table-column label="合同名称" prop="certificateName" align="center"  width="130"/>
-      <el-table-column label="签订日期" prop="certificateNum" align="center"  />
+      <el-table-column label="企业名称" prop="companyName" align="center" v-if="data.isAdmin" />
+      <el-table-column label="合同编号" prop="number" align="center"/>
+      <el-table-column label="合同名称" prop="contractName" align="center"  width="130"/>
+      <el-table-column label="签订日期" prop="signDate" align="center"  />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width"  width="160">
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
@@ -66,6 +67,7 @@ import {generateWordDocument} from "@/utils/exportWord";
 import {delQualification, getQualification} from "@/api/companyInfo/qualifications";
 import axios from "axios";
 import {getToken} from "@/utils/auth";
+import {delLedger, getLedger} from "@/api/contractLedger";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
@@ -100,21 +102,15 @@ onMounted(() => {
   }
 });
 const getList = async () => {
-  // loading.value = true;
-  // const res = await getQualification(data.queryParams);
-  // if(res.code === 200){
-  //   dataList.value = res.data.list.map(item => {
-  //     return{
-  //       ...item,
-  //       effectiveTime: item.effectiveTime.substring(0,10),
-  //     }
-  //   })
-  //   total.value = res.data.total
-  // }else{
-  //   ElMessage.warning(res.message)
-  // }
-  // loading.value = false;
-
+  loading.value = true;
+  const res = await getLedger(data.queryParams);
+  if(res.code === 200){
+    dataList.value = res.data.list
+    total.value = res.data.total
+  }else{
+    ElMessage.warning(res.message)
+  }
+  loading.value = false;
 }
 
 const searchClick = () => {
@@ -174,7 +170,7 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        const res = await delQualification(val.id);
+        const res = await delLedger(val.id);
         if(res.code === 200){
           ElMessage({
             type: 'success',
