@@ -36,12 +36,12 @@
     <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
       <el-table-column type="index" label="序号" width="80" align="center" />
-      <el-table-column label="合同编号" prop="num" align="center" />
-      <el-table-column label="合同名称" prop="num" align="center" />
-      <el-table-column label="签订日期" prop="num" align="center" />
-      <el-table-column label="评审类型" prop="num" align="center" >
+      <el-table-column label="合同编号" prop="number" align="center" />
+      <el-table-column label="合同名称" prop="contractName" align="center" />
+      <el-table-column label="签订日期" prop="signDate" align="center" />
+      <el-table-column label="评审类型" prop="type" align="center" >
         <template #default="scope">
-
+          <span>{{scope.row.type == 1 ?'评审':scope.row.type == 2 ?'变更':''}}</span>
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="160">
@@ -77,6 +77,7 @@ import Cookies from "js-cookie";
 import {generateWordDocument} from "@/utils/exportWord";
 import {delTable, getTable} from "@/api/qualityObjectives/table";
 import {delNeedDiscren, getNeedDiscren} from "@/api/need/need";
+import {delContractReview, getContractReview} from "@/api/contractChange";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
@@ -115,16 +116,15 @@ onMounted(() => {
   }
 });
 const getList = async () => {
-  // loading.value = true;
-  // const res = await getNeedDiscren(data.queryParams);
-  // if(res.code === 200){
-  //   dataList.value = res.data.list
-  //   total.value = res.data.total
-  // }else{
-  //   ElMessage.warning(res.message)
-  // }
-  // loading.value = false;
-  dataList.value = [{}]
+  loading.value = true;
+  const res = await getContractReview(data.queryParams);
+  if(res.code === 200){
+    dataList.value = res.data.list
+    total.value = res.data.total
+  }else{
+    ElMessage.warning(res.message)
+  }
+  loading.value = false;
 }
 
 const searchClick = () => {
@@ -188,37 +188,16 @@ const exportData = () => {
     startGeneration()
   }
 }
-const templatePath = ref('/contractChangeExample.docx')
+const templatePath = ref()
 const startGeneration = async () => {
   const data = JSON.parse(JSON.stringify(choosedData.value))
   data.forEach(item => {
-    item.expectContents = [
-      {
-        name: '张三',
-        expectContentMesses: [
-          {
-            need: 'xxx',
-            personName: 'x',
-            visit:true,
-            network: true,
-            other: false
-
-          },
-          {
-            need: '22',
-            personName: '2',
-            visit:false,
-            network: false,
-            other: true
-
-          },
-        ]
-      }
-    ]
-    item.tableData = item.expectContents.map((i,index) => {
+    const msg = item.type == 1 ? '评审' : '变更'
+    templatePath.value = item.type == 1 ?  '/contractReviewExample.docx' : '/contractChangeExample.docx'
+    item.reviewMesses = item.reviewMesses.map((i,index) => {
       return{
         ...i,
-        expectContentMesses: i.expectContentMesses.map((q,qindex) => {
+        contractReviewMessbs: i.contractReviewMessbs.map((q,qindex) => {
           return{
             ...q,
             first: qindex == 0,
@@ -227,9 +206,15 @@ const startGeneration = async () => {
         })
       }
     })
-    console.log('xxx',item.tableData)
+    item.contractReviewRequires = item.contractReviewRequires.map((item,index) => {
+      return {
+        ...item,
+        num: index+1,
+        remark: item.remark ? item.remark : ' '
+      }
+    })
     try {
-      generateWordDocument(templatePath.value, item, item.companyName + `_合同评审变更表.docx`);
+      generateWordDocument(templatePath.value, item, item.contractName + `_合同${msg}表.docx`);
     } catch (error){
       ElMessage({
         type: 'warning',
@@ -251,7 +236,7 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        const res = await delNeedDiscren(val.id);
+        const res = await delContractReview(val.id);
         if(res.code === 200){
           ElMessage({
             type: 'success',

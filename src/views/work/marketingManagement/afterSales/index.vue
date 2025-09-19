@@ -36,8 +36,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" />
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="售后服务记录" prop="name"  align="center">
-      </el-table-column>
+      <el-table-column label="售后服务记录" prop="recordName"  align="center"></el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="160">
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
@@ -71,6 +70,8 @@ import Cookies from "js-cookie";
 import {generateWordDocument} from "@/utils/exportWord";
 import {delTable, getTable} from "@/api/qualityObjectives/table";
 import {delNeedDiscren, getNeedDiscren} from "@/api/need/need";
+import {delSales, getSales} from "@/api/afterSales";
+import moment from "moment";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
@@ -109,16 +110,15 @@ onMounted(() => {
   }
 });
 const getList = async () => {
-  // loading.value = true;
-  // const res = await getNeedDiscren(data.queryParams);
-  // if(res.code === 200){
-  //   dataList.value = res.data.list
-  //   total.value = res.data.total
-  // }else{
-  //   ElMessage.warning(res.message)
-  // }
-  // loading.value = false;
-  dataList.value = [{}]
+  loading.value = true;
+  const res = await getSales(data.queryParams);
+  if(res.code === 200){
+    dataList.value = res.data.list
+    total.value = res.data.total
+  }else{
+    ElMessage.warning(res.message)
+  }
+  loading.value = false;
 }
 
 const searchClick = () => {
@@ -186,9 +186,26 @@ const templatePath = ref('/afterSalesExample.docx')
 const startGeneration = async () => {
   const data = JSON.parse(JSON.stringify(choosedData.value))
   data.forEach(item => {
+    const momentDate = moment(item.serverTime, "YYYY-M-D");
+    item.serverTime =  momentDate.format("YYYY年MM月DD日")
+    item.typeList = [
+      {
+        id:1,
+        name: '非常满意',
+        checked: item.serverEvlauate == 1
+      },
+      {
+        id:2,
+        name: '满意',
+        checked: item.serverEvlauate == 2
+      },
+      {
+        id:3,
+        name: '不满意',
+        checked: item.serverEvlauate == 3
+      },
+    ]
 
-
-    console.log('xxx',item.tableData)
     try {
       generateWordDocument(templatePath.value, item, item.companyName + `_售后服务卡.docx`);
     } catch (error){
@@ -212,7 +229,7 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        const res = await delNeedDiscren(val.id);
+        const res = await delSales(val.id);
         if(res.code === 200){
           ElMessage({
             type: 'success',
