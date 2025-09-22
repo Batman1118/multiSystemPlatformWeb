@@ -138,7 +138,7 @@
         <el-row :gutter="24">
           <el-col :span="12">
             <el-form-item label="处理过程描述:" prop="disposeMess" >
-              <el-input  :disabled="title === '查看'" type="textarea" :rows="4" v-model="state.form.disposeMess" placeholder="详细内容"></el-input>
+              <el-input  :disabled="title === '查看'" type="textarea" :rows="4" v-model="state.form.disposeMess" placeholder="处理过程描述"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -167,7 +167,7 @@
         <el-row :gutter="24">
           <el-col :span="12">
             <el-form-item label="领导审阅:" prop="leaderMess" >
-              <el-input  :disabled="title === '查看'" type="textarea" :rows="4" v-model="state.form.leaderMess" placeholder="详细内容"></el-input>
+              <el-input  :disabled="title === '查看'" type="textarea" :rows="4" v-model="state.form.leaderMess" placeholder="领导审阅"></el-input>
             </el-form-item>
           </el-col>
           <el-col :span="12">
