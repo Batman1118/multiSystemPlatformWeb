@@ -93,7 +93,7 @@
 
     .el-menu--inline:not(:has(.el-sub-menu)){
       background-color: #2563eb !important;
-      box-shadow: 0 3px 5px rgba(0,0,0,.1) inset;
+      box-shadow: 0 3px 8px rgba(0,0,0,.1) inset, 0 -3px 8px rgba(255,255,255,.1) inset;
     }
 
     // menu hover
@@ -128,7 +128,6 @@
       &.is-active {
         color: #fff;
         background-color: rgba(255,255,255,.2) !important;
-        box-shadow: 0 3px 5px rgba(0,0,0,.1) inset;
       }
 
       .el-sub-menu__icon-arrow{
