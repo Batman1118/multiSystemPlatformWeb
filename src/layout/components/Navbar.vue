@@ -169,7 +169,6 @@ function logout() {
   }).then(() => {
     removeToken()
     location.href = '/homePage';
-
   }).catch(() => { });
 }
 

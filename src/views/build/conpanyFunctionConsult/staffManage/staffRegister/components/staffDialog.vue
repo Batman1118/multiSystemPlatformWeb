@@ -229,6 +229,7 @@ import {getUser} from "@/api/onlineEducation/user";
 import {debounce} from "@/utils";
 import Cookies from "js-cookie";
 import {getDepart} from "@/api/orgStructure/depart";
+import {removeToken} from "@/utils/auth";
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
 const superRef = ref()
@@ -403,7 +404,7 @@ const openDialog = async (type, value, companyId, roleList) => {
     // }
   }
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : type ==='pwd' ? '修改密码' : '查看' ;
-  if(type === 'edit' || type === 'view') {
+  if(type === 'edit' || type === 'view' || type === 'pwd') {
     startUsername.value = value.username
     if( type === 'view'){
       disabled.value = true
@@ -524,8 +525,8 @@ const onSubmit = async () => {
       const res = await resetPwd(data)
       if(res.code == 200){
         ElMessage.success(res.message)
-        emit('getList')
-        handleClose()
+        removeToken()
+        location.href = '/homePage';
       }else{
         ElMessage.warning(res.message)
       }

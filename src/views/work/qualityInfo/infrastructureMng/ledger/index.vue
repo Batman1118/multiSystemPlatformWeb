@@ -39,7 +39,7 @@
       <el-table-column type="index" label="序号"></el-table-column>
       <el-table-column prop="model" align="center" label="名称型号"></el-table-column>
       <el-table-column prop="deptName" align="center" label="部门"></el-table-column>
-      <el-table-column prop="personResponsible" align="center" label="责任人/使用人"></el-table-column>
+      <el-table-column prop="personResponsibleName" align="center" label="责任人/使用人"></el-table-column>
       <el-table-column prop="number" align="center" label="编号"></el-table-column>
       <el-table-column prop="location" align="center" label="使用地点"></el-table-column>
       <el-table-column prop="used" align="center" label="使用情况"></el-table-column>
@@ -107,7 +107,7 @@ const fields = ref({
   '序号':'index',
   '名称型号':'model',
   '部门':'deptName',
-  '责任人/使用人':'personResponsible',
+  '责任人/使用人':'personResponsibleName',
   '编号':'number',
   '使用地点':'location',
   '使用情况':'used'
