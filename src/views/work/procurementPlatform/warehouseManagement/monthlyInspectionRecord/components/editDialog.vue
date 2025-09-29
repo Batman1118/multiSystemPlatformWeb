@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogVisible"
         :title="title"
-        width="850px"
+        width="1200px"
         :before-close="handleClose"
         :close-on-press-escape="false"
         :close-on-click-modal="false"
@@ -42,7 +42,7 @@
               <div style="display: flex;width: 100%;">
                 <el-table :data="state.form.inspectionMesses" :border="true" >
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
-                  <el-table-column label="时间" prop="monthlyTime" align="center" width="150">
+                  <el-table-column label="时间" prop="monthlyTime" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'monthlyTime'" :rules="state.rules.monthlyTime">
                         <el-date-picker
@@ -56,56 +56,56 @@
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="检查人" prop="checkUser" align="center" width="150">
+                  <el-table-column label="检查人" prop="checkUser" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'checkUser'" :rules="state.rules.checkUser">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.checkUser" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="防护" prop="entrench" align="center" width="150">
+                  <el-table-column label="防护" prop="entrench" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'entrench'" :rules="state.rules.entrench">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.entrench" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="标识" prop="identification" align="center" width="150">
+                  <el-table-column label="标识" prop="identification" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'identification'" :rules="state.rules.identification">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.identification" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="摆放" prop="place" align="center" width="150">
+                  <el-table-column label="摆放" prop="place" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'place'" :rules="state.rules.place">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.place" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="清洁" prop="clean" align="center" width="150">
+                  <el-table-column label="清洁" prop="clean" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'clean'" :rules="state.rules.clean">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.clean" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="安全" prop="safety" align="center" width="150">
+                  <el-table-column label="安全" prop="safety" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'safety'" :rules="state.rules.safety">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.safety" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="环境" prop="environment" align="center" width="150">
+                  <el-table-column label="环境" prop="environment" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'environment'" :rules="state.rules.environment">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.environment" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="帐务卡一致性" prop="consistency" align="center" width="150">
+                  <el-table-column label="帐务卡一致性" prop="consistency" align="center" width="100">
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'inspectionMesses.' + '[' + $index + ']' + 'consistency'" :rules="state.rules.consistency">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="2" v-model="row.consistency" placeholder="请输入"></el-input>

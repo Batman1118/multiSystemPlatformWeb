@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogVisible"
         :title="title"
-        width="800px"
+        width="1150px"
         :before-close="handleClose"
         :close-on-press-escape="false"
         :close-on-click-modal="false"
@@ -42,14 +42,14 @@
               <div style="display: flex;width: 100%;">
                 <el-table :data="state.form.customerRecordNeeds" :border="true" >
                   <el-table-column type="index" label="序号"  align="center"></el-table-column>
-                  <el-table-column label="顾客名称" prop="customerName" align="center" width="150">
+                  <el-table-column label="顾客名称" prop="customerName" align="center" >
                     <template  #default="{row,$index}">
                       <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + ']' + 'customerName'" :rules="state.rules.customerName">
                         <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="4" v-model="row.customerName" placeholder="请输入"></el-input>
                       </el-form-item>
                     </template>
                   </el-table-column>
-                  <el-table-column label="顾客需求" prop="customerNeed" align="center" width="150">
+                  <el-table-column label="顾客需求" prop="customerNeed" align="center" >
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.customerNeed'" :rules="state.rules.customerNeed">
@@ -71,7 +71,7 @@
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="登记人" prop="registrantId" align="center" width="150">
+                  <el-table-column label="登记人" prop="registrantId" align="center" >
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.registrantId'" :rules="state.rules.registrantId">
@@ -87,7 +87,7 @@
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="处理部门" prop="disposeId" align="center" width="150">
+                  <el-table-column label="处理部门" prop="disposeId" align="center" >
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.disposeId'" :rules="state.rules.disposeId">
@@ -108,7 +108,7 @@
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="处理结果" prop="disposeMess" align="center" width="150">
+                  <el-table-column label="处理结果" prop="disposeMess" align="center" >
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.disposeMess'" :rules="state.rules.disposeMess">
@@ -117,7 +117,7 @@
                       </div>
                     </template>
                   </el-table-column>
-                  <el-table-column label="备注" prop="remark" align="center" width="150">
+                  <el-table-column label="备注" prop="remark" align="center" >
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'customerRecordNeeds.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.remark'" :rules="state.rules.remark">
