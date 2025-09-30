@@ -357,7 +357,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
 const onSubmit = async () => {
   const valid = await superRef.value.validate();
   if(valid){
-    if(state.maintainList.find(item=>item.contentResult == null || item.concreteProblems == '' || item.responsibleDepartment == '')){
+    if(state.maintainList.find(item=>item.contentResult == null )){
       ElMessage.warning('请完善检查表格内容')
       return
     }
