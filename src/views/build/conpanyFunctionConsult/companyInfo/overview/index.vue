@@ -52,7 +52,11 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" prop="companyName" align="center"  />
+      <el-table-column label="公司概况" prop="companySummary" align="center"  >
+        <template #default="scope">
+          <div  v-html="scope.row.companySummary"  ></div>
+        </template>
+      </el-table-column>
       <el-table-column label="营业执照" prop="fileName" align="center" >
         <template #default="scope">
           <el-link  style="" type="primary" @click="openFile(scope.row.filePath,scope.row.fileName)">{{scope.row.fileName}}</el-link>

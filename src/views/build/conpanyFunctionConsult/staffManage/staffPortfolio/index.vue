@@ -29,7 +29,11 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="企业名称" prop="companyName" align="center"  />
+      <el-table-column label="员工情况介绍" prop="companyRoster" align="center"  >
+        <template #default="scope">
+          <div  v-html="scope.row.companyRoster"  ></div>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
           <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
