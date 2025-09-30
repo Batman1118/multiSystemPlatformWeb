@@ -101,6 +101,18 @@ const state = reactive({
       name: '项目文件'
     },
     {
+      id: 4,
+      name: '技术文件'
+    },
+    {
+      id: 5,
+      name: '知识产权'
+    },
+    {
+      id: 6,
+      name: '质量服务标准'
+    },
+    {
       id: 3,
       name: '其他'
     }
