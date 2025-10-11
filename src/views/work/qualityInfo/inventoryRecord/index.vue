@@ -28,9 +28,19 @@
       </el-form>
     </div>
     <!-- 表格数据 -->
-    <el-table v-loading="loading" :data="dataList" :border="true">
-      <el-table-column type="index" label="序号"></el-table-column>
-      <el-table-column prop="recordName" align="center" label="记录名称" v-if="isAdmin"></el-table-column>
+    <el-table v-loading="loading" :data="dataList" :border="true" default-expand-all>
+      <el-table-column type="index" label="序号" width="80"/>
+      <el-table-column type="expand" label="材料清单" width="100">
+        <template #default="props">
+          <el-table class="customedSubTable" :data="props.row.warehousingRecordDetails" :border="true">
+            <el-table-column label="材料名称" align="center" prop="name"/>
+            <el-table-column label="库存数量" align="center" prop="amount"/>
+          </el-table>
+        </template>
+      </el-table-column>
+      <el-table-column prop="recordName" align="center" label="记录名称"/>
+<!--      <el-table-column prop="name" align="center" label="材料名称"/>-->
+<!--      <el-table-column prop="amount" align="center" label="库存数量"/>-->
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
@@ -336,3 +346,14 @@ const handleDelete = (val) => {
 }
 
 </script>
+<style lang="scss">
+.customedSubTable{
+  width: calc(100% - 180px);
+  margin-left: 180px;
+  box-shadow: none;
+  border-radius: 0 !important;
+  .el-table__header-wrapper th, .el-table__fixed-header-wrapper th{
+    background-color: #fff !important;
+  }
+}
+</style>
