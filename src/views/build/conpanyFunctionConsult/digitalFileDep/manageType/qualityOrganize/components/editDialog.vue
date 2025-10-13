@@ -171,7 +171,7 @@ import {getUser} from "@/api/onlineEducation/user";
 import {getDept, getObject, getObjectPage} from "@/api/qualityObjectives/object";
 import {addTable, editTable, getTargetById} from "@/api/qualityObjectives/table";
 import {addNeedDiscren, editNeedDiscren} from "@/api/need/need";
-import {addQualityTemplate, editQualityTemplate} from "@/api/standardSys/standardSys";
+import {addQualityTemplate, editQualityTemplate, getQualityTemplateById} from "@/api/standardSys/standardSys";
 
 const dialogVisible = ref(false);
 const title = ref("");
@@ -248,11 +248,17 @@ const openDialog = async (type, value,companyList) => {
   }
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
-    state.form = JSON.parse(JSON.stringify(value));
 
+    const res = await getQualityTemplateById({planId: value.id})
+    if(res.code === 200){
+      state.form = res.data
+
+    }else{
+      ElMessage.warning(res.message)
+    }
     if(state.isAdmin){
-      state.form.companyId = value.companyId
-      state.form.companyName = value.companyName
+      state.form.companyId = res.data.companyId
+      state.form.companyName = res.data.companyName
     }
   }
   await getPeopleList()

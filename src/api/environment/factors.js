@@ -64,9 +64,9 @@ export function editControl(params) {
     })
 }
 
-export function delControl(data) {
+export function delControl(data,dataD) {
     return request({
-        url: `/composite/factor/control/deleted?factorControlId=${data}`,
+        url: `/composite/factor/control/deleted?factorControlId=${data}&factorDiscrenId=${dataD}`,
         method: 'get'
     })
 }

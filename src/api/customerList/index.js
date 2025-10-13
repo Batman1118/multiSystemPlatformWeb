@@ -7,6 +7,14 @@ export function getCustomer(params) {
         params: params
     })
 }
+export function getCustomerAll(params) {
+    return request({
+        url: 'market/inventory/listAll',
+        method: 'get',
+        params: params
+    })
+}
+
 
 export function addCustomer(data) {
     return request({

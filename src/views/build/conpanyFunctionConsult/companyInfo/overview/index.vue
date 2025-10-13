@@ -50,11 +50,11 @@
       </el-form>
     </div>
     <!-- 表格数据 -->
-    <el-table v-loading="loading" :data="dataList" :border="true">
+    <el-table v-loading="loading" :data="dataList" :border="true" >
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="公司概况" prop="companySummary" align="center"  >
+      <el-table-column label="公司概况" prop="companySummary" align="center"  width="600" >
         <template #default="scope">
-          <div  v-html="scope.row.companySummary"  ></div>
+          <div  style="height: 250px;" v-html="scope.row.companySummary"  ></div>
         </template>
       </el-table-column>
       <el-table-column label="营业执照" prop="fileName" align="center" >

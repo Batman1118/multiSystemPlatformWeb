@@ -106,7 +106,7 @@
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.severity'" :rules="state.rules.severity">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.severity" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.severity" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
@@ -115,7 +115,7 @@
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.frequency'" :rules="state.rules.frequency">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.frequency" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.frequency" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
@@ -124,7 +124,7 @@
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.rpn'" :rules="state.rules.rpn">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.rpn" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.rpn" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
@@ -133,7 +133,7 @@
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.riskLevel'" :rules="state.rules.riskLevel">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.riskLevel" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.riskLevel" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
@@ -151,7 +151,7 @@
                     <template  #default="{row,$index}">
                       <div v-for="(i,index) in row.contentMesses" :key="index">
                         <el-form-item :prop="'riskContents.' + '[' + $index + '].' +'contentMesses.' + '[' + index + ']' + '.chargeUser'" :rules="state.rules.chargeUser">
-                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" v-model="i.chargeUser" placeholder="请输入"></el-input>
+                          <el-input style="margin-top: 10px" :disabled="title === '查看'" type="textarea" :rows="3" v-model="i.chargeUser" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>

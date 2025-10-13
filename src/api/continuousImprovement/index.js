@@ -7,6 +7,13 @@ export function getInside(params) {
         params: params
     })
 }
+export function getInsideById(params) {
+    return request({
+        url: '/continuous/inside/listByid',
+        method: 'get',
+        params: params
+    })
+}
 
 
 export function addInside(data) {

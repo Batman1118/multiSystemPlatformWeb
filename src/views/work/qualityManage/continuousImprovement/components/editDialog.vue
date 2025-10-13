@@ -191,7 +191,8 @@ import {getDept, getObject, getObjectPage} from "@/api/qualityObjectives/object"
 import {addTable, editTable, getTargetById} from "@/api/qualityObjectives/table";
 import {addNeedDiscren, editNeedDiscren} from "@/api/need/need";
 import {addCustomerNeed, editCustomerNeed} from "@/api/customerNeed";
-import {addInside, editInside} from "@/api/continuousImprovement";
+import {addInside, editInside, getInsideById} from "@/api/continuousImprovement";
+import {getQualityTemplateById} from "@/api/standardSys/standardSys";
 
 const dialogVisible = ref(false);
 const title = ref("");
@@ -267,11 +268,23 @@ const openDialog = async (type, value,companyList) => {
   }
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
-    state.form = JSON.parse(JSON.stringify(value));
-    if(state.isAdmin){
-      state.form.companyId = value.companyId
-      state.form.companyName = value.companyName
+    const res = await getInsideById({improveId: value.id})
+    if(res.code === 200){
+      state.form = res.data
+
+    }else{
+      ElMessage.warning(res.message)
     }
+    if(state.isAdmin){
+      state.form.companyId = res.data.companyId
+      state.form.companyName = res.data.companyName
+    }
+
+    // state.form = JSON.parse(JSON.stringify(value));
+    // if(state.isAdmin){
+    //   state.form.companyId = value.companyId
+    //   state.form.companyName = value.companyName
+    // }
 
     console.log('xx',state.form)
 

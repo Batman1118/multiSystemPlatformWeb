@@ -73,6 +73,14 @@ export function getQualityTemplate(params) {
     })
 }
 
+export function getQualityTemplateById(params) {
+    return request({
+        url: '/template/listByid',
+        method: 'get',
+        params: params
+    })
+}
+
 export function addQualityTemplate(data) {
     return request({
         url: '/template/insert',

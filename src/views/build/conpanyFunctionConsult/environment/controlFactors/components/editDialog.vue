@@ -446,6 +446,19 @@ const changeFactor = (val) => {
       factorContents = i.factorContents
     }
   })
+  if(!factorContents[0].influence){
+    factorContents = factorContents.map(item => {
+      return {
+        ...item,
+        influence:'正面',
+        monitorMethod:'每年管理评审前',
+        review:'全面评价',
+        solutions:'可控',
+        result:'Y',
+
+      }
+    })
+  }
   state.form.outEnvironment = factorContents.filter(i => i.type == 1)
   state.form.inEnvironment = factorContents.filter(i => i.type == 2)
 }

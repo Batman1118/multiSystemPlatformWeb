@@ -7,6 +7,13 @@ export function getMonthlyRecord(params) {
         params: params
     })
 }
+export function getMonthlyRecordById(params) {
+    return request({
+        url: 'market/monthly/listByid',
+        method: 'get',
+        params: params
+    })
+}
 
 export function addMonthlyRecord(data) {
     return request({
