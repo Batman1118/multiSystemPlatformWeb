@@ -104,7 +104,6 @@ export function updateOutsourcedReview(data) {
   })
 }
 
-
 export function getWarehousingRecordList(query) {
   return request({
     url: '/system/warehousingRecord/selectWarehousingRecordList',
@@ -134,5 +133,37 @@ export function updateWarehousingRecord(data) {
     url: '/system/warehousingRecord/saveWarehousingRecord',
     method: 'post',
     data: data
+  })
+}
+
+export function getMaterialList(query) {
+  return request({
+    url: '/system/warehousingRecord/selectMaterialList',
+    method: 'get',
+    params: query
+  })
+}
+
+export function delMaterial(query) {
+  return request({
+    url: '/system/warehousingRecord/deletedMaterial',
+    method: 'get',
+    params: query
+  })
+}
+
+export function updateMaterial(data) {
+  return request({
+    url: '/system/warehousingRecord/saveMaterial',
+    method: 'post',
+    data: data
+  })
+}
+
+export function getWarehousingRecordDetailList(query) {
+  return request({
+    url: '/system/warehousingRecord/selectWarehousingRecordDetailList',
+    method: 'get',
+    params: query
   })
 }

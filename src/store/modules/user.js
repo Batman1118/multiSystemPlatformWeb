@@ -47,8 +47,8 @@ const useUserStore = defineStore(
             } else {
               this.roles = ['ROLE_DEFAULT']
             }
-            this.id = user.userId
-            this.name = user.userName
+            this.id = user.id
+            this.name = user.name
             this.companyId = user.companyId
             this.companyName = user.companyName
             this.avatar = avatar
