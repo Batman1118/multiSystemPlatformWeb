@@ -230,7 +230,7 @@ const dataRef = ref();
 const state = reactive({
   form: {
     id: '',
-    year: '',
+    year: '2025',
     num: '',
     type: '',
     departId: '',
@@ -393,7 +393,7 @@ const handleClose = () => {
 const reset = () => {
   state.form = {
     id: '',
-    year: '',
+    year: '2025',
     num: '',
     type: '',
     departId: '',

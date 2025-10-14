@@ -157,7 +157,7 @@ const state = reactive({
   form: {
     id: '',
     companyId: null,
-    year: "",
+    year: "2025",
     purpose: "",
     auditPurpose: "",
     reviewBasis: "",
@@ -329,7 +329,7 @@ const reset = () => {
   state.form = {
     id: '',
     companyId: null,
-    year: "",
+    year: "2025",
     purpose: "",
     auditPurpose: "",
     reviewBasis: "",

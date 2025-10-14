@@ -299,7 +299,7 @@ const state = reactive({
   form: {
     id: '',
     companyId: null,
-    year: "", //年份
+    year: "2025", //年份
     auditPurpose: "", //审核目的
     reviewBasis: "", //审核依据
     reviewScope: "", //审核范围
@@ -548,7 +548,7 @@ const reset = () => {
   state.form = {
     id: '',
     companyId: null,
-    year: "", //年份
+    year: "2025", //年份
     auditPurpose: "", //审核目的
     reviewBasis: "", //审核依据
     reviewScope: "", //审核范围

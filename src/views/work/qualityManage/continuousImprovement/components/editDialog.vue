@@ -205,7 +205,7 @@ const state = reactive({
   form: {
     id: '',
     companyId: null,
-    year: "", //年份
+    year: "2025", //年份
     fictionId: null, //编制
     checkId: null, //审核
     ratifyId: null, //批准
@@ -374,7 +374,7 @@ const reset = () => {
   state.form = {
     id: '',
     companyId: null,
-    year: "", //年份
+    year: "2025", //年份
     fictionId: null, //编制
     checkId: null, //审核
     ratifyId: null, //批准

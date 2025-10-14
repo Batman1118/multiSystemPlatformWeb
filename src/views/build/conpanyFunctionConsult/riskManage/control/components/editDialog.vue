@@ -247,7 +247,7 @@ const state = reactive({
     id: '',
     companyId: null,
     deptId: null,
-    year: '',
+    year: '2025',
     fictionId: null,
     checkId: null,
     ratifyId: null,
@@ -392,18 +392,14 @@ const handleClose = () => {
 const reset = () => {
   state.form = {
     id: '',
-    qualityId: '',
-
-    fictionId : '',
-    fictionName: '',
-    fictionTime:'',
-    checkId :'',
-    checkName: '',
-    checkTime:'',
-    ratifyId:'',
-    ratifyName: '',
-    ratifyTime: '',
-    riskContents:[],
+    companyId: null,
+    deptId: null,
+    year: '2025',
+    fictionId: null,
+    checkId: null,
+    ratifyId: null,
+    document: null,
+    riskContents: []
   }
   state.peopleList = []
   state.companyList = []
