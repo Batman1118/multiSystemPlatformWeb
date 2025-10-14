@@ -44,7 +44,7 @@
                     v-for="item in state.supplierList"
                     :key="item.id"
                     :label="item.customerName"
-                    :value="item.id">
+                    :value="item.customerName">
                 </el-option>
               </el-select>
             </el-form-item>
@@ -282,7 +282,7 @@ const openDialog = async (type, value,companyList) => {
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
   if(type === 'edit' || type === 'review') {
     state.form = JSON.parse(JSON.stringify(value));
-    state.form.unitName = Number(state.form.unitName)
+    // state.form.unitName = Number(state.form.unitName)
     if(state.isAdmin){
       state.form.companyId = value.companyId
       state.form.companyName = value.companyName
@@ -428,7 +428,7 @@ const selectUnitCom = (val) => {
   state.form.address = ''
   state.form.phone = ''
   state.supplierList.forEach(item => {
-    if(val == item.id){
+    if(val == item.customerName){
       state.form.person = item.person
       state.form.address = item.customerAddr
       state.form.phone = item.phone
