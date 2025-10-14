@@ -85,8 +85,8 @@
           </el-table-column>
           <el-table-column label="校准人" prop="calibrationUser" align="center"/>
           <el-table-column label="目前状态" prop="status" align="center"/>
-          <el-table-column label="使用人" prop="useUser" align="center"/>
-          <el-table-column label="证书名称" prop="certificateName" align="center"/>
+          <el-table-column label="使用单位" prop="useUser" align="center"/>
+          <el-table-column label="证书编号" prop="certificateName" align="center"/>
           <el-table-column label="证书" prop="certificate" align="center">
             <template #default="scope">
               <div v-if="scope.row.certificate && scope.row.certificate!==''" style="cursor:pointer;">

@@ -381,6 +381,7 @@ const openDialog = async (type, value,companyList) => {
   }
   await getDeptList()
   title.value = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看' ;
+  state.form.year = new Date().getFullYear().toString()
   if(type === 'edit' || type === 'review') {
     state.form = JSON.parse(JSON.stringify(value));
     checkTime.value = [state.form.reviewStart,state.form.reviewEnd]

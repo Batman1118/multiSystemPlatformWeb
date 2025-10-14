@@ -106,6 +106,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
   }
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
+  state.form.year = new Date().getFullYear().toString()
   if(state.title == '编辑'||state.title == '查看'){
     Object.keys(state.form).forEach(key => {
       if (key in value) {

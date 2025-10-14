@@ -150,7 +150,7 @@
               </el-input>
             </template>
           </el-table-column>
-          <el-table-column label="使用人" prop="useUser" align="center">
+          <el-table-column label="使用单位" prop="useUser" align="center">
             <template #default="scope">
               <el-input
                   v-model.trim="scope.row.useUser"
@@ -163,7 +163,7 @@
               </el-input>
             </template>
           </el-table-column>
-          <el-table-column label="证书名称" prop="certificateName" align="center">
+          <el-table-column label="证书编号" prop="certificateName" align="center">
             <template #default="scope">
               <el-input
                   v-model.trim="scope.row.certificateName"
@@ -190,7 +190,7 @@
             </template>
           </el-table-column>
         </el-table>
-<!--        <el-form-item label="证书名称:" prop="certificateName" v-if="state.title == '上传'">-->
+<!--        <el-form-item label="证书编号:" prop="certificateName" v-if="state.title == '上传'">-->
 <!--          <el-input-->
 <!--              v-model.trim="state.form.certificateName"-->
 <!--              style="width: 100%;"-->
@@ -352,6 +352,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
   await getUserList(companyId)
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : type ==='upload' ? '上传' : '查看'
   state.form.companyId = companyId
+  state.form.year = new Date().getFullYear().toString()
   if(state.title == '编辑'||state.title == '查看' ||state.title == '上传'){
     await getInfo(value.id)
   }

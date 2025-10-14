@@ -22,7 +22,15 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="设备名称:" prop="deviceName">
-              <el-input v-model.trim="state.form.deviceName" :readonly="state.title =='查看'"></el-input>
+<!--              <el-input v-model.trim="state.form.deviceName" :readonly="state.title =='查看'"></el-input>-->
+              <el-select clearable v-model="state.form.deviceName" :disabled="state.title =='查看'" filterable placeholder="设备名称" style="width: 100%" @change="getDeviceInfo()">
+                <el-option
+                    v-for="item in state.deviceList"
+                    :key="item.id"
+                    :label="item.deviceName"
+                    :value="item.deviceName"
+                />
+              </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="12">
@@ -50,7 +58,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="校准单位:" prop="calibrationCompany">
+        <el-form-item label="校准人:" prop="calibrationCompany">
           <el-input v-model.trim="state.form.calibrationCompany" :readonly="state.title =='查看'"></el-input>
         </el-form-item>
         <el-form-item label="校准结果确认:" prop="calibrationResult">
@@ -130,8 +138,12 @@ import {
 } from "@/api/innerReview/meetingReview";
 import {getDepart} from "@/api/orgStructure/depart";
 import {listUser} from "@/api/system/user";
-import {getMaintenanceRecordDetail, updateMaintenanceRecord} from "@/api/infrastructureMng/ledger";
-import {saveCalibrationMonitoringEquipment} from "@/api/assetManage/assetMng";
+import {getMaintenanceRecordDetail, getStandingBookList, updateMaintenanceRecord} from "@/api/infrastructureMng/ledger";
+import {
+  getAnnualVerificationPlanDetail,
+  getAnnualVerificationPlanList,
+  saveCalibrationMonitoringEquipment
+} from "@/api/assetManage/assetMng";
 
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
@@ -159,7 +171,7 @@ const state = reactive({
     deviceNumber: [{ required: true, message: '请填写设备编号',  trigger: 'blur' }],
     calibrationTime: [{ required: true, message: '请选择校准日期',  trigger: 'blur' }],
     calibrationNumber: [{ required: true, message: '请填写校准证书编号',  trigger: 'blur' }],
-    calibrationCompany: [{ required: true, message: '请填写校准单位',  trigger: 'blur' }],
+    calibrationCompany: [{ required: true, message: '请填写校准人',  trigger: 'blur' }],
     calibrationResult: [{ required: true, message: '请选择校准结果',  trigger: 'blur' }],
     confirmUser: [{ required: true, message: '请填写确认人',  trigger: 'blur' }],
     confirmTime: [{ required: true, message: '请选择日期',  trigger: 'blur' }],
@@ -168,7 +180,8 @@ const state = reactive({
   },
   isAdmin: false,
   companyList: [],
-  userList: []
+  userList: [],
+  deviceList: []
 })
 onMounted(() => {
 
@@ -180,6 +193,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
     state.companyList = companyList
   }
   await getUserList(companyId)
+  await getDeviceList(companyId)
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
   if(state.title == '编辑'||state.title == '查看'){
@@ -192,6 +206,33 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
   dialogVisible.value = true
 }
 
+const getDeviceList = async (companyId) => {
+  const res = await getAnnualVerificationPlanList({pageNum: 1, pageSize: 9999, companyId})
+  if(res.code == 200){
+    if(Array.isArray(res.data.list) && res.data.list.length>0){
+      const re = await getAnnualVerificationPlanDetail({id: res.data.list[0].id})
+      if(re.code == 200){
+        if(re.data && Array.isArray(re.data.annualVerificationDevices)){
+          state.deviceList = re.data.annualVerificationDevices
+        }
+      }
+    }
+  }else{
+    ElMessage.warning(res.message)
+  }
+}
+
+const getDeviceInfo = ()=>{
+  const foundNode = state.deviceList.find(i=>i.deviceName == state.form.deviceName)
+  state.form = {
+    ...state.form,
+    deviceName: foundNode.deviceName,
+    deviceNumber: foundNode.deviceNumber,
+    calibrationTime: foundNode.nextCalibrationTime.substring(0,10),
+    calibrationNumber: foundNode.certificateName,
+    calibrationCompany: foundNode.calibrationUser
+  }
+}
 
 const onSubmit = async () => {
   const valid = await superRef.value.validate()

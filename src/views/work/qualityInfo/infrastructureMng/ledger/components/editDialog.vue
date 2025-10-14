@@ -19,7 +19,10 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="名称型号:" prop="model">
+        <el-form-item label="名称:" prop="name">
+          <el-input v-model.trim="state.form.name"></el-input>
+        </el-form-item>
+        <el-form-item label="型号:" prop="model">
           <el-input v-model.trim="state.form.model"></el-input>
         </el-form-item>
         <el-form-item label="部门:" prop="deptId">
@@ -51,8 +54,10 @@
         </el-form-item>
         <el-form-item label="设备类型:" prop="deviceType">
           <el-select v-model="state.form.deviceType" :disabled="state.title =='查看'" placeholder="请选择" clearable>
-            <el-option key="1" label="生产设备" :value="1"></el-option>
+            <el-option key="1" label="计算机设备" :value="1"></el-option>
             <el-option key="2" label="办公自动化设备" :value="2"></el-option>
+            <el-option key="3" label="外部设备" :value="3"></el-option>
+            <el-option key="4" label="其他" :value="4"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="编号:" prop="number">
@@ -67,7 +72,8 @@
         <el-form-item label="状态:" prop="status">
           <el-select v-model="state.form.status" :disabled="state.title =='查看'" placeholder="请选择" clearable>
             <el-option key="1" label="完好" :value="1"></el-option>
-            <el-option key="2" label="损坏" :value="2"></el-option>
+            <el-option key="2" label="需整改" :value="2"></el-option>
+            <el-option key="3" label="报废" :value="3"></el-option>
           </el-select>
         </el-form-item>
         <el-form-item label="用途:" prop="purpose">
@@ -113,6 +119,7 @@ const state = reactive({
   title: '',
   form: {
     id: null,
+    name: '',
     model: '',
     deptId: null,
     personResponsible: null,
@@ -130,7 +137,8 @@ const state = reactive({
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     deptId: [{ required: true, message: '请选择受部门', trigger: 'blur' }],
-    model: [{ required: true, message: '请填写名称型号', trigger: 'blur' }],
+    name: [{ required: true, message: '请填写名称', trigger: 'blur' }],
+    model: [{ required: true, message: '请填写型号', trigger: 'blur' }],
     personResponsible: [{ required: true, message: '请选择责任人/使用人',  trigger: 'blur' }],
     deviceType: [{ required: true, message: '请选择设备类型',  trigger: 'blur' }],
     number: [{ required: true, message: '请填写编号',  trigger: 'blur' }]
@@ -223,6 +231,7 @@ const getUserList = async (companyId)=> {
 const handleClose = () => {
   state.form = {
     id: null,
+    name: '',
     model: '',
     deptId: null,
     personResponsible: null,

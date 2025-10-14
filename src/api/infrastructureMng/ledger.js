@@ -32,6 +32,14 @@ export function updateStandingBook(data) {
   })
 }
 
+export function uploadStandingBook(data) {
+  return request({
+    url: '/system/standingBook/importStandingBooks',
+    method: 'post',
+    data: data
+  })
+}
+
 export function getMaintenanceRecordList(query) {
   return request({
     url: '/system/annualMaintenanceRecord/selectAnnualMaintenanceRecordList',
