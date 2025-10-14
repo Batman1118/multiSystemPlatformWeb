@@ -112,6 +112,22 @@ export function delInternalKnowledge(params) {
     })
 }
 
+export function uploadInternalKnowledge(data) {
+    return request({
+        url: '/system/internal-knowledge/importInternalKnowledge',
+        method: 'post',
+        data: data
+    })
+}
+
+export function uploadExternalKnowledge(data) {
+    return request({
+        url: '/system/externalKnowledge/importExternalKnowledge',
+        method: 'post',
+        data: data
+    })
+}
+
 export function getExternalKnowledgeList(params) {
     return request({
         url: '/system/externalKnowledge/selectExternalKnowledgeList',

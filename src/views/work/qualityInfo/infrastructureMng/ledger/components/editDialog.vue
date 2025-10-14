@@ -57,6 +57,7 @@
             <el-option key="1" label="计算机设备" :value="1"></el-option>
             <el-option key="2" label="办公自动化设备" :value="2"></el-option>
             <el-option key="3" label="外部设备" :value="3"></el-option>
+            <el-option key="3" label="生产设备" :value="5"></el-option>
             <el-option key="4" label="其他" :value="4"></el-option>
           </el-select>
         </el-form-item>

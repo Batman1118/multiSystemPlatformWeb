@@ -25,6 +25,7 @@
             <el-option key="1" label="计算机设备" :value="1"></el-option>
             <el-option key="2" label="办公自动化设备" :value="2"></el-option>
             <el-option key="3" label="外部设备" :value="3"></el-option>
+            <el-option key="3" label="生产设备" :value="5"></el-option>
             <el-option key="4" label="其他" :value="4"></el-option>
           </el-select>
         </el-form-item>
@@ -50,7 +51,7 @@
       <el-table-column prop="model" align="center" label="型号"></el-table-column>
       <el-table-column label="类型"  align="center" prop="deviceType">
         <template #default="scope">
-          {{ scope.row.deviceType == 1? '计算机设备' : scope.row.deviceType == 2? '办公自动化设备' : scope.row.deviceType == 3 ? '外部设备' : '其他'}}
+          {{ scope.row.deviceType == 1? '计算机设备' : scope.row.deviceType == 2? '办公自动化设备' : scope.row.deviceType == 3 ? '外部设备' : scope.row.deviceType == 5 ? '生产设备' : '其他'}}
         </template>
       </el-table-column>
       <el-table-column prop="deptName" align="center" label="部门"></el-table-column>
