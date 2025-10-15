@@ -264,7 +264,13 @@ const onSubmit = async () => {
 }
 
 const getDeptList = async ()=>{
+  state.form.deviceName = ''
+  state.form.deviceNumber = ''
+  state.form.calibrationTime = ''
+  state.form.calibrationNumber = ''
+  state.form.calibrationCompany = ''
   await getUserList(state.form.companyId)
+  await getDeviceList(state.form.companyId)
 }
 
 const getUserList = async (companyId)=> {

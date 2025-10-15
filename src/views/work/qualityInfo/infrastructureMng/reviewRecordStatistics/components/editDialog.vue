@@ -384,7 +384,9 @@ const getDeptList = async ()=>{
   state.form.establishmentId = null
   state.form.processId = null
   state.form.approvalId = null
+  state.form.annualMaintenanceEvaluateDeviceList = []
   await getUserList(state.form.companyId)
+  await getDeviceList(state.form.companyId)
 }
 
 const getUserList = async (companyId)=> {
