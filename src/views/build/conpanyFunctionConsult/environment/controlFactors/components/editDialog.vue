@@ -451,9 +451,9 @@ const changeFactor = (val) => {
       return {
         ...item,
         influence:'正面',
-        monitorMethod:'每年管理评审前',
-        review:'全面评价',
-        solutions:'可控',
+        monitorMethod:'全面评价',
+        review:'可控',
+        solutions:'利用过程方法及风险控制',
         result:'Y',
 
       }

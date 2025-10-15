@@ -70,7 +70,7 @@
                     <template #default="{row,$index}">
                       <div v-for="(i,index) in row.expectContentMesses" :key="index">
                         <el-form-item :prop="'expectContents.' + '[' + $index + '].' +'expectContentMesses.' + '[' + index + ']' + '.review'" :rules="state.rules.review">
-                          <el-input style="margin-bottom: 15px" :disabled="title === '查看'"  v-model="i.review" placeholder="请输入"></el-input>
+                          <el-input style="margin-bottom: 15px" :disabled="title === '查看'" type="textarea" :rows="4" v-model="i.review" placeholder="请输入"></el-input>
                         </el-form-item>
                       </div>
                     </template>
