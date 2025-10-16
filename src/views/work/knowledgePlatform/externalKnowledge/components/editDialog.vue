@@ -22,6 +22,9 @@
         <el-form-item label="名称:" prop="name">
           <el-input v-model.trim="state.form.name" :readonly="state.title =='查看'" placeholder="名称"></el-input>
         </el-form-item>
+        <el-form-item label="编号:" prop="number">
+          <el-input v-model.trim="state.form.number" :readonly="state.title =='查看'" placeholder="编号"></el-input>
+        </el-form-item>
         <el-form-item label="文件类型:" prop="knowledgeType">
           <el-select v-model="state.form.knowledgeType" placeholder="请选择" clearable style="width: 100%">
             <el-option
@@ -78,6 +81,7 @@ const state = reactive({
     id: null,
     companyId: null,
     name: '',
+    number: '',
     knowledgeType: null,
     filePath: '',
     fileName: '',
@@ -86,6 +90,7 @@ const state = reactive({
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
+    number: [{ required: true, message: '请输入编号', trigger: 'blur' }],
     knowledgeType: [{ required: true, message: '请选择文件类型', trigger: 'blur' }],
     filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
   },
@@ -228,6 +233,7 @@ const handleClose = () => {
     id: null,
     companyId: null,
     name: '',
+    number: '',
     knowledgeType: null,
     filePath: '',
     fileName: '',
