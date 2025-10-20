@@ -9,6 +9,14 @@ export function getTrainPlanPage(params) {
     })
 }
 
+export function getTrainPlanAll(params) {
+    return request({
+        url: '/course/plan/listByStatue',
+        method: 'get',
+        params: params
+    })
+}
+
 
 export function addTrainPlan(data) {
     return request({

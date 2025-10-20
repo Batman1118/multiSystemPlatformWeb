@@ -32,7 +32,7 @@ onMounted(()=>{
   if(route.query.type == 'inter'){
     data.info.name = route.query.paperName
     data.info.stuName = route.query.personName
-    data.info.number = route.query.certifity
+    data.info.number = route.query.number
     data.info.companyName = route.query.companyName
   }else {
     data.info = route.query

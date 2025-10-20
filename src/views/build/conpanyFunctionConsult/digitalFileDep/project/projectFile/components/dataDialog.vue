@@ -5,6 +5,8 @@
         :title="state.title"
         width="600px"
         :before-close="handleClose"
+        :modal="false"
+        draggable
         :close-on-press-escape="false"
         :close-on-click-modal="false"
     >
