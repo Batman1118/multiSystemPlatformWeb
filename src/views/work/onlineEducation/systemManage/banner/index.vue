@@ -6,6 +6,7 @@
           plain
           icon="Plus"
           @click="openDialog('add',{})"
+          v-hasPermi="['banner:list:add']"
       >新增</el-button>
     </div>
     <!-- 表格数据 -->
@@ -43,8 +44,8 @@
       <el-table-column label="状态" prop="status" align="center" width="150"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
-          <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['banner:list:edit']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['banner:list:del']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

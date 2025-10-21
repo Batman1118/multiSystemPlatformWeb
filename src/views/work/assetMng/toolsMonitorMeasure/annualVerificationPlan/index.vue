@@ -8,6 +8,7 @@
               plain
               icon="Plus"
               @click="openDialog('add',{})"
+              v-hasPermi="['annualVerificationPlan:list:add']"
           >新增</el-button>
         </el-form-item>
         <el-form-item v-if="isAdmin" label="企业：" >
@@ -31,7 +32,7 @@
         <el-form-item >
           <el-button v-if="isAdmin" type="primary" @click="getList">查询</el-button>
           <el-button v-if="isAdmin" type="primary" plain @click="reset">重置</el-button>
-          <el-button type="primary" plain @click="openDialog('edit',data.dataList)" v-if="data.hasInfo">编辑</el-button>
+          <el-button type="primary" plain @click="openDialog('edit',data.dataList)" v-if="data.hasInfo" v-hasPermi="['annualVerificationPlan:list:edit']">编辑</el-button>
           <el-button type="primary" plain @click="downloadFile()" v-if="data.hasInfo">导出</el-button>
 <!--          <el-button type="primary">导出</el-button>-->
         </el-form-item>

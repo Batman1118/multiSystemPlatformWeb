@@ -29,9 +29,9 @@
     <div style="display: flex;justify-content: space-between;margin-bottom: 10px">
       <div>质量管理体系过程与部门职能矩阵（▲ 主管部门<span style="font-size: 24px;display: inline-block;margin-left: 20px">●</span> 归口部门<span style="font-size: 24px;display: inline-block;margin-left: 20px">○</span> 配合部门）</div>
       <div>
-        <el-button type="primary" @click="initDistribute">重新生成</el-button>
-        <el-button type="primary" v-if="!isEdit" @click="isEdit = true">编辑</el-button>
-        <el-button type="primary" v-if="isEdit" @click="confirmEdit">保存</el-button>
+        <el-button type="primary" @click="initDistribute" v-hasPermi="['orgStructure:dutyDistributeChart:add']">重新生成</el-button>
+        <el-button type="primary" v-if="!isEdit" @click="isEdit = true" v-hasPermi="['orgStructure:dutyDistributeChart:edit']">编辑</el-button>
+        <el-button type="primary" v-if="isEdit" @click="confirmEdit" v-hasPermi="['orgStructure:dutyDistributeChart:edit']">保存</el-button>
       </div>
     </div>
     <!-- 表格数据 -->

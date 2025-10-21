@@ -8,6 +8,7 @@
               plain
               icon="Plus"
               @click="openDialog('add',{})"
+              v-hasPermi="['questionBankManagement:list:add']"
           >新增</el-button>
         </el-form-item>
         <el-form-item label="题库名称：" >
@@ -36,8 +37,8 @@
       <el-table-column label="判断题数量" prop="judgeCount" align="center"  />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width"  width="180">
         <template #default="scope">
-          <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['questionBankManagement:list:edit']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['questionBankManagement:list:del']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

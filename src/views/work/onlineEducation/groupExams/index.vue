@@ -7,6 +7,7 @@
               type="primary"
               plain
               @click="openDialog('add',{})"
+              v-hasPermi="['groupExams:list:add']"
           >开始组卷考试</el-button>
         </el-form-item>
         <el-form-item label="考试名称：" >
@@ -77,8 +78,8 @@
         <template #default="scope">
           <el-button link type="primary" @click="viewQuestion(scope.row)">预览</el-button>
           <el-button link type="primary" @click="toStuChoose(scope.row)">人员数据</el-button>
-          <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['groupExams:list:edit']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['groupExams:list:del']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

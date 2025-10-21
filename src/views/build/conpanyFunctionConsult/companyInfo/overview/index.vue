@@ -8,6 +8,7 @@
               plain
               icon="Plus"
               @click="openDialog('add',{})"
+              v-hasPermi="['companyInfo:overview:add']"
           >新增</el-button>
         </el-form-item>
         <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
@@ -42,10 +43,9 @@
         <el-form-item v-if="data.isAdmin">
           <el-button type="primary" style="margin-left: 30px" @click="searchClick">查询</el-button>
           <el-button plain @click="reset">重置</el-button>
-
         </el-form-item>
         <el-form-item>
-          <el-button  type="primary" style="margin-left: 15px" icon="Upload" @click="exportData">导入</el-button>
+          <el-button  type="primary" style="margin-left: 15px" icon="Upload" @click="exportData" v-hasPermi="['companyInfo:overview:add']">导入</el-button>
         </el-form-item>
       </el-form>
     </div>
@@ -65,8 +65,8 @@
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
-          <el-button link type="primary"  @click="openDialog('edit',scope.row)" >编辑</el-button>
-          <el-button link type="danger"  @click="handleDelete(scope.row)" >删除</el-button>
+          <el-button link type="primary"  @click="openDialog('edit',scope.row)" v-hasPermi="['companyInfo:overview:edit']">编辑</el-button>
+          <el-button link type="danger"  @click="handleDelete(scope.row)" v-hasPermi="['companyInfo:overview:del']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -356,11 +356,6 @@ const onUpload = async () => {
       formData.append('file', file.raw)
     })
     formData.append('companyId',data.isAdmin ? state.form.companyId : data.queryParams.companyId)
-    // const param = {
-    //   file: formData,
-    //   companyId: data.isAdmin ? state.form.companyId : data.queryParams.companyId
-    // }
-    console.log('form',formData)
     const res = await uploadInOverview(formData)
     if(res.code == 200){
       ElMessage({
