@@ -72,6 +72,15 @@
           </el-select>
 <!--          <el-input v-model.trim="state.form.level" :disabled="disabled" placeholder="请输入培训等级" ></el-input>-->
         </el-form-item>
+        <el-form-item label="日期:"  prop="planDate" >
+          <el-date-picker
+              v-model="state.form.planDate"
+              type="date"
+              placeholder="请选择日期"
+              value-format="YYYY-MM-DD"
+              style="width: 100%"
+          />
+        </el-form-item>
 <!--        <el-form-item label="要求课时（分）:"  prop="period" >-->
 <!--          <el-input v-model.trim="state.form.period"-->
 <!--                    @input="state.form.period = state.form.period-->
@@ -164,6 +173,7 @@ const state = reactive({
     studentName: '',
     courseName: '',
     companyId: null,
+    planDate:null,
     files: []
 
   },
@@ -173,6 +183,7 @@ const state = reactive({
     studentId: [{ required: true, message: '请选择学员', trigger: 'blur' }],
     level: [{ required: true, message: '请输入培训等级', trigger: 'blur' }],
     courseName: [{ required: true, message: '请输入课程名称', trigger: 'blur' }],
+    planDate: [{ required: true, message: '请选择日期', trigger: 'blur' }],
   },
   isAdmin: false,
   studentList: [],
@@ -301,7 +312,8 @@ const handleClose = () => {
     passed: 0,
     studentName: '',
     courseName: '',
-    companyId: null
+    companyId: null,
+    planDate:null,
 
   }
   state.companyPageNum = 1;

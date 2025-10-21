@@ -42,7 +42,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="日期" prop="createTime" align="center"  />
+      <el-table-column label="日期" prop="planDate" align="center"  />
       <el-table-column label="计划名称" prop="planName" align="center"  />
       <el-table-column label="学员姓名" prop="studentName" align="center">
         <template #default="scope">
@@ -76,7 +76,7 @@
 <!--          <span>{{scope.row.passed == 0 ? '不合格':'合格'}}</span>-->
 <!--        </template>-->
 <!--      </el-table-column>-->
-      <el-table-column label="培洲记录及有效评价" prop="passed" align="center" width="180">
+      <el-table-column label="培训记录及有效评价" prop="passed" align="center" width="180">
         <template #default="scope">
           <div v-for="item in scope.row.files" style="display: flex;flex-direction: column">
             <div style="display: flex;flex-direction: column;align-items: center">
@@ -164,7 +164,7 @@ const getList = async () => {
     data.dataList = res.data.list.map(item => {
       return {
         ...item,
-        createTime: item.createTime.substring(0,10)
+        planDate: item.planDate?item.planDate.substring(0,10):null
       }
     })
     data.total = res.data.total
