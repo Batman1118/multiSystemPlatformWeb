@@ -147,7 +147,6 @@ const getList = async () => {
   loading.value = true
   const res = await getStandardTemp(data.queryParams)
   if(res.code == 200){
-    console.log(res.data,'data')
     data.dataList = res.data.list || []
     data.total = res.data.total
   }else{
