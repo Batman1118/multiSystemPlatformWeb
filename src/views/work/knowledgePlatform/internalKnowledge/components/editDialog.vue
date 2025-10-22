@@ -92,7 +92,7 @@ const state = reactive({
     name: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     number: [{ required: true, message: '请输入编号', trigger: 'blur' }],
     knowledgeType: [{ required: true, message: '请选择文件类型', trigger: 'blur' }],
-    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
+    // filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
   },
   isAdmin: false,
   companyList: [],

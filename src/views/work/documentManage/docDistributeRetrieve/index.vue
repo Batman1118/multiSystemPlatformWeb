@@ -31,7 +31,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号"></el-table-column>
-      <el-table-column prop="enactmentDate" align="center" label="检查表名称">
+      <el-table-column prop="enactmentDate" align="center" label="文件发放回收记录">
         <template #default="scope">
           {{scope.row.name + '记录'}}
         </template>
