@@ -110,6 +110,10 @@ const state = reactive({
       name: '法律法规'
     },
     {
+      id: 5,
+      name: '质量服务标准'
+    },
+    {
       id: 4,
       name: '其他'
     }

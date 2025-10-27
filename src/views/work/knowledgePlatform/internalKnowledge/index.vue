@@ -179,10 +179,6 @@ const data = reactive({
       name: '知识产权'
     },
     {
-      id: 6,
-      name: '质量服务标准'
-    },
-    {
       id: 3,
       name: '其他'
     },

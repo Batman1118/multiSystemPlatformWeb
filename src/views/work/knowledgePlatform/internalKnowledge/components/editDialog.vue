@@ -35,7 +35,7 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="文件:" prop="filePath">
+        <el-form-item label="文件:">
           <el-upload accept=".doc,.docx,.xls,.xlsx,.pdf" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
@@ -112,10 +112,6 @@ const state = reactive({
     {
       id: 5,
       name: '知识产权'
-    },
-    {
-      id: 6,
-      name: '质量服务标准'
     },
     {
       id: 3,
