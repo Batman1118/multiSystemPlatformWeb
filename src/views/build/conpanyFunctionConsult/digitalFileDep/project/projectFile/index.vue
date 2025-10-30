@@ -90,9 +90,9 @@
             <el-table-column label="项目名称" prop="itemName" align="center" width="130"  :show-overflow-tooltip="true" />
             <el-table-column label="文件编号" prop="number" align="center"  />
             <el-table-column label="文件名称" prop="fileNameSimple" align="center"  />
-            <el-table-column label="文件" prop="fileName" align="center" >
+            <el-table-column label="文件" prop="filePath" align="center" >
               <template #default="scope">
-                <el-link v-if="scope.row.fileName" style="" type="primary" @click="openFile(scope.row.filePath)">{{scope.row.fileName}}</el-link>
+                <el-link v-if="scope.row.filePath" style="" type="primary" @click="openFile(scope.row.filePath)">{{scope.row.fileName}}</el-link>
               </template>
             </el-table-column>
             <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="160" >

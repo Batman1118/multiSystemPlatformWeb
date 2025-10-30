@@ -83,9 +83,9 @@ const state = reactive({
     itemId: null
   },
   formRules:{
-    number: [{ required: true, message: '请输入材料编号', trigger: 'blur' }],
-    fileName: [{ required: true, message: '请输入材料名称', trigger: 'blur' }],
-    filePath: [{ required: true, message: '请上传文件', trigger: 'blur' }],
+    number: [{ required: true, message: '请输入文件编号', trigger: 'blur' }],
+    // fileName: [{ required: true, message: '请输入文件名称', trigger: 'blur' }],
+    // filePath: [{ required: true, message: '请上传文件', trigger: 'blur' }],
     itemId: [{ required: true, message: '请选择项目', trigger: 'blur' }],
   },
   isAdmin: false,
