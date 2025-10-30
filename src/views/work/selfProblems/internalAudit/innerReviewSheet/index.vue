@@ -25,20 +25,27 @@
           <el-button v-if="isAdmin" type="primary" @click="getList">查询</el-button>
           <el-button v-if="isAdmin" type="primary" plain @click="reset">重置</el-button>
         </el-form-item>
+        <el-form-item style="margin-left: -20px">
+          <el-button
+              type="primary"
+              @click="exportData"
+          >导出</el-button>
+        </el-form-item>
       </el-form>
     </div>
     <!-- 表格数据 -->
-    <el-table v-loading="loading" :data="dataList" :border="true">
-      <el-table-column type="index" label="序号"></el-table-column>
+    <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange">
+      <el-table-column type="selection" width="55" />
+      <el-table-column type="index" align="center" label="序号" width="80"></el-table-column>
       <el-table-column label="检查表" align="center">
         <template #default="scope">
           {{scope.row.deptName }}内审检查表
         </template>
       </el-table-column>
+      <el-table-column label="受审核部门" prop="deptName" align="center"></el-table-column>
       <el-table-column label="操作" align="center">
         <template #default="scope">
           <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['innerReviewSheet:list:edit']">编辑</el-button>
-          <el-button link type="primary" @click="downloadFile(scope.row.id)">导出</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['innerReviewSheet:list:del']">删除</el-button>
         </template>
       </el-table-column>
@@ -78,6 +85,7 @@ const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const dialogRef = ref();
+const choosedData = ref([])
 const data = reactive({
   queryParams: {
     pageNum: 1,
@@ -97,6 +105,7 @@ onMounted(async ()=>{
     data.isAdmin = true
     await getCompanyList()
   }else{
+
     data.isAdmin = false
     data.queryParams.companyId = userStore.companyId
   }
@@ -113,6 +122,7 @@ const getList = async () => {
   if(res.code == 200){
     data.dataList = res.data.list || []
     data.total = res.data.total
+    console.log('x',data.dataList)
   }else{
     ElMessage.warning(res.message)
   }
@@ -132,71 +142,8 @@ const getCompanyList = async ()=>{
     ElMessage.warning(res.message)
   }
 }
-
-const downloadFile = async (id)=>{
-  const res = await getInternalAuditCheckInfo({id: id})
-  if(res.code == 200){
-    if(res.data){
-      let tableData = res.data
-      tableData.content = res.data.caluseNum.split('、').map((i,index)=>i + res.data.caluseContent.split('；\n')[index]).join('\n')
-      tableData.interPeople = res.data.internalAuditCheckPeople.map(i=>i.auditUserName)
-      try {
-        generateWordDocument('/interCheck.docx', tableData, tableData.deptName +'内审检查表.docx');
-      } catch (error){
-        ElMessage({
-          type: 'warning',
-          message: '导出失败'
-        });
-      }
-    }else{
-      ElMessage.warning('暂无数据')
-    }
-  }else{
-    ElMessage.warning(res.message)
-  }
-}
-
-const openFile = async(path)=>{
-  const ext = path.split('.').pop().toLowerCase();
-  if (ext === 'doc') {
-    ElMessageBox.confirm('暂不支持线上预览.doc文件，是否下载查看？', '提示', { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning' }).then(() => {
-      window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
-    }).catch(() => {
-      console.log('取消预览')
-    });
-    return
-  }
-  try {
-    // 1. 获取文件
-    const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);
-    const arrayBuffer = await response.arrayBuffer();
-    // 2. 创建新窗口
-    const win = window.open('', '_blank');
-    win.document.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>预览</title>
-          <style>
-            body { margin: 20px; font-family: Arial; }
-            .docx-container { width: 100%; height: 100%; }
-          </style>
-        </head>
-        <body>
-          <div id="container" class="docx-container"></div>
-        </body>
-      </html>
-    `);
-    // 3. 渲染 DOCX
-    await renderAsync(arrayBuffer, win.document.getElementById('container'));
-
-  } catch (error) {
-    console.error('预览失败:', error);
-    alert(`预览失败: ${error.message}`);
-  }
-}
-
 const openDialog = (type, value) => {
+
   dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList);
 }
 
@@ -207,6 +154,7 @@ const reset= async()=> {
     pageSize: 10,
     companyId: null
   }
+  choosedData.value = []
   await getCompanyList()
   await getList()
 }
@@ -228,6 +176,45 @@ const handleDelete = (val) => {
           ElMessage.warning(res.message)
         }
       })
+}
+const handleSelectionChange = (val) => {
+  choosedData.value = val
+}
+const exportData = () => {
+  if(choosedData.value && choosedData.value.length === 0){
+    ElMessage.warning('请选择需要导出的数据')
+  }else {
+    startGeneration()
+  }
+}
+const templatePath = ref('')
+const startGeneration = async () => {
+  const data = JSON.parse(JSON.stringify(choosedData.value))
+  data.forEach(item => {
+    templatePath.value = '/innerReviewExport.docx'
+    item.tableData = item.checkCatalogues.map((i,index) => {
+      return{
+        ...i,
+        checkContents: i.checkContents.map((q,qindex) => {
+          return{
+            ...q,
+            first: qindex == 0,
+            well: q.result == 1,
+            fine: q.result == 2,
+            bad: q.result == 3,
+          }
+        })
+      }
+    })
+    try {
+      generateWordDocument(templatePath.value, item, item.deptName+'_内审检查表.docx');
+    } catch (error){
+      ElMessage({
+        type: 'warning',
+        message: '导出失败'
+      });
+    }
+  })
 }
 
 </script>
