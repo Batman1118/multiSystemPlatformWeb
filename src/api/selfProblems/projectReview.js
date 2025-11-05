@@ -33,4 +33,9 @@ export function delReview(data) {
     })
 }
 
-
+export function sendReview(data) {
+    return request({
+        url: `/quality-target/review/send?itemReviewId=${data}`,
+        method: 'get'
+    })
+}

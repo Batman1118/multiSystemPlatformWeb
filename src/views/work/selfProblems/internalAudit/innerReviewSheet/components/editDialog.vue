@@ -387,11 +387,12 @@ const getUserList = async ()=> {
         userId: user
       }
     }):[]
-    if(state.form.deptId){
-      state.interUserList = state.userList.filter(i=>i.deptId == state.form.deptId)
-    }else{
-      state.interUserList = state.userList
-    }
+    state.interUserList = state.userList
+    // if(state.form.deptId){
+    //   state.interUserList = state.userList.filter(i=>i.deptId == state.form.deptId)
+    // }else{
+    //   state.interUserList = state.userList
+    // }
   }else{
     ElMessage.warning(res.message)
   }
