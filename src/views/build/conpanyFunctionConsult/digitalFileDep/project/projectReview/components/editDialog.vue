@@ -163,7 +163,7 @@
           <el-row :gutter="24">
             <el-col :span="24">
               <el-form-item label="项目文件:" prop="productItemId">
-                <el-select clearable v-model="state.form.productItemId" :disabled="state.title =='查看'" filterable style="width: 290px">
+                <el-select clearable v-model="state.form.productItemId" :disabled="state.title =='查看'" filterable style="width: 308px">
                   <el-option
                       v-for="item in state.itemFileList"
                       :key="item.id"
