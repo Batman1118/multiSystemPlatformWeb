@@ -71,7 +71,7 @@ export function generateWordDocument(templatePath, data, name) {
                             case 'coverImg': // 封面图：600x300
                                 return [600, 300];
                             default: // 默认尺寸：400x300
-                                return [80, 100];
+                                return [80, 130];
                         }
                     }
                 });

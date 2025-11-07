@@ -3,7 +3,7 @@
     <el-dialog
         v-model="dialogVisible"
         :title="state.title"
-        width="1080px"
+        width="1090px"
         :before-close="handleClose"
         :close-on-press-escape="false"
         :key="`select_${Date.now()}`"
@@ -226,7 +226,7 @@
                         <div>{{row.reviewOpinion == 1 ? '同意':row.reviewOpinion == 2 ? '不同意':''}}</div>
                       </template>
                     </el-table-column>
-                    <el-table-column prop="reviewTime" label="评审日期"  align="center"></el-table-column>
+                    <el-table-column prop="reviewTime" label="评审日期" width="110" align="center"></el-table-column>
                     <el-table-column prop="sign" label="签名"  align="center" width="120">
                       <template #default="{row,$index}">
                         <el-form-item :prop="'reviewUsers.' + '[' + $index + ']' + '.sign'">
