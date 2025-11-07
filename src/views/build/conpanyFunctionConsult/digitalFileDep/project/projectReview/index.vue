@@ -405,9 +405,9 @@ const startGeneration = async () => {
               };
             })
     );
-    item.leaderTime = item.leaderTime?.substring(0, 10)
-    item.groupTime = item.groupTime?.substring(0, 10)
-    console.log(' item.tableList', item.tableList)
+    item.productItems = item.productItems.map(i => i.fileName)
+
+    console.log('item.productItems', item.productItems)
     try {
       generateWordDocument(templatePath.value, item, item.itemName + `_项目审批表.docx`);
     } catch (error) {
