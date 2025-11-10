@@ -53,7 +53,7 @@
       <el-table-column label="名称" prop="name" align="center"/>
       <el-table-column label="文件类型" prop="knowledgeType" align="center">
         <template #default="scope">
-          {{scope.row.knowledgeType == 1 ? '标准' : scope.row.knowledgeType == 2 ? '规范' : scope.row.knowledgeType == 3 ? '法律法规' : '其他'}}
+          {{scope.row.knowledgeType == 1 ? '管理' : scope.row.knowledgeType == 2 ? '技术' : scope.row.knowledgeType == 3 ? '质量服务标准' : '其他'}}
         </template>
       </el-table-column>
       <el-table-column label="文件" prop="filePath" align="center">
@@ -168,18 +168,14 @@ const data = reactive({
   typeList: [
     {
       id: 1,
-      name: '标准'
+      name: '管理'
     },
     {
       id: 2,
-      name: '规范'
+      name: '技术'
     },
     {
       id: 3,
-      name: '法律法规'
-    },
-    {
-      id: 5,
       name: '质量服务标准'
     },
     {

@@ -99,18 +99,14 @@ const state = reactive({
   typeList: [
     {
       id: 1,
-      name: '标准'
+      name: '管理'
     },
     {
       id: 2,
-      name: '规范'
+      name: '技术'
     },
     {
       id: 3,
-      name: '法律法规'
-    },
-    {
-      id: 5,
       name: '质量服务标准'
     },
     {
