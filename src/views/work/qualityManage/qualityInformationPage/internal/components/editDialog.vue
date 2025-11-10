@@ -8,7 +8,7 @@
         :close-on-press-escape="false"
         :close-on-click-modal="false"
     >
-      <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules"  >
+      <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules"   label-width="150" label-position="right">
         <el-row :gutter="24">
           <el-col :span="24">
             <el-form-item label="企业名称:" prop="companyId" v-if="state.isAdmin">
@@ -349,18 +349,18 @@ const state = reactive({
     feedUserId: [{ required: true, message: '请选择反馈人', trigger: 'blur' }],
     feedTime: [{ required: true, message: '请选择反馈日期', trigger: 'blur' }],
     feedQuestion: [{ required: true, message: '请输入反馈问题描述', trigger: 'blur' }],
-    disposeId: [{ required: true, message: '请选择处置人', trigger: 'blur' }],
-    disposeTime: [{ required: true, message: '请选择处置人日期', trigger: 'blur' }],
-    checkOutId: [{ required: true, message: '请选择检验人', trigger: 'blur' }],
-    checkOutTime: [{ required: true, message: '请选择检验人日期', trigger: 'blur' }],
-    reviewId: [{ required: true, message: '请选择反馈单位复查人', trigger: 'blur' }],
-    reviewTime: [{ required: true, message: '请选择反馈单位复查人日期', trigger: 'blur' }],
-    rework: [{ required: true, message: '请输入返工工时', trigger: 'blur' }],
-    equipment: [{ required: true, message: '请输入器材消耗', trigger: 'blur' }],
-    delay: [{ required: true, message: '请输入延误工时', trigger: 'blur' }],
-    damage: [{ required: true, message: '请输入其他质量损伤', trigger: 'blur' }],
-    teamId: [{ required: true, message: '请选择检验组长', trigger: 'blur' }],
-    teamTime: [{ required: true, message: '请选择检验组长日期', trigger: 'blur' }],
+    // disposeId: [{ required: true, message: '请选择处置人', trigger: 'blur' }],
+    // disposeTime: [{ required: true, message: '请选择处置人日期', trigger: 'blur' }],
+    // checkOutId: [{ required: true, message: '请选择检验人', trigger: 'blur' }],
+    // checkOutTime: [{ required: true, message: '请选择检验人日期', trigger: 'blur' }],
+    // reviewId: [{ required: true, message: '请选择反馈单位复查人', trigger: 'blur' }],
+    // reviewTime: [{ required: true, message: '请选择反馈单位复查人日期', trigger: 'blur' }],
+    // rework: [{ required: true, message: '请输入返工工时', trigger: 'blur' }],
+    // equipment: [{ required: true, message: '请输入器材消耗', trigger: 'blur' }],
+    // delay: [{ required: true, message: '请输入延误工时', trigger: 'blur' }],
+    // damage: [{ required: true, message: '请输入其他质量损伤', trigger: 'blur' }],
+    // teamId: [{ required: true, message: '请选择检验组长', trigger: 'blur' }],
+    // teamTime: [{ required: true, message: '请选择检验组长日期', trigger: 'blur' }],
     dutyLeaderId: [{ required: true, message: '请选择责任单位领导', trigger: 'blur' }],
     dutyLeaderTime: [{ required: true, message: '请选择责任单位领导日期', trigger: 'blur' }]
   },

@@ -92,7 +92,7 @@
           </el-row>
           <el-row :gutter="24">
             <el-col :span="12">
-              <el-form-item label="评审依据:" prop="productItemIds">
+              <el-form-item label="评审文件:" prop="productItemIds">
                 <el-select
                     clearable
                     multiple
@@ -320,7 +320,7 @@ const state = reactive({
     projectCode: [{ required: true, message: '请输入项目代码', trigger: 'blur' }],
     projectNum: [{ required: true, message: '请输入项目编号', trigger: 'blur' }],
     reviewLevel: [{ required: true, message: '请输入评审级别', trigger: 'blur' }],
-    reviewBasis: [{ required: true, message: '请输入评审依据', trigger: 'blur' }],
+    reviewBasis: [{ required: true, message: '请输入评审文件', trigger: 'blur' }],
     reviewContent: [{ required: true, message: '请输入评审内容', trigger: 'blur' }],
     reviewOpinion: [{ required: true, message: '请输入评审意见', trigger: 'blur' }],
     groupId: [{ required: true, message: '请选择评审组长', trigger: 'blur' }],
