@@ -397,7 +397,7 @@ const exportQuality = async (val) => {
     if(state.otherQualifi){
       data.qualificationList.forEach((item) => {
         if(item.id == 8){
-          item.name = item.name+ state.otherQualifi
+          item.name = item.name+ state.otherQualifi + '  ' +  state.otherDate
         }
       })
     }

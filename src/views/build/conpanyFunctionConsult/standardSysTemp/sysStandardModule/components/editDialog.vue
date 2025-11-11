@@ -22,6 +22,16 @@
         <el-form-item label="模板名称:" prop="templateName">
           <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
         </el-form-item>
+        <el-form-item label="分类:" prop="classify">
+          <el-select v-model="state.form.classify" placeholder="请选择" style="width: 100%">
+            <el-option
+                v-for="item in state.classifyList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id"
+            />
+          </el-select>
+        </el-form-item>
         <el-form-item label="模板文件:" prop="filePath">
           <el-upload accept=".doc,.docx,.pdf" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
@@ -69,12 +79,14 @@ const state = reactive({
     filePath: '',
     format: '',
     companyId: null,
-    templateType: 1
+    templateType: 1,
+    classify: ''
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
-    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
+    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }],
+    classify: [{ required: true, message: '请选择分类', trigger: 'blur' }],
   },
   isAdmin: false,
   companyList: [],
@@ -83,7 +95,21 @@ const state = reactive({
     Authorization: getToken()
   },
   fileLimit: 1,
-  fileList: []
+  fileList: [],
+  classifyList: [
+    {
+      id: 1,
+      name: '体系标准'
+    },
+    {
+      id: 2,
+      name: '安全标准'
+    },
+    {
+      id: 3,
+      name: '其他'
+    },
+  ]
 })
 onMounted(() => {
 
@@ -102,6 +128,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
         state.form[key] = value[key]
       }
     })
+    state.form.classify = !state.form.classify ? null: state.form.classify
     if(value.filePath) {
       const obj = {
         url: value.filePath,
@@ -198,7 +225,8 @@ const handleClose = () => {
     filePath: '',
     format: '',
     companyId: null,
-    templateType: 1
+    templateType: 1,
+    classify: ''
   }
   state.fileList = []
   superRef.value.clearValidate();
