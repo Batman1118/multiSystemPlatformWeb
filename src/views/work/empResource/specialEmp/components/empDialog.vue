@@ -114,7 +114,7 @@
               remote
               @change="selectValue"
               reserve-keyword
-              placeholder="请输入企业名称"
+              placeholder="请输入单位名称"
               remote-show-suffix
               :remote-method="getCompanyList"
               :loading="loading"

@@ -11,7 +11,7 @@
               v-hasPermi="['qualityManage1:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" filterable clearable>
             <el-option
                 v-for="item in data.companyList"
@@ -56,7 +56,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange" :span-method="mergeCells">
       <el-table-column type="selection" width="55" prop="selection" />
 <!--      <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>-->
-      <el-table-column label="企业名称" v-if="data.isAdmin" prop="companyName" align="center"  />
+      <el-table-column label="单位名称" v-if="data.isAdmin" prop="companyName" align="center"  />
       <el-table-column label="年份" prop="year" align="center"  />
       <el-table-column label="项目" prop="project" align="center"  />
       <el-table-column label="内容" prop="content" align="center"  />

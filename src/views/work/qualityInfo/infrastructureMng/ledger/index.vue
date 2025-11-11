@@ -11,7 +11,7 @@
               v-hasPermi="['ledger:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"
@@ -84,7 +84,7 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="110px" >
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px" prop="companyId">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px" prop="companyId">
           <el-select v-model="state.form.companyId" filterable placeholder="请选择" clearable>
             <el-option
                 v-for="item in data.companyList"

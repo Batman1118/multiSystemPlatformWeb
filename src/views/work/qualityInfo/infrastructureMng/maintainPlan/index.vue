@@ -11,7 +11,7 @@
               v-hasPermi="['maintainPlan:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"
@@ -186,7 +186,7 @@ const downloadFile = async (val)=>{
       const wb = utils.book_new();
       const wsData = [];
 
-      // 第一行：企业名称（合并A1-T1）
+      // 第一行：单位名称（合并A1-T1）
       wsData.push([{ v: tableData.companyName, t: 's', s: { font: { bold: true, sz: 16 }, alignment: { horizontal: 'center' } } }]);
 
       // 第二行：标题（合并A2-T2）

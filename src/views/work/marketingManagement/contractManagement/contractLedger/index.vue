@@ -11,7 +11,7 @@
               v-hasPermi="['contractLedger:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" filterable clearable>
             <el-option
                 v-for="item in data.companyList"
@@ -30,7 +30,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true" >
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" prop="companyName" align="center" v-if="data.isAdmin" />
+      <el-table-column label="单位名称" prop="companyName" align="center" v-if="data.isAdmin" />
       <el-table-column label="合同编号" prop="number" align="center"/>
       <el-table-column label="合同名称" prop="contractName" align="center"  width="130"/>
       <el-table-column label="签订日期" prop="signDate" align="center"  />

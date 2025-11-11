@@ -9,7 +9,7 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="180px" >
-        <el-form-item label="企业:"  prop="companyName" v-if="state.title !== '修改密码'">
+        <el-form-item label="单位:"  prop="companyName" v-if="state.title !== '修改密码'">
           <el-input v-model.trim="state.form.companyName" disabled></el-input>
         </el-form-item>
         <el-form-item label="姓名:"  prop="name" v-if="state.title !== '修改密码'">

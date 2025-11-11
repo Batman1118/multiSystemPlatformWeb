@@ -11,7 +11,7 @@
               v-hasPermi="['companyInfo:overview:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="data.queryParams.companyId" filterable placeholder="请选择" clearable>
             <el-option
                 v-for="item in data.companyList"
@@ -26,7 +26,7 @@
 <!--              remote-->
 <!--              @change="selectValue"-->
 <!--              reserve-keyword-->
-<!--              placeholder="请输入企业名称"-->
+<!--              placeholder="请输入单位名称"-->
 <!--              remote-show-suffix-->
 <!--              :remote-method="getCompanyList"-->
 <!--              :loading="loadingCompany"-->
@@ -92,7 +92,7 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="110px" >
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="state.form.companyId" filterable placeholder="请选择" clearable>
             <el-option
                 v-for="item in data.companyList"

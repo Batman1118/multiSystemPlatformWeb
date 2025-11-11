@@ -9,7 +9,7 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules"  label-width="100px" >
-        <el-form-item label="企业名称:" prop="companyId" v-if="state.isAdmin">
+        <el-form-item label="单位名称:" prop="companyId" v-if="state.isAdmin">
           <el-select
               v-model="state.form.companyId"
               filterable

@@ -12,8 +12,8 @@
         <el-form-item label="企业信用代码:" prop="creditCode" v-if="title!=='分配课时'">
           <el-input v-model.trim="state.form.creditCode" placeholder="请输入企业信用代码"></el-input>
         </el-form-item>
-        <el-form-item label="企业名称:" prop="name" v-if="title!=='分配课时'">
-          <el-input v-model.trim="state.form.name" placeholder="请输入企业名称"></el-input>
+        <el-form-item label="单位名称:" prop="name" v-if="title!=='分配课时'">
+          <el-input v-model.trim="state.form.name" placeholder="请输入单位名称"></el-input>
         </el-form-item>
         <el-form-item label="负责人:" prop="major" v-if="title!=='分配课时'">
           <el-input v-model.trim="state.form.major" placeholder="请输入负责人"></el-input>
@@ -76,7 +76,7 @@ const startPhone = ref('');
 
 const validateName = (rule, value, callback)=>{
   if(value === ''){
-    callback(new Error('请输入企业名称'))
+    callback(new Error('请输入单位名称'))
   }else if(title.value === '编辑' && value === startUsername.value){
     callback()
   }else{
@@ -93,7 +93,7 @@ const validateName = (rule, value, callback)=>{
     }
     checkName(param).then((res)=>{
       if(res.data == false){
-        callback(new Error('企业名称已被占用，请更换其他名称'))
+        callback(new Error('单位名称已被占用，请更换其他名称'))
       }else{
         callback()
       }

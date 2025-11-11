@@ -11,7 +11,7 @@
                 v-hasPermi="['companyInfo:qualifications:add']"
             >新增</el-button>
           </el-form-item>
-          <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+          <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
             <el-select v-model="data.queryParams.companyId" placeholder="请选择" filterable clearable>
               <el-option
                   v-for="item in data.companyList"
@@ -39,7 +39,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true" >
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" prop="companyName" align="center" v-if="data.isAdmin" />
+      <el-table-column label="单位名称" prop="companyName" align="center" v-if="data.isAdmin" />
       <el-table-column label="取得资质证书名称" prop="certificateName" align="center"  width="130"/>
       <el-table-column label="证书编号" prop="certificateNum" align="center"  />
       <el-table-column label="有效期" prop="effectiveTime" align="center"  />

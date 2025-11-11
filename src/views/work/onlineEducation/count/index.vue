@@ -2,14 +2,14 @@
   <div class="app-container">
     <div>
       <el-form style="display: flex;flex-wrap: wrap">
-        <el-form-item label="企业:" v-if="state.isAdmin">
+        <el-form-item label="单位:" v-if="state.isAdmin">
           <el-select
               v-model="state.queryParams.companyName"
               filterable
               remote
               @change="selectValue"
               reserve-keyword
-              placeholder="请输入企业名称"
+              placeholder="请输入单位名称"
               remote-show-suffix
               :remote-method="getCompanyList"
               :loading="loadingCompany"
@@ -51,7 +51,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="state.dataList" :border="true" row-key="id">
       <el-table-column label="序号" type="index" align="center" width="80" />
-      <el-table-column label="企业名称" prop="companyName" align="center" />
+      <el-table-column label="单位名称" prop="companyName" align="center" />
       <el-table-column label="企业编号" prop="companyCode" align="center" />
       <el-table-column label="总批次/人数" prop="sort" align="center"  >
         <template #default="scope">

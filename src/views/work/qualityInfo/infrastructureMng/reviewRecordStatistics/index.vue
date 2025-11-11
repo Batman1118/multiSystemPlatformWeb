@@ -11,7 +11,7 @@
               v-hasPermi="['reviewRecordStatistics:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"
@@ -31,7 +31,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号"></el-table-column>
-      <el-table-column prop="companyName" align="center" label="公司名称" v-if="isAdmin"></el-table-column>
+      <el-table-column prop="companyName" align="center" label="单位名称" v-if="isAdmin"></el-table-column>
       <el-table-column prop="enactmentDate" align="center" label="名称">
         <template #default="scope">
           {{scope.row.enactmentDate.substring(0,10) + '设备完好性评价记录及完好率统计表'}}

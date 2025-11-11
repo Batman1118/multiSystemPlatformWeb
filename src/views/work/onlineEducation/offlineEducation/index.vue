@@ -11,8 +11,8 @@
               v-hasPermi="['offlineEducation:list:add']"
           >新增登记</el-button>
         </el-form-item>
-        <el-form-item label="企业名称：" >
-          <el-input v-model="data.queryParams.companyName" placeholder="请输入企业名称"></el-input>
+        <el-form-item label="单位名称：" >
+          <el-input v-model="data.queryParams.companyName" placeholder="请输入单位名称"></el-input>
         </el-form-item>
         <el-form-item label="课程名称：" >
           <el-input v-model="data.queryParams.courseName" placeholder="请输入课程名称"></el-input>

@@ -11,7 +11,7 @@
               v-hasPermi="['annualVerificationPlan:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"
@@ -40,7 +40,7 @@
     </div>
     <div style="background: #fff;padding: 20px;border-radius: 0.6rem">
       <el-form :model="data.dataList" label-position="left" size="default" label-width="120px" v-if="data.hasInfo">
-        <el-form-item v-if="isAdmin" label="企业:" prop="companyId">
+        <el-form-item v-if="isAdmin" label="单位:" prop="companyId">
           <el-input
               v-model.trim="data.dataList.companyName"
               style="width: 100%;"

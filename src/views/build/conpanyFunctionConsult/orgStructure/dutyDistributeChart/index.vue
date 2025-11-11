@@ -10,7 +10,7 @@
 <!--              @click="openDialog('add',{})"-->
 <!--          >新增</el-button>-->
 <!--        </el-form-item>-->
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable @change="getList">
             <el-option
                 v-for="item in companyList"
@@ -89,7 +89,7 @@
 <!--        :before-close="handleClose"-->
 <!--    >-->
 <!--      <el-form :model="remarkList" size="default" ref="superRef" :rules="formRules" label-width="150px">-->
-<!--        <el-form-item label="企业：" prop="companyId"></el-form-item>-->
+<!--        <el-form-item label="单位：" prop="companyId"></el-form-item>-->
 <!--      </el-form>-->
 <!--    </el-dialog>-->
   </div>

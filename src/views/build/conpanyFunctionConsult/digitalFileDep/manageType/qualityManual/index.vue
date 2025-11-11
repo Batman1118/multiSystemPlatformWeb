@@ -10,7 +10,7 @@
 <!--              @click="openDialog('add',{})"-->
 <!--          >新增</el-button>-->
 <!--        </el-form-item>-->
-        <el-form-item v-if="isAdmin" label="企业：" >
+        <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"

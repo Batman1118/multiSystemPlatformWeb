@@ -9,7 +9,7 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="180px" >
-        <el-form-item label="企业名称:" v-if="state.isAdmin"  prop="companyId">
+        <el-form-item label="单位名称:" v-if="state.isAdmin"  prop="companyId">
           <el-select v-model="state.form.companyId" filterable placeholder="请选择" :disabled="state.title == '查看' || state.title == '编辑' || !state.isAdmin" clearable  @change="selectValueCom"  style="width:100%">
             <el-option
                 v-for="item in state.companyList"
@@ -178,7 +178,7 @@ const state = reactive({
 
   },
   formRules:{
-    companyId: [{ required: true, message: '请输入企业名称', trigger: 'blur' }],
+    companyId: [{ required: true, message: '请输入单位名称', trigger: 'blur' }],
     planName: [{ required: true, message: '请输入计划名称', trigger: 'blur' }],
     studentId: [{ required: true, message: '请选择学员', trigger: 'blur' }],
     level: [{ required: true, message: '请输入培训等级', trigger: 'blur' }],

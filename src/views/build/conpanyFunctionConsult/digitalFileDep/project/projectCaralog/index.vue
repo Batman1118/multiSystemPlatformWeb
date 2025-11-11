@@ -11,7 +11,7 @@
               v-hasPermi="['projectCaralog:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" >
+        <el-form-item label="单位名称:" v-if="data.isAdmin" >
           <el-select
               v-model="data.queryParams.companyName"
               filterable

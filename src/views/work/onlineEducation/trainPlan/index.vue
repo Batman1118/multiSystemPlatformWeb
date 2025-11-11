@@ -11,7 +11,7 @@
               v-hasPermi="['trainPlan:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="data.queryParams.companyId" filterable placeholder="请选择" clearable>
             <el-option
                 v-for="item in data.companyList"
@@ -44,7 +44,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" v-if="data.isAdmin" prop="companyName" align="center" />
+      <el-table-column label="单位名称" v-if="data.isAdmin" prop="companyName" align="center" />
       <el-table-column label="时间" prop="trainTime" align="center" />
       <el-table-column label="课程名称" prop="trainName" align="center" />
       <el-table-column label="组织部门" prop="deptName" align="center" />
@@ -112,7 +112,7 @@ const total = ref(0);
 
 const { queryParams } = toRefs(data);
 const fieldsAdmin = ref({
-  '企业名称': 'companyName',
+  '单位名称': 'companyName',
   '时间':'trainTime',
   '课程名称':'trainName',
   '组织部门':'deptName',

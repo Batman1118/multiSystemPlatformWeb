@@ -11,7 +11,7 @@
               v-hasPermi="['staffdescribe:list:add']"
           >新增</el-button>
         </el-form-item>
-        <el-form-item label="企业名称:" v-if="data.isAdmin" style="margin-left: 20px">
+        <el-form-item label="单位名称:" v-if="data.isAdmin" style="margin-left: 20px">
           <el-select v-model="data.queryParams.companyId" filterable placeholder="请选择" clearable>
             <el-option
                 v-for="item in data.companyList"
@@ -30,7 +30,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true"  @selection-change="handleSelectionChange">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="企业名称" prop="companyName" align="center"  />
+      <el-table-column label="单位名称" prop="companyName" align="center"  />
       <el-table-column label="岗位名称" prop="positionName" align="center"  />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">

@@ -42,7 +42,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="编号" prop="code" align="center" width="135" />
       <el-table-column label="考试名称" prop="name" align="center"  />
-      <el-table-column label="企业名称" prop="companyName" align="center"  />
+      <el-table-column label="单位名称" prop="companyName" align="center"  />
       <el-table-column label="创建账户" prop="createBy" align="center"  />
       <el-table-column label="科目/类别" prop="categoryName" align="center"  />
       <el-table-column label="完成人数/总人数" prop="" align="center"  width="135">
