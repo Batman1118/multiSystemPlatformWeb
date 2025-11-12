@@ -42,3 +42,27 @@ export function delNotice(noticeId) {
     method: 'delete'
   })
 }
+
+export function getIndexTitle(query) {
+  return request({
+    url: '/system/memo/getIndexTitle',
+    method: 'get',
+    params: query
+  })
+}
+
+export function getMemoList(query) {
+  return request({
+    url: '/system/memo/getMemo',
+    method: 'get',
+    params: query
+  })
+}
+
+export function updateMemo(data) {
+  return request({
+    url: '/system/memo/saveMemo',
+    method: 'post',
+    data: data
+  })
+}
