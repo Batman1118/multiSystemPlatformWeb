@@ -87,7 +87,7 @@
           <el-table style="margin:15px 0;width: 100%" :data="state.form.dataList" :border="true" >
             <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
             <el-table-column label="目录" prop="catalogueName" align="center" width="130"  :show-overflow-tooltip="true" />
-            <el-table-column label="项目名称" prop="itemName" align="center" width="130"  :show-overflow-tooltip="true" />
+<!--            <el-table-column label="项目名称" prop="itemName" align="center" width="130"  :show-overflow-tooltip="true" />-->
             <el-table-column label="文件编号" prop="number" align="center"  />
             <el-table-column label="文件名称" prop="fileNameSimple" align="center"  />
             <el-table-column label="文件" prop="filePath" align="center" >
