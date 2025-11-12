@@ -8,6 +8,13 @@ export function getDepart(params) {
         params: params
     })
 }
+export function getDepartById(id) {
+    return request({
+        url: '/system/dept/list/' + id,
+        method: 'get',
+    })
+}
+
 
 export function getDeptTreeList(params) {
     return request({
