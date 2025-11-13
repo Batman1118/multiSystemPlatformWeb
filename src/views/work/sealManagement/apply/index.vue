@@ -39,6 +39,11 @@
       <el-table-column label="用章事由" prop="useSealCause" align="center"  />
       <el-table-column label="申请人" prop="applyUserName" align="center"  />
       <el-table-column label="用章时间" prop="useSealTime" align="center"  />
+      <el-table-column label="状态" prop="status" align="center"  >
+        <template #default="scope">
+          <span>{{scope.row.status == 1 ? '审批中' :scope.row.status == 2 ?'已审批' : ''}}</span>
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="160" >
         <template #default="scope">
           <div v-if="data.tabName === 'apply'">
