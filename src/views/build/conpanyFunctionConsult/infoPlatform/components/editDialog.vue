@@ -210,6 +210,7 @@ const handleClose = () => {
     platformAddress: '',
     platformPic: ''
   }
+  state.fileList = []
   superRef.value.clearValidate();
   superRef.value.resetFields()
   dialogVisible.value = false;

@@ -45,3 +45,19 @@ export function delUser(userId) {
         method: 'put'
     })
 }
+
+export function getEmployeeRecordList(param) {
+    return request({
+        url: '/system/employee-record/selectEmployeeRecordList',
+        method: 'get',
+        params: param
+    })
+}
+
+export function updateEmployeeRecord(data) {
+    return request({
+        url: '/system/employee-record/saveEmployeeRecord',
+        method: 'post',
+        data: data
+    })
+}

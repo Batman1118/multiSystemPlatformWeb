@@ -66,16 +66,16 @@
       <el-table-column label="用户名" prop="username" align="center"/>
       <el-table-column label="姓名" prop="name" align="center"/>
       <el-table-column label="年龄" prop="age" align="center"/>
-      <el-table-column label="职称" prop="positional" align="center"/>
+<!--      <el-table-column label="职称" prop="positional" align="center"/>-->
       <el-table-column label="人员类别" prop="personType" align="center">
         <template #default="scope">
           {{ scope.row.personType == 1?'技术':scope.row.personType == 2?'管理':'行政' }}
         </template>
       </el-table-column>
-      <el-table-column label="身份证号" prop="idCard" align="center" />
-      <el-table-column label="入职时间" prop="entryTime" align="center"/>
+<!--      <el-table-column label="身份证号" prop="idCard" align="center" />-->
+<!--      <el-table-column label="入职时间" prop="entryTime" align="center"/>-->
       <el-table-column label="部门" prop="deptName" align="center"/>
-      <el-table-column label="职务" prop="duty" align="center"/>
+<!--      <el-table-column label="职务" prop="duty" align="center"/>-->
       <el-table-column label="联系方式" prop="phone" align="center"/>
       <el-table-column label="专业" prop="post" align="center"/>
       <el-table-column label="用户类型" prop="userTypeName" align="center"/>
@@ -155,18 +155,14 @@ const data = reactive({
       name: '其他'
     },
   ]
-
 });
 
-const { queryParams, total, dataList,isAdmin,companyList,expertData } = toRefs(data);
+const { queryParams, total, dataList,isAdmin,companyList,expertData} = toRefs(data);
 const userInfo = ref()
 const fields = ref({
   '序号':'index',
   '姓名':'username',
-  '身份证号':'idCard',
-  '入职时间':'entryTime',
   '部门':'deptName',
-  '职务':'duty',
   '联系方式':'phone',
   '专业':'post',
   '用户类型':'userTypeName'
@@ -277,7 +273,7 @@ const reset = async()=> {
 }
 const handleDelete = (val) => {
   ElMessageBox.confirm(
-      '确定删除此条数据？',
+      val.internal == 0?'人员档案也会删除，是否确定？':'确定删除此条数据？',
       '提示',
       {
         confirmButtonText: '确定',
