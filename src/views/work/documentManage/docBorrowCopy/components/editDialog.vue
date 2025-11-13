@@ -156,6 +156,7 @@ import {reactive, ref, toRefs, defineEmits, nextTick, onMounted} from 'vue'
 import {ElMessage} from "element-plus";
 import {getToken} from "@/utils/auth";
 import {listUser} from "@/api/system/user";
+import {getEmployeeRecords} from "@/api/onlineEducation/user";
 import {
   getDocBorrowCopyDetail,
   saveDocBorrowCopy,
@@ -283,16 +284,9 @@ const getDeptList = async ()=>{
 }
 
 const getUserList = async (companyId)=> {
-  const res = await listUser({pageIndex: 1,pageSize: 999,companyId: companyId})
+  const res = await getEmployeeRecords({companyId: companyId})
   if(res.code == 200){
-    state.userList = res.data.list?res.data.list.map(item=>{
-      const user = item.id
-      const {id, ...data} = item
-      return {
-        ...data,
-        userId: user
-      }
-    }):[]
+    state.userList = res.data.list?res.data.list:[]
   }else{
     ElMessage.warning(res.message)
   }

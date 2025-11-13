@@ -38,9 +38,9 @@
               >
                 <el-option
                     v-for="item in state.userList"
-                    :key="item.id"
+                    :key="item.userId"
                     :label="item.name"
-                    :value="item.id"
+                    :value="item.userId"
                 />
               </el-select>
             </el-form-item>
@@ -176,6 +176,7 @@ import {reactive, ref, toRefs, defineEmits, nextTick, onMounted, computed, watch
 import {ElMessage} from "element-plus";
 import {getDeptInfo, saveResponsibility} from "@/api/orgStructure/depart";
 import {listUser} from "@/api/system/user";
+import {getEmployeeRecords} from "@/api/onlineEducation/user";
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
 const superRef = ref()
@@ -233,7 +234,7 @@ const getDeptDetail = async (deptId)=>{
 }
 
 const getUserList = async ()=> {
-  const res = await listUser()
+  const res = await getEmployeeRecords()
   if(res.code == 200){
     state.userList = res.data.list?res.data.list:[]
   }else{

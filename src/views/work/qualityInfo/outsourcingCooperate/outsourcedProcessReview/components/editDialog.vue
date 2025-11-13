@@ -304,6 +304,7 @@ import {
 } from "@/api/infrastructureMng/ledger";
 
 import {listUser} from "@/api/system/user";
+import {getEmployeeRecords} from "@/api/onlineEducation/user";
 import {getOutsourcedReviewDetail, updateOutsourcedReview} from "@/api/outsourcingCooperate/outsourcingCooperate";
 import {getDepart} from "@/api/orgStructure/depart";
 
@@ -515,16 +516,9 @@ const getDepartList = async (companyId)=> {
 }
 
 const getUserList = async (companyId)=> {
-  const res = await listUser({pageIndex: 1,pageSize: 999,companyId: companyId})
+  const res = await getEmployeeRecords({companyId: companyId})
   if(res.code == 200){
-    state.userList = res.data.list?res.data.list.map(item=>{
-      const user = item.id
-      const {id, ...data} = item
-      return {
-        ...data,
-        userId: user
-      }
-    }):[]
+    state.userList = res.data.list?res.data.list:[]
   }else{
     ElMessage.warning(res.message)
   }

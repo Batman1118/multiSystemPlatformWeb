@@ -61,3 +61,11 @@ export function updateEmployeeRecord(data) {
         data: data
     })
 }
+
+export function getEmployeeRecords(param) {
+    return request({
+        url: '/system/employee-record/getEmployeeRecordList',
+        method: 'get',
+        params: param
+    })
+}

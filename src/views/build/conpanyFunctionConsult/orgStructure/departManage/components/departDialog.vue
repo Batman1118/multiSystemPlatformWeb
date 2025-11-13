@@ -66,9 +66,9 @@
           <el-select clearable v-model="state.form.leaderUserId" :disabled="state.title =='查看'" filterable placeholder="负责人" style="width: 100%">
             <el-option
                 v-for="item in state.userList"
-                :key="item.id"
+                :key="item.userId"
                 :label="item.name"
-                :value="item.id"
+                :value="item.userId"
             />
           </el-select>
         </el-form-item>
@@ -130,6 +130,7 @@ import {reactive, ref, toRefs, defineEmits, nextTick, onMounted} from 'vue'
 import {ElMessage} from "element-plus";
 import {getDepart, getSysClause, saveDepart} from "@/api/orgStructure/depart";
 import {listUser} from "@/api/system/user";
+import {getEmployeeRecords} from "@/api/onlineEducation/user";
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
 const superRef = ref()
@@ -202,7 +203,7 @@ const openDialog = async (type, value, companyId, isAdmin, companyList) => {
 }
 
 const getUserList = async (companyId)=> {
-  const res = await listUser({pageIndex: 1,pageSize: 999, companyId: companyId})
+  const res = await getEmployeeRecords({companyId: companyId})
   if(res.code == 200){
     state.userList = res.data.list?res.data.list:[]
   }else{
