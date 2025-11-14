@@ -19,25 +19,25 @@
             </el-option>
           </el-select>
         </el-form-item>
-<!--        <el-form-item label="所属部门：" prop="deptId">-->
-<!--          <el-select v-model="state.form.deptId" placeholder="请选择" style="width: 100%" clearable>-->
-<!--            <el-option-->
-<!--                v-for="item in state.deptList"-->
-<!--                :key="item.deptId"-->
-<!--                :label="item.deptName"-->
-<!--                :value="item.deptId">-->
-<!--            </el-option>-->
-<!--          </el-select>-->
-<!--        </el-form-item>-->
+        <!--        <el-form-item label="所属部门：" prop="deptId">-->
+        <!--          <el-select v-model="state.form.deptId" placeholder="请选择" style="width: 100%" clearable>-->
+        <!--            <el-option-->
+        <!--                v-for="item in state.deptList"-->
+        <!--                :key="item.deptId"-->
+        <!--                :label="item.deptName"-->
+        <!--                :value="item.deptId">-->
+        <!--            </el-option>-->
+        <!--          </el-select>-->
+        <!--        </el-form-item>-->
 
-        <el-form-item label="名称:" prop="templateName">
-          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="名称"></el-input>
+        <el-form-item label="名称:" prop="fileName">
+          <el-input v-model.trim="state.form.fileName" :disabled="state.title =='查看'" placeholder="名称"></el-input>
         </el-form-item>
         <el-form-item label="文件:" prop="filePath">
-          <el-upload accept=".doc,.docx" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
+          <el-upload accept=".doc,.docx,.pdf,.jpg,.jpeg,.png" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
-              <div class="el-upload__tip">支持上传.doc、.docx格式文档，尺寸小于5M，最多可上传1份</div>
+              <div class="el-upload__tip">支持上传.doc、.docx、.pdf、.jpg、.jpeg、.png格式，尺寸小于5M，最多可上传1份</div>
             </template>
           </el-upload>
         </el-form-item>
@@ -62,6 +62,7 @@ import {getToken} from "@/utils/auth";
 import {delPic} from "@/api/onlineEducation/banner";
 import {saveStandardTemp, updateStandardTemp} from "@/api/standardSys/standardSys";
 import {getDept} from "@/api/qualityObjectives/object";
+import {addInspection, editInspection} from "@/api/productAndServe";
 
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
@@ -77,16 +78,16 @@ const state = reactive({
   title: '',
   form: {
     id: null,
-    templateName: '',
+    fileName: '',
     filePath: '',
     format: '',
     companyId: null,
     deptId:null,
-    templateType: 2
+   type:2
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
-    templateName: [{ required: true, message: '请输入名称', trigger: 'blur' }],
+    fileName: [{ required: true, message: '请输入名称', trigger: 'blur' }],
     filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }],
     deptId: [{ required: true, message: '请选择部门', trigger: 'blur' }],
   },
@@ -120,7 +121,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
     if(value.filePath) {
       const obj = {
         url: value.filePath,
-        name: '文件'
+        name: value.fileName
       }
       state.fileList = [obj]
     }
@@ -148,7 +149,7 @@ const onSubmit = async () => {
   if(valid){
     if(state.title == '新增'){
       const {id,...data} = state.form
-      const res = await saveStandardTemp(data)
+      const res = await addInspection(data)
       if(res.code == 200){
         ElMessage.success(res.message)
         emit('getList')
@@ -158,7 +159,7 @@ const onSubmit = async () => {
         ElMessage.warning(res.message)
       }
     }else{
-      const res = await updateStandardTemp(state.form)
+      const res = await editInspection(state.form)
       if(res.code == 200){
         ElMessage.success(res.message)
         emit('getList')
@@ -223,12 +224,12 @@ const handleRemove = async (file, uploadFiles) => {
 const handleClose = () => {
   state.form = {
     id: null,
-    templateName: '',
+    fileName: '',
     filePath: '',
     format: '',
     companyId: null,
     deptId:null,
-    templateType: 2
+   type:2
   }
   state.fileList = []
   superRef.value.clearValidate();
