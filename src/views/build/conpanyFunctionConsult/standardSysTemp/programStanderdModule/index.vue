@@ -30,6 +30,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80"/>
       <el-table-column label="模板名称" prop="templateName" header-align="center" align="left"/>
+      <el-table-column label="所属部门" prop="deptName" header-align="center" align="left"/>
       <el-table-column label="模板文件" header-align="center" align="left">
         <template #default="scope">
           <el-link type="primary" @click="openFile(scope.row.filePath)">{{scope.row.templateName + '模板' + scope.row.format}}</el-link>
