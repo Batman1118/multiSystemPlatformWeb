@@ -35,7 +35,7 @@ export const constantRoutes = [
         path: 'menuIndex',
         component: () => import('@/views/work/menuIndex/index'),
         name: 'MenuIndex',
-        meta: { title: '首页', icon: 'build', affix: true }
+        meta: { title: '首页', icon: 'druid', affix: true }
       }
     ]
   },
