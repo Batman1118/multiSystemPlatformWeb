@@ -27,6 +27,19 @@ import Layout from '@/layout'
 // 公共路由
 export const constantRoutes = [
   {
+    path: '/',
+    component: Layout,
+    redirect: '/menuIndex',
+    children: [
+      {
+        path: 'menuIndex',
+        component: () => import('@/views/work/menuIndex/index'),
+        name: 'MenuIndex',
+        meta: { title: '首页', icon: 'build', affix: true }
+      }
+    ]
+  },
+  {
     path: '/redirect',
     component: Layout,
     hidden: true,
