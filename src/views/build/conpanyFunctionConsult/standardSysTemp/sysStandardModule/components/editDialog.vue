@@ -132,7 +132,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
     if(value.filePath) {
       const obj = {
         url: value.filePath,
-        name: '模板文件'
+        name: value.templateName+value.format
       }
       state.fileList = [obj]
     }
