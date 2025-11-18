@@ -31,6 +31,7 @@
       <el-table-column label="序号" type="index" align="center" width="80"/>
       <el-table-column label="模板名称" prop="templateName" header-align="center" align="left"/>
       <el-table-column label="所属部门" prop="deptName" header-align="center" align="left"/>
+      <el-table-column label="行业类别" prop="industryTypeName" header-align="center" align="left"/>
       <el-table-column label="模板文件" header-align="center" align="left">
         <template #default="scope">
           <el-link type="primary" @click="openFile(scope.row.filePath)">{{scope.row.templateName + '模板' + scope.row.format}}</el-link>
@@ -66,6 +67,7 @@ import editDialog from './components/editDialog.vue'
 import useUserStore from "@/store/modules/user";
 import {getStandardTemp,delStandardTemp} from "@/api/standardSys/standardSys";
 import { renderAsync } from "docx-preview";
+import {getIndustryPage} from "@/api/system/industry";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
@@ -80,6 +82,7 @@ const data = reactive({
   total: 0,
   dataList: [],
   companyList: [],
+  typeList: [],
   isAdmin: false
 });
 
@@ -94,6 +97,7 @@ onMounted(async ()=>{
     data.queryParams.companyId = userStore.companyId
   }
   await getList()
+  await getTypeList()
 })
 
 onUnmounted(()=>{
@@ -142,7 +146,6 @@ const getList = async () => {
   loading.value = true
   const res = await getStandardTemp(data.queryParams)
   if(res.code == 200){
-    console.log(res.data,'data')
     data.dataList = res.data.list || []
     data.total = res.data.total
   }else{
@@ -165,12 +168,23 @@ const getCompanyList = async ()=>{
   }
 }
 
+const getTypeList = async () => {
+  const res = await getIndustryPage({pageNum: 1,
+    pageSize: 999,
+    companyId: data.queryParams.companyId})
+  if(res.code == 200){
+    data.typeList = res.data.list
+  }else{
+    ElMessage.warning(res.message)
+  }
+}
+
 const downloadFile = (path)=>{
   window.open(import.meta.env.VITE_APP_BASE_API + '/' + path)
 }
 
 const openDialog = (type, value) => {
-  dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList);
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList, data.typeList);
 }
 
 /** 重置新增的表单以及其他数据  */
