@@ -111,17 +111,19 @@ const state = reactive({
   },
   fileLimit: 1,
   fileList: [],
-  deptList: []
+  deptList: [],
+  typeList: []
 })
 onMounted(() => {
 
 });
 
-const openDialog = async (type, value,companyId, isAdmin, companyList) => {
+const openDialog = async (type, value,companyId, isAdmin, companyList,typeList) => {
   state.isAdmin = isAdmin
   if(isAdmin){
     state.companyList = companyList
   }
+  state.typeList = typeList
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
   if(state.title == '编辑'||state.title == '查看'){
