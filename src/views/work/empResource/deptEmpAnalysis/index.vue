@@ -38,7 +38,7 @@
         其中
         <span v-if="dataList.positional3>0">高级人称{{dataList.positional3}}人，</span>
         <span v-if="dataList.positional2>0">中级人称{{dataList.positional2}}人，</span>
-        <span v-if="dataList.positional1>0">初级人称{{dataList.positional1}}人，</span>。
+        <span v-if="dataList.positional1>0">初级人称{{dataList.positional1}}人</span>。
       </span>
       <br>
       本科及以上学历{{dataList.qualification3 + dataList.qualification4 + dataList.qualification5}}人，占总人数的{{dataList.qualificationBKRatio}}%，
