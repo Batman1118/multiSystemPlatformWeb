@@ -19,6 +19,19 @@
             </el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="阶段:" prop="stage">
+          <el-input v-model.trim="state.form.stage" :disabled="state.title =='查看'" placeholder="阶段"></el-input>
+        </el-form-item>
+        <el-form-item label="行业:" prop="industryTypeId">
+          <el-select v-model="state.form.industryTypeId" placeholder="请选择" clearable style="width: 100%">
+            <el-option
+                v-for="item in state.industryList"
+                :key="item.id"
+                :label="item.name"
+                :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
         <el-form-item label="模板名称:" prop="templateName">
           <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
         </el-form-item>
@@ -50,6 +63,7 @@ import {addIndustryTemp, updateIndustryTemp, updateInfoPlatforms} from "@/api/st
 import {getToken} from "@/utils/auth";
 import {delPic} from "@/api/onlineEducation/banner";
 import {saveStandardTemp, updateStandardTemp} from "@/api/standardSys/standardSys";
+import {getIndustry} from "@/api/system/industry";
 
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
@@ -68,16 +82,21 @@ const state = reactive({
     templateName: '',
     filePath: '',
     format: '',
+    stage:'',
+    industryTypeId:'',
     companyId: null,
     templateType: 3
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     templateName: [{ required: true, message: '请输入模板名称', trigger: 'blur' }],
-    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
+    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }],
+    stage: [{ required: true, message: '请输入阶段', trigger: 'blur' }],
+    industryTypeId: [{ required: true, message: '请选择行业', trigger: 'blur' }],
   },
   isAdmin: false,
   companyList: [],
+  industryList: [],
   uploadUrl: import.meta.env.VITE_APP_BASE_API + '/system/common/uploadFile',
   header: {
     Authorization: getToken()
@@ -96,12 +115,14 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
   }
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
+  await getIndustryList()
   if(state.title == '编辑'||state.title == '查看'){
     Object.keys(state.form).forEach(key => {
       if (key in value) {
         state.form[key] = value[key]
       }
     })
+    state.form.industryTypeId = value.industryTypeId ? value.industryTypeId : null
     if(value.filePath) {
       const obj = {
         url: value.filePath,
@@ -112,7 +133,14 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
   }
   dialogVisible.value = true
 }
-
+const getIndustryList = async () => {
+  const res = await getIndustry()
+  if(res.code == 200){
+    state.industryList = res.data.data
+  }else{
+    ElMessage.warning(res.message)
+  }
+}
 
 const onSubmit = async () => {
   const valid = await superRef.value.validate();
@@ -197,6 +225,8 @@ const handleClose = () => {
     templateName: '',
     filePath: '',
     format: '',
+    industryTypeId:'',
+    stage:'',
     companyId: null,
     templateType: 3
   }
