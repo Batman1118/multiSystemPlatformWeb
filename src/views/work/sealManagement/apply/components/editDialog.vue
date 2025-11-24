@@ -102,7 +102,7 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="24">
+        <el-row :gutter="24" v-if="title == '查看'">
           <el-col :span="24" style="margin-left: 50px">
             <span style="font-size: 19px;font-weight: 600;">签字意见</span>
             <el-table :data="state.form.flows" :border="true" style="width: 90%;margin-top: 10px">

@@ -325,6 +325,10 @@ const downloadFile = async ()=>{
 }
 
 const openDialog = (type, value) => {
+  if(!data.queryParams.companyId){
+    ElMessage.warning('请先选择单位')
+    return
+  }
   dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList);
 }
 
