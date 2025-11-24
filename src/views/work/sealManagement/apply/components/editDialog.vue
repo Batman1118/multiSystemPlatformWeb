@@ -109,7 +109,7 @@
               <el-table-column label="流程名称" prop="flowName" width="220" align="center"></el-table-column>
               <el-table-column label="内容" align="center">
                 <template #default="scope">
-                  <span>{{scope.row.approveDeptName}}/{{scope.row.approveUserName}} {{scope.row.approveTime}} {{scope.row.approveContent}}</span>
+                  <span>{{scope.row.approveDeptName}}/{{scope.row.approveUserName}} {{scope.row.approveTime}} {{scope.row.approveContent}} {{scope.row.approveMess}}</span>
                 </template>
               </el-table-column>
             </el-table>
@@ -267,6 +267,7 @@ const getLeaderInfo = async ()=> {
       approveUserName: res.data.leaderName,
       approveDeptName: res.data.deptName,
       approveContent: '',
+      approveMess:'',
       approveTime: null,
       approveStatus: null,
       status: null

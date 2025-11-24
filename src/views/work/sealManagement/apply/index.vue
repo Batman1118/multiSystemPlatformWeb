@@ -77,12 +77,16 @@
         width="500px"
         :before-close="handleClose"
     >
-      <el-form :model="data.applyForm" size="default" ref="noticeRef" label-width="110px" >
+      <el-form :model="data.applyForm"  :rules="data.rules" size="default" ref="busRef" label-width="110px" >
         <el-form-item label="审批意见:" prop="approveStatus" >
           <el-radio-group v-model="data.applyForm.approveStatus" >
             <el-radio :label="1">同意</el-radio>
             <el-radio :label="2">不同意</el-radio>
           </el-radio-group>
+
+        </el-form-item>
+        <el-form-item prop="approveMess" >
+          <el-input type="textarea" :rows="3" v-model="data.applyForm.approveMess"></el-input>
         </el-form-item>
       </el-form>
       <template #footer >
@@ -107,6 +111,7 @@ import {delSealApply, getSealApply, reviewApply} from "@/api/sealManage/apply";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
+const busRef = ref();
 const loadingCompany = ref(false)
 const choosedData = ref([])
 const data = reactive({
@@ -126,8 +131,13 @@ const data = reactive({
   applyForm: {
     useSealId: null,
     approveUserId: null,
-    approveStatus: null
-  }
+    approveStatus: null,
+    approveMess:''
+  },
+  rules: {
+    approveStatus:[{ required: true, message: '请选择审批意见', trigger: 'blur' }],
+    approveMess:[{ required: true, message: '请输入意见内容', trigger: 'blur' }],
+  },
 });
 const dataList = ref([]);
 const total = ref(0);
@@ -267,7 +277,8 @@ const openApplyDialog = (val)=>{
   data.applyForm = {
     useSealId: val.id,
     approveUserId: data.userId,
-    approveStatus: null
+    approveStatus: null,
+    approveMess:''
   }
   data.showDialog = true
 }
@@ -275,22 +286,27 @@ const handleClose = () => {
   data.applyForm = {
     useSealId: null,
     approveUserId: null,
-    approveStatus: null
+    approveStatus: null,
+    approveMess:''
   }
   data.showDialog = false
 }
 const onSubmit = async () => {
-  const res = await reviewApply(data.applyForm)
-  if(res.code === 200){
-    ElMessage({
-      type: 'success',
-      message: '审批成功'
-    });
-    await getList();
-    data.showDialog = false
-  }else{
-    ElMessage.warning(res.message)
+  const valid = await busRef.value.validate();
+  if(valid){
+    const res = await reviewApply(data.applyForm)
+    if(res.code === 200){
+      ElMessage({
+        type: 'success',
+        message: '审批成功'
+      });
+      await getList();
+      data.showDialog = false
+    }else{
+      ElMessage.warning(res.message)
+    }
   }
+
 }
 </script>
 <style lang="scss">
