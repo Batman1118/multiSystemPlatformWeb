@@ -30,7 +30,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80"/>
       <el-table-column label="模板名称" prop="templateName" header-align="center" align="left"/>
-      <el-table-column label="所属部门" prop="deptName" header-align="center" align="left"/>
+      <el-table-column label="所属部门" prop="department" header-align="center" align="left"/>
       <el-table-column label="行业类别" prop="industryTypeName" header-align="center" align="left"/>
       <el-table-column label="模板文件" header-align="center" align="left">
         <template #default="scope">
@@ -105,21 +105,21 @@ onUnmounted(()=>{
 })
 const openFile = async(path)=>{
   const ext = path.split('.').pop().toLowerCase();
-  if (ext === 'doc' || ext === 'xlsx') {
+  if (ext === 'doc' || ext === 'xlsx' || ext === 'xls') {
     ElMessageBox.confirm('暂不支持线上预览.doc、.xlsx文件，是否下载查看？', '提示', { confirmButtonText: '确认', cancelButtonText: '取消', type: 'warning' }).then(() => {
       window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
     }).catch(() => {
       console.log('取消预览')
     });
     return
-  }
-  try {
-    // 1. 获取文件
-    const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);
-    const arrayBuffer = await response.arrayBuffer();
-    // 2. 创建新窗口
-    const win = window.open('', '_blank')
-    win.document.write(`
+  }else if(ext === 'docx'){
+    try {
+      // 1. 获取文件
+      const response = await fetch(import.meta.env.VITE_APP_BASE_API + '/' + path);
+      const arrayBuffer = await response.arrayBuffer();
+      // 2. 创建新窗口
+      const win = window.open('', '_blank')
+      win.document.write(`
       <!DOCTYPE html>
       <html>
         <head>
@@ -134,13 +134,17 @@ const openFile = async(path)=>{
         </body>
       </html>
     `);
-    // 3. 渲染 DOCX
-    await renderAsync(arrayBuffer, win.document.getElementById('container'));
+      // 3. 渲染 DOCX
+      await renderAsync(arrayBuffer, win.document.getElementById('container'));
 
-  } catch (error) {
-    console.error('预览失败:', error);
-    alert(`预览失败: ${error.message}`);
+    } catch (error) {
+      console.error('预览失败:', error);
+      alert(`预览失败: ${error.message}`);
+    }
+  }else {
+    window.open(`${import.meta.env.VITE_APP_BASE_API}/${path}`, '_blank');
   }
+
 }
 const getList = async () => {
   loading.value = true
