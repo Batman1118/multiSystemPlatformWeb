@@ -35,6 +35,12 @@
               style="width: 100%"
           />
         </el-form-item>
+        <el-form-item label="是否交付:" prop="deliver" >
+          <el-radio-group v-model="state.form.deliver" :disabled="title =='查看'">
+            <el-radio :label="1">是</el-radio>
+            <el-radio :label="0">否</el-radio>
+          </el-radio-group>
+        </el-form-item>
       </el-form>
       <template #footer v-if="title !== '查看'">
         <span class="dialog-footer">
@@ -70,12 +76,14 @@ const state = reactive({
     number: '',
     contractName: '',
     signDate: '',
+    deliver: null
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     number:[{ required: true, message: '请输入编号', trigger: 'blur' }],
     contractName:[{ required: true, message: '请输入合同名称', trigger: 'blur' }],
     signDate:[{ required: true, message: '请选择签订日期', trigger: 'blur' }],
+    deliver:[{ required: true, message: '请选择是否交付', trigger: 'blur' }]
   },
   companyList: [],
   isAdmin: false
@@ -155,6 +163,7 @@ const reset = () => {
     number: '',
     contractName: '',
     signDate: '',
+    deliver: null
   }
   state.companyList = []
 }

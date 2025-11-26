@@ -205,7 +205,7 @@ const openDialog = async (type, value, companyId, isAdmin, companyList) => {
 const getUserList = async (companyId)=> {
   const res = await getEmployeeRecords({companyId: companyId})
   if(res.code == 200){
-    state.userList = res.data.list?res.data.list:[]
+    state.userList = res.data ? res.data :[]
   }else{
     ElMessage.warning(res.message)
   }

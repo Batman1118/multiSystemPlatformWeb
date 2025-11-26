@@ -76,6 +76,15 @@
               </el-input>
             </template>
           </el-table-column>
+          <el-table-column label="设备类型" prop="planType" align="center">
+            <template #default="scope">
+              <el-radio-group v-model="scope.row.planType" :disabled="state.title =='查看'">
+                <el-radio :label="1">软件</el-radio>
+                <el-radio :label="2">硬件</el-radio>
+              </el-radio-group>
+
+            </template>
+          </el-table-column>
           <el-table-column label="规格型号" prop="model" align="center">
             <template #default="scope">
               <el-input
@@ -366,6 +375,7 @@ const addLine = () => {
     annualVerificationId: null,
     deviceNumber: '',
     deviceName: '',
+    planType: null,
     model: '',
     calibrationCycle: '',
     nextCalibrationTime: '',
@@ -380,7 +390,6 @@ const addLine = () => {
 }
 
 const handleDelete = (i) =>{
-  console.log(i,state.fileList,'list')
   state.form.annualVerificationDevices = state.form.annualVerificationDevices.filter((item,index) => index != i)
   state.fileList = state.fileList.filter((item,index) => index != i)
 }
@@ -431,6 +440,7 @@ const getInfo = async (id)=> {
         annualVerificationId: item.annualVerificationId,
         deviceNumber: item.deviceNumber,
         deviceName: item.deviceName,
+        planType: item.planType,
         model: item.model,
         calibrationCycle: item.calibrationCycle,
         nextCalibrationTime: item.nextCalibrationTime,
@@ -473,7 +483,7 @@ const getDeptList = async ()=>{
 const getUserList = async (companyId)=> {
   const res = await getEmployeeRecords({companyId: companyId})
   if(res.code == 200){
-    state.userList = res.data.list?res.data.list:[]
+    state.userList = res.data ? res.data :[]
   }else{
     ElMessage.warning(res.message)
   }

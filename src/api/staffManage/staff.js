@@ -167,3 +167,11 @@ export function getDepEmpsDetail(params) {
         params: params
     })
 }
+
+export function getSituationSumDetail(params) {
+    return request({
+        url: '/system/statistics/getCompanyStatistics',
+        method: 'get',
+        params: params
+    })
+}

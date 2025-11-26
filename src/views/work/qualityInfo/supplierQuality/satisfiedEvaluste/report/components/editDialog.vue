@@ -10,8 +10,8 @@
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.rules" label-position="left" label-width="135">
         <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="单位名称:" prop="companyId" v-if="state.isAdmin">
+          <el-col :span="12" v-if="state.isAdmin">
+            <el-form-item label="单位名称:" prop="companyId">
               <el-select v-model="state.form.companyId" placeholder="请选择" filterable clearable style="width: 100%" :disabled="title == '查看' || title == '编辑' || !state.isAdmin" @change="selectValueCom">
                 <el-option
                     v-for="item in state.companyList"
@@ -20,6 +20,17 @@
                     :value="item.id">
                 </el-option>
               </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :span="12">
+            <el-form-item label="年份:" prop="year">
+              <el-date-picker
+                  v-model="state.form.year"
+                  type="year"
+                  value-format="YYYY"
+                  placeholder="请选择年份"
+                  :disabled="title =='查看'"
+              />
             </el-form-item>
           </el-col>
         </el-row>
@@ -193,6 +204,7 @@ const state = reactive({
     companyId: null,
     deptId: null,
     reportName: '',
+    year: '',
     number: null,
     endTime: null,
     grantAmount: null,
@@ -211,6 +223,7 @@ const state = reactive({
   rules: {
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     reportName: [{ required: true, message: '请输入报告名称', trigger: 'blur' }],
+    year: [{ required: true, message: '请选择年份', trigger: 'blur' }],
     number: [{ required: true, message: '请输入编号', trigger: 'blur' }],
     deptId: [{ required: true, message: '请选择实施部门', trigger: 'blur' }],
     endTime: [{ required: true, message: '请选择调查结束日期', trigger: 'blur' }],
@@ -312,13 +325,22 @@ const reset = () => {
     id: '',
     companyId: null,
     deptId: null,
+    reportName: '',
     year: '',
-    fictionId: null,
-    checkId: null,
-    ratifyId: null,
-    fictionTime: null,
-    frequency: '',
-    expectContents:[],
+    number: null,
+    endTime: null,
+    grantAmount: null,
+    recycleAmount: null,
+    recycleRate: '',
+    checkAmount:'',
+    yearRate:'',
+    ancientlyRate:'',
+    researchSatisficing:'',
+    deliverySatisficing:'',
+    sumSatisficing:'',
+    suggest:'',
+    agentId:'',
+    deptUser:'',
   }
   state.checkProductTypes = []
   state.companyList = []

@@ -236,7 +236,7 @@ const getDeptDetail = async (deptId)=>{
 const getUserList = async ()=> {
   const res = await getEmployeeRecords()
   if(res.code == 200){
-    state.userList = res.data.list?res.data.list:[]
+    state.userList = res.data ? res.data :[]
   }else{
     ElMessage.warning(res.message)
   }

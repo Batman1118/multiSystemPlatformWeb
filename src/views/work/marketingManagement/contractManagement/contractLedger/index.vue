@@ -34,6 +34,11 @@
       <el-table-column label="合同编号" prop="number" align="center"/>
       <el-table-column label="合同名称" prop="contractName" align="center"  width="130"/>
       <el-table-column label="签订日期" prop="signDate" align="center"  />
+      <el-table-column label="是否交付" prop="deliver" align="center">
+        <template #default="scope">
+          {{scope.row.deliver == 1?'是':'否'}}
+        </template>
+      </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width"  width="160">
         <template #default="scope">
           <el-button link type="primary"  @click="openDialog('review',scope.row)" >查看</el-button>
