@@ -167,7 +167,6 @@ const getList = async () => {
   loading.value = true
   const res = await getInspection(data.queryParams)
   if(res.code == 200){
-    console.log(res.data,'data')
     data.dataList = res.data.list || []
     data.dataList = data.dataList.map(item => {
       return {

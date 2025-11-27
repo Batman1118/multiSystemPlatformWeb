@@ -127,6 +127,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList,itemId) =>
       }
       state.fileList = [obj]
     }
+    state.form.itemId = state.form.itemId == 0 ? null : state.form.itemId
   }
   await getDeptList()
   dialogVisible.value = true
