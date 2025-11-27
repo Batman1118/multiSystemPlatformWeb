@@ -12,7 +12,7 @@
           >新增</el-button>
         </el-form-item>
         <el-form-item v-if="isAdmin" label="单位：" >
-          <el-select v-model="queryParams.companyId" placeholder="请选择" clearable>
+          <el-select v-model="queryParams.companyId" placeholder="请选择" clearable @change="getProjects">
             <el-option
                 v-for="item in companyList"
                 :key="item.id"
@@ -197,6 +197,13 @@ const getProjectList = async () => {
   }
 
 }
+
+const getProjects = async ()=>{
+  data.projectList = []
+  data.queryParams.itemId = null
+  await getProjectList()
+}
+
 
 const getCompanyList = async ()=>{
   const queryParams = {
