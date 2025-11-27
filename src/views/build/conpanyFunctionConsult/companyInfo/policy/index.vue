@@ -31,7 +31,7 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
-      <el-table-column label="质量方针内容" prop="policy" width="900">
+      <el-table-column label="质量方针内容" prop="policy" align="left" header-align="center" width="900">
         <template #default="scope">
           <div v-html="scope.row.policy"></div>
         </template>

@@ -13,7 +13,7 @@
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
         <el-form-item label="文件:" prop="projectDocuments">
           <el-upload
-              accept=".doc,.docx,.pdf,.png,.jpg,.jpeg"
+              accept=".doc,.docx,.pdf,.xlsx,.xls,.png,.jpg,.jpeg"
               :action="state.uploadUrl"
               :headers="state.header"
               method="post"
@@ -24,7 +24,7 @@
               :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>
             <template #tip>
-              <div class="el-upload__tip">支持上传.doc、.docx、.pdf、图片格式文档，尺寸小于5M</div>
+              <div class="el-upload__tip">支持上传.doc、.docx、.pdf、.xlsx、.xls、图片格式文档，尺寸小于30M</div>
             </template>
           </el-upload>
         </el-form-item>
@@ -166,10 +166,10 @@ const showTip =()=>{
   });
 }
 const picSize = async (rawFile) => {
-  if(rawFile.size / 1024 / 1024 > 5){
+  if(rawFile.size / 1024 / 1024 > 30){
     ElMessage({
       type: 'warning',
-      message: '文件大小不能超过5M'
+      message: '文件大小不能超过30M'
     });
     return false
   }
