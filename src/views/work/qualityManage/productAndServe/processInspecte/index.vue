@@ -12,11 +12,25 @@
           >新增</el-button>
         </el-form-item>
         <el-form-item v-if="isAdmin" label="单位：" >
-          <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
+          <el-select v-model="queryParams.companyId" placeholder="请选择" clearable>
             <el-option
                 v-for="item in companyList"
                 :key="item.id"
                 :label="item.name"
+                :value="item.id">
+            </el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item style="margin-left: 15px" label="项目名称：">
+          <el-select v-model="queryParams.itemId"
+                     filterable
+                     placeholder="请选择"
+                     clearable style="width: 100%"
+          >
+            <el-option
+                v-for="item in projectList"
+                :key="item.id"
+                :label="item.itemName"
                 :value="item.id">
             </el-option>
           </el-select>
@@ -67,6 +81,7 @@ import useUserStore from "@/store/modules/user";
 import {getStandardTemp,delStandardTemp} from "@/api/standardSys/standardSys";
 import { renderAsync } from "docx-preview";
 import {delInspection, getInspection} from "@/api/productAndServe";
+import {getProductSet} from "@/api/selfProblems/productFile";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
@@ -76,15 +91,18 @@ const data = reactive({
     pageNum: 1,
     pageSize: 10,
     companyId: null,
-    type: 1
+    type: 1,
+    itemId: null
   },
   total: 0,
   dataList: [],
   companyList: [],
-  isAdmin: false
+  projectList: [],
+  isAdmin: false,
+  userId: null,
 });
 
-const { queryParams, total, dataList,companyList, isAdmin } = toRefs(data);
+const { queryParams, total, dataList,companyList, isAdmin, projectList } = toRefs(data);
 const userInfo = ref()
 onMounted(async ()=>{
   if(userStore.roles.includes('admin')){
@@ -94,7 +112,9 @@ onMounted(async ()=>{
     data.isAdmin = false
     data.queryParams.companyId = userStore.companyId
   }
+  data.userId = userStore.id
   await getList()
+  await getProjectList()
 })
 
 onUnmounted(()=>{
@@ -147,7 +167,6 @@ const getList = async () => {
   loading.value = true
   const res = await getInspection(data.queryParams)
   if(res.code == 200){
-    console.log(res.data,'data')
     data.dataList = res.data.list || []
     data.dataList = data.dataList.map(item => {
       return {
@@ -160,6 +179,23 @@ const getList = async () => {
     ElMessage.warning(res.message)
   }
   loading.value = false
+}
+
+const getProjectList = async () => {
+  const param = {
+    companyId: data.queryParams.companyId,
+    userId: data.isAdmin ? null : data.userId
+  }
+  const res = await getProductSet(param);
+  if(res.code === 200){
+    data.projectList = res.data
+    // if(res.data && res.data.length >0 ){
+    //   data.queryParams.itemId = res.data[0].id
+    // }
+  }else{
+    ElMessage.warning(res.message)
+  }
+
 }
 
 const getCompanyList = async ()=>{
@@ -181,7 +217,17 @@ const downloadFile = (path)=>{
 }
 
 const openDialog = (type, value) => {
-  dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList);
+  if(type === 'add' ){
+    if(!data.queryParams.companyId){
+      ElMessage.warning('请选择单位')
+      return
+    }
+    if(!data.queryParams.itemId){
+      ElMessage.warning('请先选择项目！')
+      return
+    }
+  }
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId, data.isAdmin, data.companyList, data.queryParams.itemId)
 }
 
 /** 重置新增的表单以及其他数据  */
@@ -190,7 +236,8 @@ const reset= async()=> {
     pageNum: 1,
     pageSize: 10,
     companyId: null,
-    type: 1
+    type: 1,
+    itemId: null
   }
   await getCompanyList()
   await getList()

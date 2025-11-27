@@ -83,7 +83,8 @@ const state = reactive({
     format: '',
     companyId: null,
     deptId:null,
-    type: 1
+    type: 1,
+    itemId: null
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
@@ -105,13 +106,14 @@ onMounted(() => {
 
 });
 
-const openDialog = async (type, value,companyId, isAdmin, companyList) => {
+const openDialog = async (type, value,companyId, isAdmin, companyList,itemId) => {
   state.isAdmin = isAdmin
   if(isAdmin){
     state.companyList = companyList
   }
   state.title = type === 'add' ? '新增' : type ==='edit' ? '编辑' : '查看'
   state.form.companyId = companyId
+  state.form.itemId = itemId
   if(state.title == '编辑'||state.title == '查看'){
     Object.keys(state.form).forEach(key => {
       if (key in value) {
@@ -229,7 +231,8 @@ const handleClose = () => {
     format: '',
     companyId: null,
     deptId:null,
-    type: 1
+    type: 1,
+    itemId: null
   }
   state.fileList = []
   superRef.value.clearValidate();
