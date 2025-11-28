@@ -19,30 +19,30 @@
             </el-option>
           </el-select>
         </el-form-item>
-        <el-form-item label="所属部门：" prop="deptId">
-          <el-select v-model="state.form.deptId" placeholder="请选择" style="width: 100%" clearable>
-            <el-option
-                v-for="item in state.deptList"
-                :key="item.deptId"
-                :label="item.deptName"
-                :value="item.deptId">
-            </el-option>
-          </el-select>
-        </el-form-item>
+<!--        <el-form-item label="所属部门：" prop="deptId">-->
+<!--          <el-select v-model="state.form.deptId" placeholder="请选择" style="width: 100%" clearable>-->
+<!--            <el-option-->
+<!--                v-for="item in state.deptList"-->
+<!--                :key="item.deptId"-->
+<!--                :label="item.deptName"-->
+<!--                :value="item.deptId">-->
+<!--            </el-option>-->
+<!--          </el-select>-->
+<!--        </el-form-item>-->
         <el-form-item label="模板名称:" prop="templateName">
           <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
         </el-form-item>
-        <el-form-item label="行业类别:" prop="industryTypeId">
-          <el-select v-model="state.form.industryTypeId" filterable placeholder="请选择" clearable>
-            <el-option
-                v-for="item in state.typeList"
-                :key="item.id"
-                style="width: 100%"
-                :label="item.name"
-                :value="item.id">
-            </el-option>
-          </el-select>
-        </el-form-item>
+<!--        <el-form-item label="行业类别:" prop="industryTypeId">-->
+<!--          <el-select v-model="state.form.industryTypeId" filterable placeholder="请选择" clearable>-->
+<!--            <el-option-->
+<!--                v-for="item in state.typeList"-->
+<!--                :key="item.id"-->
+<!--                style="width: 100%"-->
+<!--                :label="item.name"-->
+<!--                :value="item.id">-->
+<!--            </el-option>-->
+<!--          </el-select>-->
+<!--        </el-form-item>-->
         <el-form-item label="模板文件:" prop="filePath">
           <el-upload accept=".doc,.docx,.pdf,.xlsx,.xls" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.fileLimit' v-model:file-list="state.fileList" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
             <el-button type="primary">点击上传</el-button>

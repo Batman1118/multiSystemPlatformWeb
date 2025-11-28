@@ -20,7 +20,7 @@
           </el-select>
         </el-form-item>
         <el-form-item label="文件名称:" prop="templateName">
-          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="模板名称"></el-input>
+          <el-input v-model.trim="state.form.templateName" :disabled="state.title =='查看'" placeholder="文件名称"></el-input>
         </el-form-item>
 <!--        <el-form-item label="分类:" prop="classify">-->
 <!--          <el-select v-model="state.form.classify" placeholder="请选择" style="width: 100%">-->
