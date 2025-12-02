@@ -15,6 +15,9 @@
         <el-form-item label="条款内容:" prop="name">
           <el-input v-model.trim="state.form.name" :disabled="state.title =='查看'" placeholder="条款内容"></el-input>
         </el-form-item>
+        <el-form-item label="审核要点:" prop="points">
+          <el-input v-model.trim="state.form.points" :disabled="state.title =='查看'" placeholder="审核要点"></el-input>
+        </el-form-item>
       </el-form>
       <template #footer v-if="state.title !='查看'">
         <span class="dialog-footer">
@@ -42,11 +45,13 @@ const state = reactive({
     id: null,
     clauseNum: '',
     name: '',
-    companyId: null
+    companyId: null,
+    points:''
   },
   formRules:{
     clauseNum: [{ required: true, message: '请输入条款编码', trigger: 'blur' }],
-    name: [{ required: true, message: '请输入条款内容', trigger: 'blur' }]
+    name: [{ required: true, message: '请输入条款内容', trigger: 'blur' }],
+    points: [{ required: true, message: '请输入审核要点', trigger: 'blur' }],
   }
 })
 onMounted(() => {
@@ -98,7 +103,8 @@ const handleClose = () => {
     id: null,
     clauseNum: '',
     name: '',
-    companyId: null
+    companyId: null,
+    points:''
   }
   superRef.value.clearValidate();
   superRef.value.resetFields()

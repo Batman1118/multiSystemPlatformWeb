@@ -2,15 +2,15 @@
   <div class="app-container">
     <div style="display: flex;justify-content: space-between">
       <el-form :inline="true" style="display: flex;align-items: center;flex-wrap: wrap;" >
-        <el-form-item>
-          <el-button
-              type="primary"
-              plain
-              icon="Plus"
-              @click="openDialog('add',{})"
-              v-hasPermi="['innerReviewSheet:list:add']"
-          >新增</el-button>
-        </el-form-item>
+<!--        <el-form-item>-->
+<!--          <el-button-->
+<!--              type="primary"-->
+<!--              plain-->
+<!--              icon="Plus"-->
+<!--              @click="openDialog('add',{})"-->
+<!--              v-hasPermi="['innerReviewSheet:list:add']"-->
+<!--          >新增</el-button>-->
+<!--        </el-form-item>-->
         <el-form-item v-if="isAdmin" label="单位：" >
           <el-select v-model="data.queryParams.companyId" placeholder="请选择" clearable>
             <el-option
@@ -39,7 +39,7 @@
       <el-table-column type="index" align="center" label="序号" width="80"></el-table-column>
       <el-table-column label="检查表" align="center">
         <template #default="scope">
-          {{scope.row.deptName }}内审检查表
+          {{scope.row.year}}年{{scope.row.deptName }}内审检查表
         </template>
       </el-table-column>
       <el-table-column label="受审核部门" prop="deptName" align="center"></el-table-column>
@@ -206,8 +206,9 @@ const startGeneration = async () => {
         })
       }
     })
+    item.checkTime = item.startTime +'-'+item.endTime.slice(11)
     try {
-      generateWordDocument(templatePath.value, item, item.deptName+'_内审检查表.docx');
+      generateWordDocument(templatePath.value, item, item.year+'年'+item.deptName+'_内审检查表.docx');
     } catch (error){
       ElMessage({
         type: 'warning',
