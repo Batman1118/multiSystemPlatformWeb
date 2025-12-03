@@ -85,7 +85,7 @@ export default {
               fontsize_formats: "8pt 10pt 12pt 13pt 14pt 18pt 24pt 36pt",
 
               // 字体样式应用到文本时使用 <span> 而非 <font>
-              inline_styles: true,
+              // inline_styles: true,
               images_upload_handler: async (blobInfo, success, failure) => {
                     const formData = new FormData(); // 和后端协商后用formData格式进行传参
                     formData.append("file", blobInfo.blob());// 传递的参数

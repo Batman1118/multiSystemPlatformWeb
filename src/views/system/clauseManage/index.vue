@@ -30,10 +30,15 @@
     <!-- 表格数据 -->
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80"/>
-      <el-table-column label="条款编号" prop="clauseNum" align="center"/>
-      <el-table-column label="条款内容" prop="name" align="center"/>
-      <el-table-column label="审核要点" prop="points" align="center"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
+      <el-table-column label="条款编号" prop="clauseNum" align="center" width="90"/>
+      <el-table-column label="条款内容" prop="name" align="center" width="150"/>
+<!--      <el-table-column label="审核要点" prop="points" align="center"/>-->
+      <el-table-column label="审核要点" prop="points" align="center" >
+        <template #default="scope">
+          <div  v-html="scope.row.points"  ></div>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="180">
         <template #default="scope">
           <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['clauseManage:edit']">编辑</el-button>
