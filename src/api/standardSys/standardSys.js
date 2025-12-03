@@ -103,3 +103,27 @@ export function delQualityTemplate(data) {
         method: 'get'
     })
 }
+
+export function getProductServiceList(params) {
+    return request({
+        url: '/system/productService/selectProductServiceList',
+        method: 'get',
+        params: params
+    })
+}
+
+export function saveProductService(data) {
+    return request({
+        url: '/system/productService/saveProductService',
+        method: 'post',
+        data: data
+    })
+}
+
+export function delProductService(params) {
+    return request({
+        url: '/system/productService/delProductService',
+        method: 'get',
+        params: params
+    })
+}

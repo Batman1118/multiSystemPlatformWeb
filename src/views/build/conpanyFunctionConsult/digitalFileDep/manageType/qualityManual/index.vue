@@ -243,6 +243,7 @@ const getInfo = async (val) => {
         templateName: item.templateName
       }
     }) || []
+    data.companyInfo.productServiceImages = res.data.productServiceDatas ? await processImagesToBase64(res.data.productServiceDatas): []
   }else{
     ElMessage.warning(res.message)
   }
@@ -301,6 +302,57 @@ const transToTableData=(duties,deptList)=>{
     clauses: processedClauses,
     allDepts // 用于生成表头
   };
+}
+
+// 新增：将图片URL转换为Base64
+async function urlToBase64(imageUrl) {
+  return new Promise((resolve, reject) => {
+    // 如果是相对路径，添加基础URL
+    let fullUrl = imageUrl;
+    if (!imageUrl.startsWith('http')) {
+      fullUrl = import.meta.env.VITE_APP_BASE_API + '/' + imageUrl;
+    }
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', fullUrl, true);
+    xhr.responseType = 'blob';
+
+    xhr.onload = function() {
+      if (this.status === 200) {
+        const blob = this.response;
+        const reader = new FileReader();
+        reader.onloadend = function() {
+          resolve(reader.result); // 返回base64字符串
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      } else {
+        reject(new Error(`图片加载失败: ${this.status}`));
+      }
+    };
+    xhr.onerror = reject;
+    xhr.send();
+  });
+}
+
+// 新增：处理图片数组
+async function processImagesToBase64(imageUrls) {
+  try {
+    const base64Images = [];
+    for (const url of imageUrls) {
+      try {
+        const base64 = await urlToBase64(url);
+        base64Images.push(base64);
+      } catch (error) {
+        console.warn(`无法加载图片 ${url}:`, error);
+        // 可以添加一个占位图片或跳过
+        base64Images.push('');
+      }
+    }
+    return base64Images;
+  } catch (error) {
+    console.error('处理图片失败:', error);
+    return [];
+  }
 }
 
 const initFile = async (val) => {
