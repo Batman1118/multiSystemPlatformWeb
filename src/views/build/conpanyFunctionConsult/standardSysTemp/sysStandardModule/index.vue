@@ -45,9 +45,9 @@
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
         <template #default="scope">
-          <el-button link type="primary" @click="downloadFile(scope.row.filePath)">下载</el-button>
-          <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button link type="primary" @click="downloadFile(scope.row.filePath)" v-hasPermi="['sysStandard:view']">下载</el-button>
+          <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['sysStandard:update']">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['sysStandard:update']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
