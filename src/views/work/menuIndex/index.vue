@@ -469,7 +469,7 @@ const currentLunarDate = computed(() => {
 
     const lunar = lunarCalendar.solarToLunar(year, month, day)
     if (lunar && lunar.lunarMonthName && lunar.lunarDayName) {
-      return `${lunar.lunarMonthName}${lunar.lunarDayName}`
+      return `农历·${lunar.lunarMonthName}${lunar.lunarDayName}`
     }
     return ''
   } catch (error) {

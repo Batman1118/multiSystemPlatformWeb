@@ -52,11 +52,6 @@
       检测设备总计：<span @click="toVerificationPlan">{{dataList.detectionEquipment || 0}}</span>台。
     </div>
     <div class="info-card">
-      最高管理者重视质量管理体系的建设，通过参加内审、主持管理评审，利用各种例会、质量分析会等方式对员工进行质量意识教育和装备质量法规标准教育，履行了管理承诺，明确和落实了质量职责。对按GJB9001C-2017标准制定的体系文件开展了全员培训或宣贯，提高员工质量意识。
-      <br>
-      公司坚持用匠心集成系统、以技术创造环境的宗旨，努力建设高效团队，尤其是研发团队的建设，提高科研和生产能力，保持JP投入和增长，开发新的增长点。 公司立足于船用环境净化控制技术系统集成，努力实现产品创一流、服务创顶尖、技术创最优、企业创先进的发展战略，争取成为国内一流的船用净化设备供应商，达到最高的客户满意度。
-      <br>
-      <br>
       企业质量方针是：<br>
       <span v-html="dataList.companyQualityPolicy" @click="toPolicy"></span>
       <br>
@@ -70,15 +65,15 @@
       <span @click="toSatisfied">{{dataList.year || '暂无'}}</span>年客户满意度为<span @click="toSatisfied">{{dataList.sumSatisficing + '%' || '暂无'}}</span>，<span @click="toInternalKnowledge">{{dataList.year || '暂无'}}</span>年取得<span @click="toInternalKnowledge">{{dataList.patent || 0}}</span>个专利（发明/实用新型/软著）。
     </div>
     <div class="info-card" v-if="dataList.trainPlanName && dataList.trainPlanName !== ''">
-      <span @click="toTrainPlan">{{dataList.year || '暂无'}}</span>年度安排了<span @click="toTrainPlan">{{dataList.trainPlanName}}</span>。对质量方面的提升也起到了至关重要的作用。
+      <span @click="toTrainPlan">{{dataList.year || '暂无'}}</span>年度安排了<span @click="toTrainPlan">{{dataList.trainPlanName}}</span>。
     </div>
     <div class="info-card">
-      <span @click="toInnerReview">{{dataList.year || '暂无'}}</span>进行了本年度内审，本次内审发现<span @click="toInnerReview">{{dataList.internalAuditCheckResult || 0}}</span>个不符合项，各部门对出现的问题及时做出了纠正措施，并对问题进行了整改，不符合项已关闭。
+      <span @click="toInnerReview">{{dataList.year || '暂无'}}</span>进行了本年度内审，本次内审发现<span @click="toInnerReview">{{dataList.internalAuditCheckResult || 0}}</span>个不符合项。
       <br>
-      <span @click="toAuditReport">{{dataList.year || '暂无'}}</span>进行了本年度管理评审，提出了<span @click="toImprovement">{{dataList.conStatisticNum || 0}}</span>个改进项，目前按计划进行中。
+      <span @click="toAuditReport">{{dataList.year || '暂无'}}</span>进行了本年度管理评审，提出了<span @click="toImprovement">{{dataList.conStatisticNum || 0}}</span>个改进项。
     </div>
     <div class="info-card" v-if="dataList.outsourcedProduct && dataList.outsourcedProduct !== ''">
-      外包过程包含<span @click="toOutsourced">{{dataList.outsourcedProduct}}</span>，从供应商选择开始，就要进行审核、评价，确认选择合适的供应商进行外包。从首件、样件、产品都会进行检验确认，符合要求的产品才能入厂进行生产。定期对供应商进行评价，持续确保供应商符合我们产品的要求。
+      外包过程包含<span @click="toOutsourced">{{dataList.outsourcedProduct}}</span>。
     </div>
     <div class="info-card">
       自上次审核以来，人员增加了<span @click="toPersonalFile">{{dataList.totalEmployeeAdd || 0}}</span>人，其中技术人员<span @click="toPersonalFile">{{dataList.professionalEmployeeAdd || 0}}</span>人，检测设备增加<span @click="toVerificationPlan">{{dataList.detectionEquipmentAdd || 0}}</span>台。<span @click="toTrainPlan">{{dataList.year || '暂无'}}</span>年培训实施<span @click="toTrainPlan">{{dataList.trainPlanCompleted || 0}}</span>次。

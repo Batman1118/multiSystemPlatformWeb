@@ -40,7 +40,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true" >
       <el-table-column type="index" label="序号" width="80" align="center"></el-table-column>
       <el-table-column label="单位名称" prop="companyName" align="center" v-if="data.isAdmin" />
-      <el-table-column label="取得资质证书名称" prop="certificateName" align="center"  width="130"/>
+      <el-table-column label="取得资质证书名称" prop="certificateName" align="center"/>
       <el-table-column label="证书编号" prop="certificateNum" align="center"  />
       <el-table-column label="有效期" prop="effectiveTime" align="center"  />
       <el-table-column label="证书附件" align="center"  >
