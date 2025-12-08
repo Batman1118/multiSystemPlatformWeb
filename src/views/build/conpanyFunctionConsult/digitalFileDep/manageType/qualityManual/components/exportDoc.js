@@ -376,7 +376,7 @@ const imageOptions = {
             targetHeight = Math.max(100, Math.min(800, targetHeight));
             return [targetWidth, Math.round(targetHeight)];
         }
-    },
+    }
 };
 
 const base64DataURLToArrayBuffer = (dataURL) => {
