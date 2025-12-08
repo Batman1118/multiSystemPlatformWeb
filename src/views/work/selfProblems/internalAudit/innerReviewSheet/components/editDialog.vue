@@ -271,8 +271,8 @@ const state = reactive({
     // checkTime: [{ required: true, message: '请选择内审时间',  trigger: 'blur' }],
     startTime: [{ required: true,validator: validateFieldsReview, trigger: 'blur' }],//审核时间
     checkRecord: [{ required: true, message: '请填写检查记录',  trigger: 'blur' }],
-    pointKey: [{ required: true, message: '请输入审核要点',  trigger: 'blur' }],
-    find: [{ required: true, message: '请输入审核发现',  trigger: 'blur' }],
+    // pointKey: [{ required: true, message: '请输入审核要点',  trigger: 'blur' }],
+    // find: [{ required: true, message: '请输入审核发现',  trigger: 'blur' }],
     result: [{ required: true, message: '',  trigger: 'blur' }],
 
 
