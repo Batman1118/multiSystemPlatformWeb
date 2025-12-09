@@ -98,8 +98,7 @@
                 >
                   <div class="card-content">
                     <div class="system-icon">
-                      <el-image v-if="getActualIndex(index) == 0" :src="system.platformPic"/>
-                      <el-image v-else :src="picUrl + system.platformPic"/>
+                      <el-image :src="picUrl + system.platformPic"/>
                     </div>
                     <h3>{{ system.platformName }}</h3>
                   </div>
