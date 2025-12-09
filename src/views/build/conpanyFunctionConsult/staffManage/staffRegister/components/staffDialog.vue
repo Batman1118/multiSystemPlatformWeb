@@ -78,12 +78,6 @@
 <!--              placeholder="请选择离职时间"-->
 <!--          />-->
 <!--        </el-form-item>-->
-        <el-form-item label="密码:" prop="password">
-          <el-input v-model.trim="state.form.password" type="password" show-password placeholder="请输入密码"></el-input>
-        </el-form-item>
-        <el-form-item label="重复密码:" prop="confirmPassword">
-          <el-input v-model.trim="state.form.confirmPassword" type="password" show-password placeholder="请输入确认密码"></el-input>
-        </el-form-item>
         <el-form-item label="手机号:" prop="phone" v-if="state.title !== '修改密码'" >
           <el-input v-model.trim="state.form.phone" :maxlength="11" :disabled="disabled" placeholder="请输入手机号"></el-input>
         </el-form-item>
@@ -206,6 +200,12 @@
                 :value="item.roleId"
             />
           </el-select>
+        </el-form-item>
+        <el-form-item label="密码:" prop="password">
+          <el-input v-model.trim="state.form.password" type="password" show-password placeholder="请输入密码"></el-input>
+        </el-form-item>
+        <el-form-item label="重复密码:" prop="confirmPassword">
+          <el-input v-model.trim="state.form.confirmPassword" type="password" show-password placeholder="请输入确认密码"></el-input>
         </el-form-item>
       </el-form>
       <template #footer v-if="state.title !='查看'">
