@@ -85,8 +85,8 @@
         <el-form-item label="文件状态:" prop="fileStatus">
           <el-input v-model.trim="dialogForm.fileStatus" placeholder="文件状态"></el-input>
         </el-form-item>
-        <el-form-item label="发布号:" prop="grantNum">
-          <el-input v-model.trim="dialogForm.grantNum" placeholder="发布号"></el-input>
+        <el-form-item label="发放号:" prop="grantNum">
+          <el-input v-model.trim="dialogForm.grantNum" placeholder="发放号"></el-input>
         </el-form-item>
         <el-form-item label="编制:" prop="fictionName">
           <el-select clearable v-model="dialogForm.fictionName" filterable placeholder="编制" style="width: 100%">
@@ -395,7 +395,6 @@ const getInfo = async (val) => {
       return Promise.reject(new Error('该企业暂无质量数据'))
     }
     data.deptTree.children = res.data.treeSelects || []
-    console.log(data.deptTree,'tree')
     data.companyInfo.summaries = res.data.companySummaries ? res.data.companySummaries[0]?.companySummary : []
     data.companyInfo.policies = res.data.companyQualityPolicies ? res.data.companyQualityPolicies[0]?.policy : []
     const duties = transToTableData(res.data.sysFunctionalDistributions, data.originDeptList)
@@ -409,16 +408,16 @@ const getInfo = async (val) => {
     }) || []
     data.companyInfo.productServiceImages = res.data.productServiceDatas ? await processImagesToBase64(res.data.productServiceDatas) : []
     data.companyInfo.proclaim1 = res.data.proclaim.find(i=>i.type == 1)?.content || ''
-    // data.companyInfo.sign1 = await urlToBase64(res.data.proclaim.find(i=>i.type == 1)?.sign) || ''
+    data.companyInfo.sign1 = await urlToBase64(res.data.proclaim.find(i=>i.type == 1)?.sign) || ''
     data.companyInfo.updateTime1 = res.data.proclaim.find(i=>i.type == 1 && i.status == 1)?.updateTime?.substring(0,10) || ''
     data.companyInfo.proclaim2 = res.data.proclaim.find(i=>i.type == 2)?.content || ''
-    // data.companyInfo.sign2 = await urlToBase64(res.data.proclaim.find(i=>i.type == 2)?.sign) || ''
+    data.companyInfo.sign2 = await urlToBase64(res.data.proclaim.find(i=>i.type == 2)?.sign) || ''
     data.companyInfo.updateTime2 = res.data.proclaim.find(i=>i.type == 2 && i.status == 1)?.updateTime?.substring(0,10) || ''
     data.companyInfo.proclaim3 = res.data.proclaim.find(i=>i.type == 3)?.content || ''
-    // data.companyInfo.sign3 = await urlToBase64(res.data.proclaim.find(i=>i.type == 3)?.sign) || ''
+    data.companyInfo.sign3 = await urlToBase64(res.data.proclaim.find(i=>i.type == 3)?.sign) || ''
     data.companyInfo.updateTime3 = res.data.proclaim.find(i=>i.type == 3 && i.status == 1)?.updateTime?.substring(0,10) || ''
     data.companyInfo.proclaim4 = res.data.proclaim.find(i=>i.type == 4)?.content || ''
-    // data.companyInfo.sign4 = await urlToBase64(res.data.proclaim.find(i=>i.type == 4)?.sign) || ''
+    data.companyInfo.sign4 = await urlToBase64(res.data.proclaim.find(i=>i.type == 4)?.sign) || ''
     data.companyInfo.updateTime4 = res.data.proclaim.find(i=>i.type == 4 && i.status == 1)?.updateTime?.substring(0,10) || ''
   } else {
     ElMessage.warning(res.message)
