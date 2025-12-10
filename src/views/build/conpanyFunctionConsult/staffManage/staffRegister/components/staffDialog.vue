@@ -180,7 +180,7 @@
         <el-form-item label="职务:" v-if="state.title !== '修改密码' && state.form.userType !== 0">
           <el-input v-model.trim="state.form.duty" :disabled="disabled" placeholder="请输入职务"></el-input>
         </el-form-item>
-        <el-form-item label="专业:" prop="post" v-if="state.title !== '修改密码' && state.form.userType !== 0">
+        <el-form-item label="专业:" prop="post" v-if="state.title !== '修改密码'">
           <el-input v-model.trim="state.form.post" :disabled="disabled" placeholder="请输入专业"></el-input>
         </el-form-item>
         <el-form-item label="角色:" prop="roles" v-if="state.title !== '修改密码'">

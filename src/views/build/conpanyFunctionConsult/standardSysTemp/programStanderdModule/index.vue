@@ -8,6 +8,7 @@
               plain
               icon="Plus"
               @click="openDialog('add',{})"
+              v-hasPermi="['appStandard:update']"
           >新增</el-button>
         </el-form-item>
         <el-form-item v-if="isAdmin" label="单位：" >
