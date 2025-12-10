@@ -44,9 +44,9 @@
           <el-button type="primary" style="margin-left: 30px" @click="searchClick">查询</el-button>
           <el-button plain @click="reset">重置</el-button>
         </el-form-item>
-        <el-form-item>
-          <el-button  type="primary" style="margin-left: 15px" icon="Upload" @click="exportData" v-hasPermi="['companyInfo:overview:add']">导入</el-button>
-        </el-form-item>
+<!--        <el-form-item>-->
+<!--          <el-button  type="primary" style="margin-left: 15px" icon="Upload" @click="exportData" v-hasPermi="['companyInfo:overview:add']">导入</el-button>-->
+<!--        </el-form-item>-->
       </el-form>
     </div>
     <!-- 表格数据 -->
