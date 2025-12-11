@@ -131,11 +131,13 @@ import {renderAsync} from "docx-preview";
 import {delProductFile, getProductFilePage, getProductSet} from "@/api/selfProblems/productFile";
 import {generateWordDocument} from "@/utils/exportWord";
 import {getCaralogFile} from "@/api/projectFileNew";
+import useUserStore from "@/store/modules/user";
 
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const dialogRef = ref();
 const treeRef = ref()
+const userStore = useUserStore()
 const dialogRecordRef = ref();
 const currentSelectedKey = ref()
 const loadingCompany = ref(false)
@@ -164,7 +166,7 @@ const { queryParams } = toRefs(data);
 
 onMounted(async () => {
   const userInfo = JSON.parse(Cookies.get('userInfo'))
-  data.isAdmin = userInfo.userType === 0;
+  data.isAdmin = userStore.roles.includes('admin');
   data.userId = userInfo.id
 
   if(data.isAdmin){
