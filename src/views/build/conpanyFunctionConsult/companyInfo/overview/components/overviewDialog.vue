@@ -7,7 +7,7 @@
         :before-close="handleClose"
     >
       <el-form :model="state.noticeForm" size="default" ref="noticeRef"
-               :rules="title === '新增' || title === '编辑' ? state.formRules : {}" label-width="110px">
+               :rules="title === '新增' || title === '编辑' ? state.formRules : {}" label-width="140px">
         <el-form-item v-if="state.isAdmin" label="单位：" prop="companyId">
           <el-select v-model="state.noticeForm.companyId" placeholder="请选择" clearable filterable style="width: 100%"
                      :disabled="title == '查看' || title == '编辑' || !state.isAdmin">
@@ -31,7 +31,7 @@
         <el-form-item label="行业：" prop="industry">
           <el-input v-model.trim="state.noticeForm.industry" :disabled="title === '查看'"/>
         </el-form-item>
-        <el-form-item label="证书编号：" prop="legalPersonCode">
+        <el-form-item label="社会信用代码：" prop="legalPersonCode">
           <el-input v-model.trim="state.noticeForm.legalPersonCode" :disabled="title === '查看'"/>
         </el-form-item>
         <el-form-item label="法人代表：" prop="legalPerson">
@@ -48,11 +48,11 @@
           <el-input v-model.trim="state.noticeForm.otherAddress" :rows="3" type="textarea"
                     :disabled="title === '查看'"/>
         </el-form-item>
-        <el-form-item label="单位概况:" v-if="showEditor" required>
+        <el-form-item label="单位概况简介:" v-if="showEditor" required>
           <t-editor style="width: 800px" ref="myEditor" :toolbar="toolbar"
                     :value="state.noticeForm.companySummary"></t-editor>
         </el-form-item>
-        <el-form-item label="单位概况:" v-else>
+        <el-form-item label="单位概况简介:" v-else>
           <div class="ql-container ql-snow" style="height: 500px;width: 100%;margin-top: 10px;">
             <div class="ql-editor">
               <div class="reviewTable" v-html="state.noticeForm.companySummary" @click="showFile($event)"></div>

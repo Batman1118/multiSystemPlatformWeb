@@ -7,6 +7,7 @@
         :before-close="handleClose"
         :close-on-press-escape="false"
         :close-on-click-modal="false"
+        draggable
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px">
         <el-form-item label="单位：" prop="companyId" v-if="state.isAdmin">

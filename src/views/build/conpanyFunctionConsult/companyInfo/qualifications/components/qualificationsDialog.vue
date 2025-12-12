@@ -27,10 +27,10 @@
         </el-form-item>
         <el-form-item label="获得时间:" prop="getTime" >
           <el-date-picker
-              :disabled="state.title =='查看'"
+              :disabled="title === '查看'"
               v-model="state.form.getTime"
               type="date"
-              placeholder="请选择获取日期"
+              placeholder="请选择获得日期"
               style="width: 100%"
               value-format="YYYY-MM-DD"
           />
