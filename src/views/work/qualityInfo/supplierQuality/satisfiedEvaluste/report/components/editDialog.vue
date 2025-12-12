@@ -25,6 +25,7 @@
           <el-col :span="12">
             <el-form-item label="年份:" prop="year">
               <el-date-picker
+                  style="width: 100%"
                   v-model="state.form.year"
                   type="year"
                   value-format="YYYY"
@@ -49,7 +50,7 @@
         <el-row :gutter="24">
           <el-col :span="12">
             <el-form-item label="实施调查的部门:" prop="deptId" >
-              <el-select v-model="state.form.deptId" placeholder="请选择" :disabled="title === '查看'" clearable>
+              <el-select v-model="state.form.deptId" style="width: 100%" placeholder="请选择" :disabled="title === '查看'" clearable>
                 <el-option
                     v-for="item in state.deptList"
                     :key="item.deptId"
@@ -62,6 +63,7 @@
           <el-col :span="12">
             <el-form-item label="调查结束日期:" prop="endTime" >
               <el-date-picker
+                  style="width: 100%"
                   :disabled="title === '查看'"
                   v-model="state.form.endTime"
                   type="date"
@@ -124,8 +126,8 @@
         </el-row>
         <el-row :gutter="24" style="margin-top: 15px">
           <el-col :span="24" >
-            <span style="font-size: 14px;font-weight: 700;" >用户反馈的主要意见和建议:</span>
-            <el-input style="margin-top: 5px" :disabled="title === '查看'" v-model="state.form.suggest" type="textarea" :rows="4"></el-input>
+            <span style="margin-left:8px;font-size: 15px;font-weight: 700;" >用户反馈的主要意见和建议:</span>
+            <el-input style="margin-left:8px;margin-top: 5px" :disabled="title === '查看'" v-model="state.form.suggest" type="textarea" :rows="4"></el-input>
           </el-col>
         </el-row>
         <el-row :gutter="24" style="margin-top: 15px">
