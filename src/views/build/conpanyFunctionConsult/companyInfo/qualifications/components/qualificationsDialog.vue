@@ -25,7 +25,7 @@
         <el-form-item label="证书编号:" prop="certificateNum" >
           <el-input v-model="state.form.certificateNum" :disabled="title === '查看'" placeholder="请输入证书编号"/>
         </el-form-item>
-        <el-form-item label="获取时间:" prop="getTime" >
+        <el-form-item label="获得时间:" prop="getTime" >
           <el-date-picker
               :disabled="state.title =='查看'"
               v-model="state.form.getTime"
@@ -100,12 +100,12 @@ const checkEffectiveTime = (rule, value, callback) => {
   }
   const getTime = state.form.getTime;
   if (!getTime) {
-    return callback(new Error('请先选择获取时间'));
+    return callback(new Error('请先选择获得时间'));
   }
   const effectiveDate = new Date(value);
   const achieveDate = new Date(getTime);
   if (effectiveDate <= achieveDate) {
-    callback(new Error('有效期必须在获取时间之后'));
+    callback(new Error('有效期必须在获得时间之后'));
   } else {
     callback();
   }
@@ -125,7 +125,7 @@ const state = reactive({
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     certificateName:[{ required: true, message: '请输入取得资质证书名称', trigger: 'blur' }],
     certificateNum:[{ required: true, message: '请输入证书编号', trigger: 'blur' }],
-    getTime:[{ required: true, message: '请输入获取时间', trigger: 'blur' }],
+    getTime:[{ required: true, message: '请输入获得时间', trigger: 'blur' }],
     effectiveTime:[{ required: true, validator: checkEffectiveTime, trigger: 'blur' }],
     filePath:[{ required: true, message: '请上传证书', trigger: 'blur' }],
   },
