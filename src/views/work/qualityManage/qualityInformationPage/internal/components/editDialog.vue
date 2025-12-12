@@ -80,7 +80,7 @@
         <el-row :gutter="24">
           <el-col :span="8">
             <el-form-item label="反馈单位:" prop="feedUnitId" >
-              <el-input  :disabled="title === '查看'" v-model="state.form.feedUnitId" placeholder="责任单位"></el-input>
+              <el-input  :disabled="title === '查看'" v-model="state.form.feedUnitId" placeholder="反馈单位"></el-input>
 <!--              <el-select-->
 <!--                  :disabled="title === '查看'"-->
 <!--                  v-model="state.form.feedUnitId"-->
