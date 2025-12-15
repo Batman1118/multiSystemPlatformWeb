@@ -35,14 +35,14 @@
         <el-form-item label="提交单位:" prop="companyName" >
           <el-input v-model="state.form.companyName" disabled/>
         </el-form-item>
-        <el-form-item label="封面:">
-          <el-upload accept="image/*" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.imgLimit' v-model:file-list="state.imgList" list-type="picture-card" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >
-            <el-icon><Plus /></el-icon>
-            <template #tip>
-              <div class="el-upload__tip">上传jpg/png图片尺寸小于5M,最多可上传1张</div>
-            </template>
-          </el-upload>
-        </el-form-item>
+<!--        <el-form-item label="封面:">-->
+<!--          <el-upload accept="image/*" :action="state.uploadUrl" :headers="state.header" method="post" :on-success="(res, uploadFile)=>handleAvatarSuccess(res, uploadFile)" :on-exceed="showTip" :limit='state.imgLimit' v-model:file-list="state.imgList" list-type="picture-card" :before-upload="picSize" :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles)" >-->
+<!--            <el-icon><Plus /></el-icon>-->
+<!--            <template #tip>-->
+<!--              <div class="el-upload__tip">上传jpg/png图片尺寸小于5M,最多可上传1张</div>-->
+<!--            </template>-->
+<!--          </el-upload>-->
+<!--        </el-form-item>-->
       </el-form>
       <template #footer>
         <span class="dialog-footer">
