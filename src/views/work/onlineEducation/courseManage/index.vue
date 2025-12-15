@@ -106,7 +106,7 @@
             <div v-if="scope.row.state !== 3">
               <el-button link type="primary" v-if="scope.row.state == 1" @click="openApprove(scope.row)">审核</el-button>
               <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-              <el-button link type="primary" @click="toChapters(scope.row)">章节</el-button>
+              <el-button link type="primary" @click="toChapters(scope.row)">添加课程资源</el-button>
               <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
             </div>
             <div v-else><el-button link type="primary" @click="toChapters(scope.row)">章节</el-button></div>
@@ -116,7 +116,7 @@
               <el-button link type="primary" v-if="scope.row.state == 0 || scope.row.state == 3" @click="submitApprove(scope.row)">提交审核</el-button>
               <el-button link type="primary" v-if="scope.row.state == 1" @click="submitApprove(scope.row)">取消审核</el-button>
               <el-button link type="primary" v-if="scope.row.state !== 1" @click="openDialog('edit',scope.row)" v-hasPermi="['courseManage:list:edit']">编辑</el-button>
-              <el-button link type="primary"  @click="toChapters(scope.row)">章节</el-button>
+              <el-button link type="primary"  @click="toChapters(scope.row)">添加课程资源</el-button>
               <el-button link type="danger" v-if="scope.row.state !== 1" @click="handleDelete(scope.row)" v-hasPermi="['courseManage:list:del']">删除</el-button>
             </div>
             <div v-else>
