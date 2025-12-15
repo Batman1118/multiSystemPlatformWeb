@@ -21,14 +21,14 @@
         <el-form-item label="联系电话:" prop="phone" v-if="title!=='分配课时'">
           <el-input v-model.trim="state.form.phone" placeholder="请输入联系电话"></el-input>
         </el-form-item>
-        <el-form-item label="当前剩余课时:" prop="remainPeriod" v-if="title!=='分配课时' && title==='编辑'">
-          <el-input
-              placeholder="请输入剩余课时"
-              v-model.trim="state.form.remainPeriod"
-              @input="state.form.remainPeriod= state.form.remainPeriod.replace(/[^0-9]/g,'')">
-            <template #append >分钟</template>
-          </el-input>
-        </el-form-item>
+<!--        <el-form-item label="当前剩余课时:" prop="remainPeriod" v-if="title!=='分配课时' && title==='编辑'">-->
+<!--          <el-input-->
+<!--              placeholder="请输入剩余课时"-->
+<!--              v-model.trim="state.form.remainPeriod"-->
+<!--              @input="state.form.remainPeriod= state.form.remainPeriod.replace(/[^0-9]/g,'')">-->
+<!--            <template #append >分钟</template>-->
+<!--          </el-input>-->
+<!--        </el-form-item>-->
 <!--        <el-form-item label="累计已用课时(秒):" prop="spendPeriod" v-if="title!=='分配课时'">-->
 <!--          <el-input-->
 <!--              placeholder="请输入已用课时"-->
@@ -37,16 +37,16 @@
 <!--            <template #append v-if="state.form.spendPeriod"><span>{{(state.form.spendPeriod /60).toFixed(2).replace(/\.00$/, '') + '分钟'}}</span></template>-->
 <!--          </el-input>-->
 <!--        </el-form-item>-->
-        <el-form-item label="总课时:" prop="totalPeriod">
-          <el-input
-              :disabled="title === '编辑'"
-              placeholder="请输入总课时"
-              v-model.trim="state.form.totalPeriod"
-              maxlength="10"
-              @input="state.form.totalPeriod = state.form.totalPeriod.replace(/[^0-9]/g,'')">
-            <template #append >分钟</template>
-          </el-input>
-        </el-form-item>
+<!--        <el-form-item label="总课时:" prop="totalPeriod">-->
+<!--          <el-input-->
+<!--              :disabled="title === '编辑'"-->
+<!--              placeholder="请输入总课时"-->
+<!--              v-model.trim="state.form.totalPeriod"-->
+<!--              maxlength="10"-->
+<!--              @input="state.form.totalPeriod = state.form.totalPeriod.replace(/[^0-9]/g,'')">-->
+<!--            <template #append >分钟</template>-->
+<!--          </el-input>-->
+<!--        </el-form-item>-->
       </el-form>
       <template #footer>
         <span class="dialog-footer">
