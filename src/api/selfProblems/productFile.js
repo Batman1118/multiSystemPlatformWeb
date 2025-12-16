@@ -9,6 +9,15 @@ export function getProductFilePage(params) {
     })
 }
 
+export function getProductFileList(params) {
+    return request({
+        url: '/quality-target/document/listAll',
+        method: 'get',
+        params: params
+    })
+}
+
+
 
 export function addProductFile(data) {
     return request({

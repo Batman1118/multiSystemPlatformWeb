@@ -410,8 +410,13 @@ const startGeneration = async () => {
               };
             })
     );
-    item.productItems = item.productItems.map(i => i.fileName)
-
+    const productList = item.projectDocuments.map(i => i.fileName)
+    const processList = item.processInspections.map(i => i.fileName)
+    item.productItems = productList.concat(processList).map(item => {
+      return {
+        name:item
+      }
+    })
     console.log('item.productItems', item.productItems)
     try {
       generateWordDocument(templatePath.value, item, item.itemName + `_${item.stage}审批表.docx`);
