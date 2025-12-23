@@ -180,7 +180,7 @@ const toDownload = ()=>{
   router.push({
     path: '/learn/standardSysTemp/recordStandardModule',
     query: {
-      templateName: '质量经济分析'
+      templateName: '质量经济性分析'
     }
   })
 }
