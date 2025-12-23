@@ -348,17 +348,20 @@ const getDeptList = async (val) => {
     ElMessage.warning(res.message)
   }
 }
+
 const addFile = async () => {
   if (data.queryParams.companyId) {
     data.dialogForm.companyId = data.queryParams.companyId
     const res = await getStandardQuality(data.queryParams)
     if (res.code == 200) {
-      const val = res.data.data[0]
-      Object.keys(data.dialogForm).forEach(key => {
-        if (key in val) {
-          data.dialogForm[key] = val[key]
-        }
-      })
+      if(res.data.data && res.data.data.length>0){
+        const val = res.data.data[0]
+        Object.keys(data.dialogForm).forEach(key => {
+          if (key in val) {
+            data.dialogForm[key] = val[key]
+          }
+        })
+      }
     } else {
       ElMessage.warning(res.message)
     }

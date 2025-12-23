@@ -50,6 +50,10 @@
               type="primary"
               @click="exportData"
           >导出</el-button>
+          <el-button
+              type="primary"
+              @click="toDownload"
+          >模版下载</el-button>
         </el-form-item>
 
       </el-form>
@@ -97,9 +101,11 @@ import Cookies from "js-cookie";
 import { Document, Paragraph, TextRun, Table, TableRow, TableCell,BorderStyle , Packer, AlignmentType, HeadingLevel } from "docx";
 import { saveAs } from "file-saver";
 import {delEconomy, getEconomy} from "@/api/qualityFinancialAnalysis";
+import {useRouter} from "vue-router";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const noticeRef = ref();
+const router = useRouter()
 const loadingCompany = ref(false)
 const choosedData = ref([])
 const data = reactive({
@@ -169,6 +175,16 @@ const getList = async () => {
 const searchClick = () => {
   getList();
 }
+
+const toDownload = ()=>{
+  router.push({
+    path: '/learn/standardSysTemp/recordStandardModule',
+    query: {
+      templateName: '质量经济分析'
+    }
+  })
+}
+
 const openDialog = (type, value) => {
   noticeRef.value.openDialog(type, value,data.companyList);
 }

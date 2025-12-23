@@ -74,7 +74,8 @@ import editDialog from './components/editDialog.vue'
 import useUserStore from "@/store/modules/user";
 import {getStandardTemp,delStandardTemp} from "@/api/standardSys/standardSys";
 import { renderAsync } from "docx-preview";
-
+import router from "@/router";
+import {useRoute} from "vue-router";
 const userStore = useUserStore()
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
@@ -93,7 +94,7 @@ const data = reactive({
   companyList: [],
   isAdmin: false
 });
-
+const route = useRoute();
 const { queryParams, total, dataList,companyList, isAdmin } = toRefs(data);
 const userInfo = ref()
 onMounted(async ()=>{
@@ -103,6 +104,9 @@ onMounted(async ()=>{
   }else{
     data.isAdmin = false
     data.queryParams.companyId = userStore.companyId
+  }
+  if(route.query.templateName){
+    data.queryParams.templateName = route.query.templateName
   }
   await getList()
 })
