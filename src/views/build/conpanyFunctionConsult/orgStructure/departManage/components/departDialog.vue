@@ -20,6 +20,9 @@
             </el-option>
           </el-select>
         </el-form-item>
+        <el-form-item label="部门名称:"  prop="deptName">
+          <el-input v-model.trim="state.form.deptName" :disabled="state.title =='查看'" placeholder="部门名称"></el-input>
+        </el-form-item>
         <el-row>
           <el-col :span="12" v-if="state.title == '新增'">
             <el-form-item label="上级部门" prop="parentId">
@@ -54,9 +57,7 @@
           </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="部门名称:"  prop="deptName">
-          <el-input v-model.trim="state.form.deptName" :disabled="state.title =='查看'" placeholder="部门名称"></el-input>
-        </el-form-item>
+
         <el-form-item label="是否是管理层:"  prop="deptType" v-if="state.title !== '修改密码'">
           <el-radio-group v-model="state.form.deptType"  :disabled="disabled">
             <el-radio :label="1">是</el-radio>
