@@ -126,12 +126,12 @@ const state = reactive({
   },
   formRules:{
     creditCode: [{ required: true, message: '请输入企业信用代码', trigger: 'blur' }],
-    major:[{ required: true, message: '请输入负责人', trigger: 'blur' }],
+    // major:[{ required: true, message: '请输入负责人', trigger: 'blur' }],
     remainPeriod:[{ required: true, message: '请输入剩余课时', trigger: 'blur' }],
     spendPeriod:[{ required: true, message: '请输入已用课时', trigger: 'blur' }],
     totalPeriod:[{ required: true, message: '请输入总课时', trigger: 'blur' }],
     name: [{ required: true, trigger: "blur", validator: validateName }],
-    phone:[{ required: true, trigger: "blur", validator: validatePhone }],
+    // phone:[{ required: true, trigger: "blur", validator: validatePhone }],
   },
 })
 
