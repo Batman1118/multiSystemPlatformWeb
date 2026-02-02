@@ -455,7 +455,7 @@ const transToTableData = (duties, deptList) => {
   ])];
 
 // 步骤2：为每个条款生成完整的部门数据（缺失数据默认 chooseLab: 0）
-  const mergeValues = ['7.1', '8.2', '8.3', '8.4', '8.5', '9.1']
+  const mergeValues = []
   const processedClauses = allClauseNums.map(clauseNum => {
     const clauseContent = data.caluseList.find(c => c.clauseNum === clauseNum)?.content || "";
     // 为当前条款生成所有部门的数据（确保每个部门都有值）
