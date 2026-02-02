@@ -127,3 +127,13 @@ export function delProductService(params) {
         params: params
     })
 }
+
+// 置顶
+export function templateToTop(params) {
+    return request({
+        url: `/template/standardizedTemplate/top?id=${params}`,
+        method: 'get',
+    })
+}
+
+

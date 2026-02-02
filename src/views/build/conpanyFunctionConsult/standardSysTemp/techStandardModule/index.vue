@@ -41,8 +41,9 @@
           <el-link type="primary" @click="openFile(scope.row.filePath)">{{scope.row.templateName + '模板' + scope.row.format}}</el-link>
         </template>
       </el-table-column>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="200">
         <template #default="scope">
+          <el-button link type="danger" @click="toTop(scope.row)" >置顶</el-button>
           <el-button link type="primary" @click="downloadFile(scope.row.filePath)" v-hasPermi="['techStandard:view']">下载</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)" v-hasPermi="['techStandard:update']">编辑</el-button>
           <el-button link type="danger" @click="handleDelete(scope.row)" v-hasPermi="['techStandard:update']">删除</el-button>
@@ -69,7 +70,7 @@ import {delCompany, getCompany} from "@/api/onlineEducation/company";
 import Cookies from "js-cookie";
 import editDialog from './components/editDialog.vue'
 import useUserStore from "@/store/modules/user";
-import {getStandardTemp,delStandardTemp} from "@/api/standardSys/standardSys";
+import {getStandardTemp, delStandardTemp, templateToTop} from "@/api/standardSys/standardSys";
 import { renderAsync } from "docx-preview";
 import {getIndustryPage} from "@/api/system/industry";
 const userStore = useUserStore()
@@ -235,6 +236,25 @@ const handleDelete = (val) => {
         const res = await delStandardTemp({standardizedTemplateId: val.id})
         if(res.code == 200){
           ElMessage.success('数据删除成功')
+          await getList()
+        }else{
+          ElMessage.warning(res.message)
+        }
+      })
+}
+const toTop = (val) => {
+  ElMessageBox.confirm(
+      '确定置顶此条数据？',
+      '提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+      .then( async() => {
+        const res = await templateToTop(val.id)
+        if(res.code == 200){
+          ElMessage.success('置顶成功')
           await getList()
         }else{
           ElMessage.warning(res.message)
