@@ -137,7 +137,7 @@ const data = reactive({
       {required: true, message: "有两个归口部门请填写备注", trigger: "blur"},
     ],
   },
-  mergeValues: ['7.1','8.2','8.3','8.4','8.5','9.1']
+  mergeValues: []
 });
 
 const { queryParams,isEdit, dataList,deptList, isAdmin, companyList, caluseList, form,originRemark, remarkList,dialogVisible,mergeValues,remarkForm,rules } = toRefs(data);
