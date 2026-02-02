@@ -74,7 +74,7 @@ const state = reactive({
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
     templateName: [{ required: true, message: '请输入名称', trigger: 'blur' }],
-    filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
+    // filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }]
   },
   isAdmin: false,
   companyList: [],
