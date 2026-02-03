@@ -465,11 +465,11 @@ async function createQualityEconomicReport(data) {
         }),
 
 
-        // 三、内外部损失
+        // 三、综合评价
         new Paragraph({
           children: [
             new TextRun({
-              text: "三、内外部损失",
+              text: "三、综合评价",
               font: "宋体",
               size: 22,
               bold: true,
@@ -480,7 +480,7 @@ async function createQualityEconomicReport(data) {
           alignment: AlignmentType.LEFT,
           spacing: { after: 100 }
         }),
-        //内外部损失内容
+        //综合评价内容
         new Paragraph({
           children: [
             new TextRun({
@@ -495,11 +495,11 @@ async function createQualityEconomicReport(data) {
           spacing: { after: 300 } // 和下一段的间距
         }),
 
-        // 四、纠正措施
+        // 四、改进意见
         new Paragraph({
           children: [
             new TextRun({
-              text: "四、纠正措施",
+              text: "四、改进意见",
               font: "宋体",
               size: 22,
               bold: true,
@@ -510,7 +510,7 @@ async function createQualityEconomicReport(data) {
           alignment: AlignmentType.LEFT,
           spacing: { after: 100 }
         }),
-        //纠正措施内容
+        //改进意见内容
         new Paragraph({
           children: [
             new TextRun({
@@ -524,11 +524,11 @@ async function createQualityEconomicReport(data) {
           alignment: AlignmentType.LEFT,
           spacing: { after: 300 } // 和下一段的间距
         }),
-          //五、分析结果
+          //五、结论
         new Paragraph({
           children: [
             new TextRun({
-              text: "六、分析结果",
+              text: "五、结论",
               font: "宋体",
               size: 22,
               bold: true,
@@ -543,7 +543,7 @@ async function createQualityEconomicReport(data) {
         new Paragraph({
           children: [
             new TextRun({
-              text: data.suggest, // 替换为实际内容
+              text: data.analysis, // 替换为实际内容
               font: "宋体", // 与标题一致
               size: 20, // 小四号（20 half-points）
               bold: false, // 常规
@@ -553,36 +553,36 @@ async function createQualityEconomicReport(data) {
           alignment: AlignmentType.LEFT,
           spacing: { after: 300 } // 和下一段的间距
         }),
-
-        // 二、改进建议
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: "六、改进建议",
-              font: "宋体",
-              size: 22,
-              bold: true,
-              color: "000000"
-            })
-          ],
-          heading: HeadingLevel.HEADING_1,
-          alignment: AlignmentType.LEFT,
-          spacing: { after: 100 }
-        }),
-        //改进建议内容
-        new Paragraph({
-          children: [
-            new TextRun({
-              text: data.suggest, // 替换为实际内容
-              font: "宋体", // 与标题一致
-              size: 20, // 小四号（20 half-points）
-              bold: false, // 常规
-              color: "000000" // 纯黑
-            })
-          ],
-          alignment: AlignmentType.LEFT,
-          spacing: { after: 300 } // 和下一段的间距
-        }),
+        //
+        // // 二、改进建议
+        // new Paragraph({
+        //   children: [
+        //     new TextRun({
+        //       text: "六、改进建议",
+        //       font: "宋体",
+        //       size: 22,
+        //       bold: true,
+        //       color: "000000"
+        //     })
+        //   ],
+        //   heading: HeadingLevel.HEADING_1,
+        //   alignment: AlignmentType.LEFT,
+        //   spacing: { after: 100 }
+        // }),
+        // //改进建议内容
+        // new Paragraph({
+        //   children: [
+        //     new TextRun({
+        //       text: data.suggest, // 替换为实际内容
+        //       font: "宋体", // 与标题一致
+        //       size: 20, // 小四号（20 half-points）
+        //       bold: false, // 常规
+        //       color: "000000" // 纯黑
+        //     })
+        //   ],
+        //   alignment: AlignmentType.LEFT,
+        //   spacing: { after: 300 } // 和下一段的间距
+        // }),
 
         // 10. 综合部落款
         new Paragraph({

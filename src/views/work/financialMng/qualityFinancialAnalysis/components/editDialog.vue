@@ -70,32 +70,32 @@
         </el-row>
         <el-row :gutter="24">
           <el-col :span="24">
-            <el-form-item label="三 、内外部损失:" prop="damage" >
+            <el-form-item label="三 、综合评价:" prop="damage" >
               <el-input :disabled="title === '查看'" v-model="state.form.damage" :rows="4" type="textarea" placeholder=""/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="24">
           <el-col :span="24">
-            <el-form-item label="四 、纠正措施:" prop="measure" >
+            <el-form-item label="四 、改进建议:" prop="measure" >
               <el-input :disabled="title === '查看'" v-model="state.form.measure" :rows="4" type="textarea" placeholder=""/>
             </el-form-item>
           </el-col>
         </el-row>
         <el-row :gutter="24">
           <el-col :span="24">
-            <el-form-item label="五 、分析的结果:" prop="analysis" >
+            <el-form-item label="五 、结论:" prop="analysis" >
               <el-input :disabled="title === '查看'" v-model="state.form.analysis" :rows="4" type="textarea" placeholder=""/>
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row :gutter="24">
-          <el-col :span="24">
-            <el-form-item label="六 、改进建议:" prop="suggest" >
-              <el-input :disabled="title === '查看'" v-model="state.form.suggest" :rows="4" type="textarea" placeholder=""/>
-            </el-form-item>
-          </el-col>
-        </el-row>
+<!--        <el-row :gutter="24">-->
+<!--          <el-col :span="24">-->
+<!--            <el-form-item label="六 、改进建议:" prop="suggest" >-->
+<!--              <el-input :disabled="title === '查看'" v-model="state.form.suggest" :rows="4" type="textarea" placeholder=""/>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--        </el-row>-->
         <el-row :gutter="24">
           <el-col :span="12">
             <el-form-item label="部门:" prop="dutyId" >
@@ -175,7 +175,7 @@ const state = reactive({
     damage: [{ required: true, message: '请输入内外部损失', trigger: 'blur' }],
     measure: [{ required: true, message: '请输入纠正措施', trigger: 'blur' }],
     analysis: [{ required: true, message: '请输入分析结果', trigger: 'blur' }],
-    suggest: [{ required: true, message: '请输入改进建议', trigger: 'blur' }],
+    // suggest: [{ required: true, message: '请输入改进建议', trigger: 'blur' }],
     dutyId: [{ required: true, message: '请选择部门', trigger: 'blur' }],
     dutyTime: [{ required: true, message: '请选择日期', trigger: 'blur' }],
   },
