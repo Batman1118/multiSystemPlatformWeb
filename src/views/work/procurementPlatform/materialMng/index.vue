@@ -31,6 +31,7 @@
     <el-table v-loading="loading" :data="dataList" :border="true">
       <el-table-column label="序号" type="index" align="center" width="80"/>
       <el-table-column label="材料名称" prop="materialName" align="center"/>
+      <el-table-column label="批次" prop="materialBatch" align="center"/>
       <el-table-column label="规格" prop="specification" align="center"/>
       <el-table-column label="单位" prop="materialUnit" align="center"/>
       <el-table-column label="库存量" prop="inventory" align="center"/>
