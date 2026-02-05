@@ -9,8 +9,14 @@
         :close-on-click-modal="false"
     >
       <el-form :model="state.form" size="default" ref="superRef" :rules="state.formRules" label-width="150px" >
-        <el-form-item v-if="state.isAdmin" label="单位：" prop="companyId">
-          <el-select v-model="state.form.companyId" placeholder="请选择" clearable>
+        <el-form-item label="范围:" prop="scope" v-if="state.isAdmin && state.title =='新增'">
+          <el-radio-group v-model="state.form.scope"  @change="changeScope">
+            <el-radio :label="1">单个企业</el-radio>
+            <el-radio :label="2">所有企业</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item v-if="state.isAdmin && state.form.scope !=2" label="单位：" prop="companyId">
+          <el-select v-model="state.form.companyId" placeholder="请选择" clearable style="width: 100%">
             <el-option
                 v-for="item in state.companyList"
                 :key="item.id"
@@ -85,7 +91,8 @@ const state = reactive({
     stage:'',
     industryTypeId:'',
     companyId: null,
-    templateType: 3
+    templateType: 3,
+    scope:null
   },
   formRules:{
     companyId: [{ required: true, message: '请选择企业', trigger: 'blur' }],
@@ -93,6 +100,7 @@ const state = reactive({
     filePath: [{ required: true, validator: checkFiles, trigger: 'blur' }],
     stage: [{ required: true, message: '请输入阶段', trigger: 'blur' }],
     industryTypeId: [{ required: true, message: '请选择行业', trigger: 'blur' }],
+    scope: [{ required: true, message: '请选择范围', trigger: 'blur' }],
   },
   isAdmin: false,
   companyList: [],
@@ -147,6 +155,9 @@ const onSubmit = async () => {
   if(valid){
     if(state.title == '新增'){
       const {id,...data} = state.form
+      if(data.scope == 2){
+        data.companyId = state.companyList[0].id
+      }
       const res = await saveStandardTemp(data)
       if(res.code == 200){
         ElMessage.success(res.message)
@@ -228,12 +239,16 @@ const handleClose = () => {
     industryTypeId:'',
     stage:'',
     companyId: null,
-    templateType: 3
+    templateType: 3,
+    scope:null
   }
   state.fileList = []
   superRef.value.clearValidate();
   superRef.value.resetFields()
   dialogVisible.value = false;
+}
+const changeScope = () => {
+  state.form.companyId=null
 }
 
 defineExpose({
