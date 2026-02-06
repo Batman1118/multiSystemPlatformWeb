@@ -42,7 +42,7 @@
           </el-col>
           <el-col :span="8">
             <el-form-item label="审核员:" prop="personId">
-              <el-select clearable v-model="state.form.personId" :disabled="state.title =='查看'" filterable placeholder="内审员" style="width: 100%">
+              <el-select clearable v-model="state.form.personId" :disabled="state.title =='查看'" multiple filterable placeholder="内审员" style="width: 100%">
                 <el-option
                     v-for="item in state.interUserList"
                     :key="item.personId"
@@ -313,6 +313,7 @@ const openDialog = async (type, value,companyId, isAdmin, companyList) => {
         state.form[key] = value[key]
       }
     })
+    state.form.personId = state.form.personId.split(',').map(Number)
     checkTime.value = [state.form.startTime,state.form.endTime]
     state.form.checkCatalogues = state.form.checkCatalogues.map(item => {
       return {
@@ -388,6 +389,7 @@ const onSubmit = async () => {
   const valid = await superRef.value.validate();
   if(valid){
     console.log('f',state.form)
+    state.form.personId = state.form.personId.join(',')
     if(state.title == '新增'){
       const {id,...data} = state.form
       const res = await addInternalAuditCheck(data)
