@@ -136,7 +136,7 @@ const getCompanyList = async ()=>{
 }
 
 const openDialog = (type, value) => {
-  dialogRef.value.openDialog(type, value, data.queryParams.companyId);
+  dialogRef.value.openDialog(type, value, data.queryParams.companyId,data.isAdmin, data.companyList);
 }
 
 /** 重置新增的表单以及其他数据  */
@@ -160,7 +160,7 @@ const handleDelete = (val) => {
         type: 'warning',
       })
       .then( async() => {
-        const res = await delSysClause({id: val.id})
+        const res = await delSysClause({id: val.id,companyId: data.queryParams.companyId})
         if(res.code == 200){
           ElMessage.success('数据删除成功')
           await getList()

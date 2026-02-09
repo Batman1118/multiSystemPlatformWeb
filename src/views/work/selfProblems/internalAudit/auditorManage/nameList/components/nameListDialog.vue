@@ -108,7 +108,7 @@ const openDialog = async (type, value,companyList) => {
       }
     })
   }
-  await   getPeopleList()
+  await getPeopleList()
   dialogVisible.value = true
 }
 

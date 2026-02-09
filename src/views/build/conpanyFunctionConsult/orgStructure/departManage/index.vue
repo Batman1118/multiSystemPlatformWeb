@@ -218,6 +218,7 @@ const getCompanyList = async ()=>{
   const res = await getCompany(queryParams)
   if (res.code == 200) {
     data.companyList = res.data.list?res.data.list:[]
+    data.queryParams.companyId = data.companyList[0].id
   } else {
     ElMessage.warning(res.message)
   }

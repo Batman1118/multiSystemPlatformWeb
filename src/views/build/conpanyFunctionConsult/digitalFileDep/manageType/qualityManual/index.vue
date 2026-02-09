@@ -239,7 +239,6 @@ const {
 const userInfo = ref()
 const formRef = ref()
 onMounted(async () => {
-  await getSysClauseList()
   if (userStore.roles.includes('admin')) {
     data.isAdmin = true
     await getCompanyList()
@@ -247,6 +246,7 @@ onMounted(async () => {
     data.isAdmin = false
     data.queryParams.companyId = userStore.companyId
   }
+  await getSysClauseList()
   await getList()
 })
 
@@ -285,7 +285,7 @@ const onSubmitAdd = async () => {
 }
 
 const getSysClauseList = async () => {
-  const res = await getSysClause()
+  const res = await getSysClause({companyId: data.queryParams.companyId})
   if (res.code == 200) {
     data.caluseList = res.data.map(i => {
       return {
@@ -366,6 +366,7 @@ const addFile = async () => {
       ElMessage.warning(res.message)
     }
     await getUserList(data.queryParams.companyId)
+    await getSysClauseList()
     data.dialogVisible = true
   } else {
     ElMessage.warning('请先选择对应的企业')
@@ -381,7 +382,7 @@ const getCompanyList = async () => {
   const res = await getCompany(queryParams)
   if (res.code == 200) {
     data.companyList = res.data.list ? res.data.list : []
-    // data.queryParams.companyId = data.companyList[0].id
+    data.queryParams.companyId = data.companyList[0].id
   } else {
     ElMessage.warning(res.message)
   }

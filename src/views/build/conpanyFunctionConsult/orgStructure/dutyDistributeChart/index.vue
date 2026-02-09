@@ -143,7 +143,6 @@ const data = reactive({
 const { queryParams,isEdit, dataList,deptList, isAdmin, companyList, caluseList, form,originRemark, remarkList,dialogVisible,mergeValues,remarkForm,rules } = toRefs(data);
 const noticeRef = ref();
 onMounted(async ()=>{
-  await getSysClauseList()
   if(userStore.roles.includes('admin')){
     data.isAdmin = true
     await getCompanyList()
@@ -177,7 +176,7 @@ const getRowValueNum = (row)=>{
 }
 
 const getSysClauseList = async ()=> {
-  const res = await getSysClause()
+  const res = await getSysClause({companyId: data.queryParams.companyId})
   if(res.code == 200){
     data.caluseList = res.data.map(i=>{
       return {
@@ -304,6 +303,7 @@ const getList = async () => {
       }
     }
     await getRemarksList()
+    await getSysClauseList()
   }else{
     ElMessage.warning(res.message)
   }
