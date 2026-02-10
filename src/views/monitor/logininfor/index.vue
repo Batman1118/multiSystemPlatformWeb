@@ -181,7 +181,7 @@ function resetQuery() {
   dateRange.value = [];
   proxy.resetForm("queryRef");
   queryParams.value.pageNum = 1;
-  proxy.$refs["logininforRef"].sort(defaultSort.value.prop, defaultSort.value.order);
+  proxy.$refs["logininforRef"].sort(defaultSort.value.prop, 'desc');
 }
 /** 多选框选中数据 */
 function handleSelectionChange(selection) {
@@ -193,7 +193,7 @@ function handleSelectionChange(selection) {
 /** 排序触发事件 */
 function handleSortChange(column, prop, order) {
   queryParams.value.orderByColumn = column.prop;
-  queryParams.value.isAsc = column.order;
+  queryParams.value.isAsc = column.order == 'descending' ?'desc':column.order == 'ascending'?'asc':'desc';
   getList();
 }
 /** 删除按钮操作 */
