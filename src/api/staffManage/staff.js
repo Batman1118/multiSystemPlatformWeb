@@ -71,6 +71,15 @@ export function updateSysClause(data) {
         data: data
     })
 }
+
+export function copySysClause(params) {
+    return request({
+        url: '/system/clauseManagement/copySysClauseManagements',
+        method: 'get',
+        params: params
+    })
+}
+
 export function uploadTemplate(data) {
     return request({
         url: '/company/industryTemplate/upload',
